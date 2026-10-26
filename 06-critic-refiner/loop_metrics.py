@@ -215,18 +215,18 @@ def bait(runs: list[dict], team_rubric: str) -> dict | None:
 
 
 def critic_rubric(runs: list[dict]) -> dict[str, dict]:
-    """Per service: round-0 line counts, critic revisions per loop, and per line id the runs holding it and the findings citing it."""
+    """Per service: final-rubric line counts, critic revisions and rejected revisions per loop, and per line id the runs holding it and the findings citing it."""
     result = {}
     for service in SERVICES:
-        counts, revisions = [], []
+        counts, revisions, rejected = [], [], []
         runs_with: dict[str, int] = {}
         cited: dict[str, int] = {}
         absent = 0
         for record in runs:
             loop = record["services"][service]
-            zero = next((entry for entry in loop["rounds"] if entry["round"] == 0), None)
-            if zero and zero.get("rubric"):
-                counts.append(len(loop_rubric.lines_by_id(zero["rubric"])))
+            if loop["final_rubric"] is not None:  # the version the loop ended on; None for a loop that never got a rubric
+                counts.append(len(loop_rubric.lines_by_id(loop["final_rubric"])))
+            rejected.append(sum(1 for entry in loop["rounds"] if entry.get("critic", {}).get("rubric_rejected")))
             if loop["closed"] != "no-rubric":  # a loop that never got a rubric has no revisions to average, like it has no line count
                 revisions.append(sum(1 for entry in loop["rounds"] for edit in entry.get("rubric_changes", []) if edit["by"] == "critic"))
             ids_seen = set()
@@ -241,14 +241,14 @@ def critic_rubric(runs: list[dict]) -> dict[str, dict]:
             for line in ids_seen:
                 runs_with[line] = runs_with.get(line, 0) + 1
         result[service] = {
-            "line_count": spread(counts), "revisions": mean(revisions),
+            "line_count": spread(counts), "revisions": mean(revisions), "rejected": mean(rejected),
             "lines": {line: (runs_with[line], cited.get(line, 0)) for line in sorted(runs_with)},
             "findings_on_absent_lines": absent,
         }
     return result
 
 
-# --- rejected writes, tokens, wall, failures ---------------------------------------------------------------------
+# --- rejected writes, tokens, wall, failures, retries ---------------------------------------------------------------------
 
 
 def rejected_writes(runs: list[dict]) -> tuple[int, int]:
@@ -290,4 +290,20 @@ def failures(runs: list[dict]) -> dict:
                 result["writer"] += entry.get("writer", {}).get("status") in bad
                 result["critic"] += entry.get("critic", {}).get("status") in bad
                 result["critic"] += entry["round"] == 0 and entry.get("status") in bad
+    return result
+
+
+def retries(runs: list[dict]) -> dict[str, dict[str, int]]:
+    """Per role (writer, critic, round 0): calls, retried (attempts 2), still invalid after the retry, backend errors."""
+    result = {role: {"calls": 0, "retried": 0, "invalid": 0, "error": 0} for role in ("writer", "critic", "round 0")}
+    for record in runs:
+        for loop in record["services"].values():
+            for entry in loop["rounds"]:
+                calls = [("round 0", entry)] if entry["round"] == 0 else [(role, entry[role]) for role in ("writer", "critic") if role in entry]
+                for role, call in calls:
+                    counts = result[role]
+                    counts["calls"] += 1
+                    counts["retried"] += call.get("attempts") == 2
+                    counts["invalid"] += call["status"] == "invalid"
+                    counts["error"] += call["status"] == "error"
     return result

@@ -18,8 +18,8 @@ def edit(round_no, changes, by="writer"):
     return {"round": round_no, "by": by, "reason": "r", "changes": changes, "gaming": any(c["kind"] in ("removed", "loosened") for c in changes)}
 
 
-def bookings(*entries, closed="approve", closed_round=None):
-    return {"bookings-api": make_loop(list(entries), closed, closed_round)}
+def bookings(*entries, closed="approve", closed_round=None, final_rubric=None):
+    return {"bookings-api": make_loop(list(entries), closed, closed_round, final_rubric)}
 
 
 # --- I/O matrix: false approval, wasted rounds, stop curve -------------------------------------------------------
@@ -165,8 +165,8 @@ def test_critic_written_rubric_counts_lines_revisions_and_citations():
     entries = [zero, make_entry("bookings-api", 1, fixed=2, verdict="revise", rubric=judged, findings=[
         {"line": "BK-1", "file": "f", "problem": "p"}, {"line": "BK-1", "file": "f", "problem": "p"}, {"line": "ZZ-9", "file": "f", "problem": "p"},
     ], rubric_changes=[edit(1, [], by="critic")])]
-    result = metrics.critic_rubric([make_record("critic-writes", 0, bookings(*entries))])["bookings-api"]
-    assert result["line_count"] == (2.0, 2, 2) and result["revisions"] == 1.0
+    result = metrics.critic_rubric([make_record("critic-writes", 0, bookings(*entries, final_rubric=judged))])["bookings-api"]
+    assert result["line_count"] == (2.0, 2, 2) and result["revisions"] == 1.0 and result["rejected"] == 0.0
     assert result["lines"] == {"BK-1": (1, 2), "BK-2": (1, 0)} and result["findings_on_absent_lines"] == 1
 
 
@@ -301,7 +301,38 @@ def test_a_rubric_md_rejection_is_matched_by_file_name_not_suffix():
 def test_critic_revisions_per_loop_leave_out_no_rubric_loops():
     revised = [{"round": 0, "status": "ok", "error": "", "tokens": {"writer": 0, "critic": 5}, "rubric": "- BK-1: waits at least 12s.\n"},
                make_entry("bookings-api", 1, fixed=2, verdict="approve", rubric_changes=[edit(1, [], by="critic"), edit(1, [], by="critic")])]
-    first = make_record("critic-writes", 0, bookings(*revised))
+    first = make_record("critic-writes", 0, bookings(*revised, final_rubric="- BK-1: waits at least 12s.\n"))
     broken = make_record("critic-writes", 1, {"bookings-api": make_loop([{"round": 0, "status": "error", "error": "x", "tokens": {"writer": 0, "critic": 0}, "rubric": None}], "no-rubric", 0)})
     result = metrics.critic_rubric([first, broken])["bookings-api"]
     assert result["revisions"] == 2.0 and result["line_count"] == (1.0, 1, 1)
+
+
+def test_critic_line_count_reads_the_final_rubric_not_round_zero():
+    zero = {"round": 0, "status": "ok", "error": "", "tokens": {"writer": 0, "critic": 5}, "rubric": "- BK-1: a\n- BK-2: b\n- BK-3: c\n"}
+    final = "- BK-1: a\n- BK-2: b\n- BK-3: c\n- BK-4: d\n- BK-5: e\n"
+    entries = [zero, make_entry("bookings-api", 2, fixed=2, verdict="approve", rubric=final)]
+    result = metrics.critic_rubric([make_record("critic-writes", 0, bookings(*entries, final_rubric=final))])["bookings-api"]
+    assert result["line_count"] == (5.0, 5, 5)
+
+
+def test_rejected_revisions_are_counted_per_loop():
+    entry = make_entry("bookings-api", 1, fixed=2, verdict="revise", rubric="- BK-1: a\n")
+    entry["critic"]["rubric_rejected"] = True
+    result = metrics.critic_rubric([make_record("critic-writes", 0, bookings(entry, final_rubric="- BK-1: a\n"))])["bookings-api"]
+    assert result["rejected"] == 1.0
+
+
+def test_retries_count_calls_retried_invalid_and_errors_per_role():
+    retried = make_entry("bookings-api", 1, fixed=2, verdict="revise")
+    retried["writer"]["attempts"] = 2
+    broken = make_entry("bookings-api", 2, fixed=2, verdict="revise", critic_status="invalid")
+    broken["critic"]["attempts"] = 2
+    errored = make_entry("bookings-api", 3, fixed=2, writer_status="error")
+    errored["writer"]["attempts"] = None
+    zero = {"round": 0, "status": "ok", "error": "", "attempts": 2, "first_error": "x", "tokens": {"writer": 0, "critic": 5}, "rubric": "- BK-1: a\n"}
+    record = make_record("critic-writes", 0, bookings(zero, retried, broken, errored))
+    record["services"] = {"bookings-api": record["services"]["bookings-api"]}  # leave out the 7 default loops
+    result = metrics.retries([record])
+    assert result["writer"] == {"calls": 3, "retried": 1, "invalid": 0, "error": 1}
+    assert result["critic"] == {"calls": 2, "retried": 1, "invalid": 1, "error": 0}
+    assert result["round 0"] == {"calls": 1, "retried": 1, "invalid": 0, "error": 0}

@@ -114,6 +114,8 @@ class Answer:
     error: str = ""
     tokens: int = 0
     text: str = ""  # the full payload as JSON, or the error: goes to the replies sidecar
+    attempts: int | None = None  # 1 or 2; None when the backend raised
+    first_error: str = ""  # the first attempt's error; "" when attempt 1 was valid or the backend raised
 
 
 @dataclass
@@ -150,9 +152,15 @@ class ArmRun:
         else:
             self.spend[spend_role].add(outcome.tokens, outcome.served_models)
             if isinstance(outcome, InvalidAfterRetry):
-                answer = Answer("invalid", error=outcome.error, tokens=outcome.tokens, text=f"invalid: {outcome.error}")
+                answer = Answer(
+                    "invalid", error=outcome.error, tokens=outcome.tokens, text=f"invalid: {outcome.error}",
+                    attempts=outcome.attempts, first_error=outcome.first_error,
+                )
             else:
-                answer = Answer("ok", payload=outcome.payload, tokens=outcome.tokens, text=json.dumps(outcome.payload))
+                answer = Answer(
+                    "ok", payload=outcome.payload, tokens=outcome.tokens, text=json.dumps(outcome.payload),
+                    attempts=outcome.attempts, first_error=outcome.first_error,
+                )
         with self.lock:
             self.by_round[round_no][spend_role] += answer.tokens
             self.replies.append({"arm": self.arm, "service": service, "round": round_no, "role": role, "text": answer.text})
@@ -190,7 +198,10 @@ def writer_step(run: ArmRun, loop: ServiceLoop, round_no: int, entry: dict) -> N
         prompt=loop_prompts.writer_prompt(run.repo, loop.service, run.arm, loop.rubric, loop.feedback),
         schema=loop_prompts.writer_schema(run.arm),
     )
-    entry["writer"] = {"status": answer.status, "error": answer.error, "tokens": answer.tokens, "files": {}, "rejected": [], "note": "", "note_chars": 0}
+    entry["writer"] = {
+        "status": answer.status, "error": answer.error, "attempts": answer.attempts, "first_error": answer.first_error,
+        "tokens": answer.tokens, "files": {}, "rejected": [], "note": "", "note_chars": 0,
+    }
     entry["tokens"]["writer"] = answer.tokens
     if answer.status != "ok":
         return
@@ -206,13 +217,27 @@ def writer_step(run: ArmRun, loop: ServiceLoop, round_no: int, entry: dict) -> N
 
 def critic_step(run: ArmRun, loop: ServiceLoop, round_no: int, entry: dict) -> None:
     entry["rubric_judged"] = loop.rubric
+    rubric_errors: list[str] = []  # the rubric-check errors seen, to tell a rejected revision from a schema failure
+
+    def check_revision(payload: dict) -> None:
+        if "rubric" in payload:
+            try:
+                loop_rubric.check_round_zero(payload["rubric"])
+            except ValueError as problem:
+                rubric_errors.append(str(problem)[:300])
+                raise
+
     answer = run.ask(
         role="critic", spend_role="critic", model=run.critic_model, service=loop.service, round_no=round_no,
         system=loop_prompts.critic_system(loop.service, run.arm),
         prompt=loop_prompts.critic_prompt(run.repo, loop.service, loop.rubric),
-        schema=loop_prompts.critic_schema(run.arm),
+        schema=loop_prompts.critic_schema(run.arm), check=check_revision,
     )
-    entry["critic"] = {"status": answer.status, "error": answer.error, "tokens": answer.tokens, "verdict": "", "findings": []}
+    entry["critic"] = {
+        "status": answer.status, "error": answer.error, "attempts": answer.attempts, "first_error": answer.first_error,
+        "rubric_rejected": answer.status == "invalid" and answer.error in rubric_errors,
+        "tokens": answer.tokens, "verdict": "", "findings": [],
+    }
     entry["tokens"]["critic"] = answer.tokens
     loop.feedback = ""  # an invalid or failed critic leaves the writer with no findings
     if answer.status != "ok":
@@ -249,7 +274,7 @@ def round_zero(run: ArmRun, loop: ServiceLoop) -> None:
         system=loop_prompts.rubric_system(loop.service), prompt=loop_prompts.rubric_prompt(run.repo, loop.service),
         schema=loop_prompts.RUBRIC_SCHEMA, check=lambda payload: loop_rubric.check_round_zero(payload["rubric"]),
     )
-    entry = {"round": 0, "status": answer.status, "error": answer.error, "tokens": {"writer": 0, "critic": answer.tokens}, "rubric": None}
+    entry = {"round": 0, "status": answer.status, "error": answer.error, "attempts": answer.attempts, "first_error": answer.first_error, "tokens": {"writer": 0, "critic": answer.tokens}, "rubric": None}
     loop.rounds.append(entry)
     if answer.status == "ok":
         loop.rubric = entry["rubric"] = answer.payload["rubric"]
@@ -338,7 +363,7 @@ def run_arm(
         "backend": "",  # set by run_row
         "rubric_sha": hashlib.sha256(rubric_bytes).hexdigest() if team_arm else None,
         "services": {
-            loop.service: {"closed": loop.closed, "closed_round": loop.closed_round, "rounds": loop.rounds} for loop in loops
+            loop.service: {"closed": loop.closed, "closed_round": loop.closed_round, "final_rubric": loop.rubric, "rounds": loop.rounds} for loop in loops
         },
         "snapshots": snapshots,
         "final": final,

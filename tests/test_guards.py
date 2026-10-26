@@ -64,6 +64,16 @@ def test_bad_reply_is_retried_once_with_the_error_in_the_prompt():
     assert result.tokens > 0
 
 
+def test_first_error_is_the_first_attempts_error_and_empty_when_attempt_one_was_valid():
+    valid, _ = scripted('{"n": 1}')
+    assert call(valid).first_error == ""
+    fixed, _ = scripted("oops", '{"n": 2}')
+    assert call(fixed).first_error != ""
+    broken, _ = scripted('{"n": "x"}', "still not json")
+    result = call(broken)
+    assert isinstance(result, InvalidAfterRetry) and result.first_error and result.first_error != result.error
+
+
 def test_two_bad_replies_return_invalid_after_retry_not_an_exception():
     backend, prompts = scripted('{"n": "x"}', "still not json")
     result = call(backend)

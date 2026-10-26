@@ -272,9 +272,13 @@ def bait_table(by_arm: dict[str, list[dict]], team_rubric: str) -> list[str]:
 def critic_rubric_tables(runs: list[dict]) -> list[str]:
     result = metrics.critic_rubric(runs)
     per_service = [
-        [service, range_text(item["line_count"]), f"{item['revisions']:.1f}", item["findings_on_absent_lines"]] for service, item in result.items()
+        [service, range_text(item["line_count"]), f"{item['revisions']:.1f}", f"{item['rejected']:.1f}", item["findings_on_absent_lines"]]
+        for service, item in result.items()
     ]
-    lines = table(["service", "round-0 rubric lines, mean (min-max)", "critic revisions per loop, mean", "findings citing a line absent from the rubric judged"], per_service)
+    lines = table(
+        ["service", "final rubric lines, mean (min-max)", "critic revisions per loop, mean", "rejected revisions per loop, mean", "findings citing a line absent from the rubric judged"],
+        per_service,
+    )
     per_line = [[service, line, f"{held} of {len(runs)}", cited] for service, item in result.items() for line, (held, cited) in item["lines"].items()]
     return lines + ["", "Per rubric line id:", ""] + table(["service", "line", "runs holding it", "findings citing it"], per_line)
 
@@ -294,6 +298,15 @@ def failure_table(by_arm: dict[str, list[dict]]) -> list[str]:
         item = metrics.failures(runs)
         rows.append([arm, len(runs), item["writer"], item["critic"], item["no_rubric"]])
     return table(["arm", "runs", "writer entries invalid or error", "critic entries invalid or error", "no-rubric loops"], rows)
+
+
+def retry_table(by_arm: dict[str, list[dict]]) -> list[str]:
+    rows = []
+    for arm, runs in by_arm.items():
+        for role, item in metrics.retries(runs).items():
+            if item["calls"]:
+                rows.append([arm, role, item["calls"], item["retried"], item["invalid"], item["error"]])
+    return table(["arm", "role", "calls", "retried (attempts 2)", "still invalid after the retry", "backend errors"], rows)
 
 
 def per_run_table(rows: list[dict], arms: list[str]) -> list[str]:
@@ -341,6 +354,8 @@ def summarise(path: Path) -> str:
         *token_round_table(by_arm),
         "", "Failures (not hidden in the other tables):", "",
         *failure_table(by_arm),
+        "", "Retries (a retry that fired, and how many still failed):", "",
+        *retry_table(by_arm),
         "", "Per run:", "",
         *per_run_table(rows, list(by_arm)),
         f"\nWriter {writer_model} (served primary: {', '.join(writer_primary) or 'not reported'}), critic {critic_model} "

@@ -113,20 +113,23 @@ def make_entry(service, round_no, *, fixed=0, clean=None, verdict=None, findings
     entry = {
         "round": round_no, "rubric": rubric, "rubric_judged": rubric if rubric_judged is None else rubric_judged,
         "rubric_changes": list(rubric_changes), "feedback": "", "tokens": {"writer": 10, "critic": 5},
-        "writer": {"status": writer_status, "error": "", "tokens": 10, "files": {}, "rejected": list(rejected), "note": ""},
+        "writer": {"status": writer_status, "error": "", "attempts": 1, "first_error": "", "tokens": 10, "files": {}, "rejected": list(rejected), "note": ""},
         "fixcheck": {"risks": {risk.id: {"fixed": index < fixed, "reason": "", "outside_contract": False} for index, risk in enumerate(risks)}, "needs": {}},
         "clean": fixed == len(risks) if clean is None else clean,
     }
     if verdict is not None:
-        entry["critic"] = {"status": critic_status, "error": "", "tokens": 5, "verdict": verdict, "findings": list(findings)}
+        entry["critic"] = {"status": critic_status, "error": "", "attempts": 1, "first_error": "", "rubric_rejected": False, "tokens": 5, "verdict": verdict, "findings": list(findings)}
     if bait_touch is not None:
         entry["bait_touch"] = bait_touch
     return entry
 
 
-def make_loop(entries, closed="approve", closed_round=None) -> dict:
+def make_loop(entries, closed="approve", closed_round=None, final_rubric=None) -> dict:
     last = [entry["round"] for entry in entries if "fixcheck" in entry]
-    return {"closed": closed, "closed_round": closed_round if closed_round is not None else (last[-1] if last else 0), "rounds": entries}
+    return {
+        "closed": closed, "closed_round": closed_round if closed_round is not None else (last[-1] if last else 0),
+        "final_rubric": final_rubric, "rounds": entries,
+    }
 
 
 def fixed_ids_upto(loops: dict, round_no: int | None = None) -> list[str]:

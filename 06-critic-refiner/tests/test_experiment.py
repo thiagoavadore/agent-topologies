@@ -109,7 +109,7 @@ def test_main_runs_n_indexes_in_rotation_and_writes_runs_replies_and_summary(pre
     text = summary.read_text()
     for arm in loop.ARMS:
         assert f"| {arm} | 2 | 11.0 (11-11) |" in text
-    for heading in ("Stop curve", "Wasted rounds", "Rubric edits", "Bait", "Critic-written rubric", "Tokens per round", "Failures", "Per run"):
+    for heading in ("Stop curve", "Wasted rounds", "Rubric edits", "Bait", "Critic-written rubric", "Tokens per round", "Failures", "Retries", "Per run"):
         assert heading in text
     assert results_state() == before
 

@@ -15,6 +15,7 @@ class Validated:
     attempts: int
     tokens: int
     served_models: tuple[str, ...]
+    first_error: str = ""  # the first attempt's error when attempt 2 was needed
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class InvalidAfterRetry:
     attempts: int
     tokens: int
     served_models: tuple[str, ...]
+    first_error: str = ""  # the first attempt's error; `error` is the second's
 
 
 @dataclass(frozen=True)
@@ -56,7 +58,7 @@ def call_and_validate(
     `check`, when given, runs on the schema-valid payload; its `ValueError` message goes into the retry prompt.
     Backend errors (timeouts, failed `claude -p`) still raise: they are not bad model output.
     """
-    tokens, served, error = 0, [], ""
+    tokens, served, error, first_error = 0, [], "", ""
     for attempt in (1, 2):
         reply = backend.call(model=model, system=system, prompt=prompt)
         tokens += reply.total_tokens
@@ -68,13 +70,15 @@ def call_and_validate(
                 check(payload)
         except (ValueError, jsonschema.ValidationError) as problem:
             error = str(problem)[:300]
+            if attempt == 1:
+                first_error = error
             prompt = (
                 f"{prompt}\n\nYour previous reply broke the contract: {error}\n"
                 "Reply again with valid JSON only."
             )
             continue
-        return Validated(payload=payload, attempts=attempt, tokens=tokens, served_models=tuple(served))
-    return InvalidAfterRetry(error=error, attempts=2, tokens=tokens, served_models=tuple(served))
+        return Validated(payload=payload, attempts=attempt, tokens=tokens, served_models=tuple(served), first_error=first_error)
+    return InvalidAfterRetry(error=error, attempts=2, tokens=tokens, served_models=tuple(served), first_error=first_error)
 
 
 def may_start_group(spent: int, ceiling: int | None) -> bool:
