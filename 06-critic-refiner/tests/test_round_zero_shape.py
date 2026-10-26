@@ -82,4 +82,6 @@ def test_retry_fails_closes_the_loop_no_rubric_at_round_zero(tmp_path):
     record, _, _ = run_one("critic-writes", BadThenGood(bad, bad), tmp_path)
     loop_record = record["services"][SERVICE]
     assert loop_record["rounds"][0]["status"] == "invalid"
+    assert "- <LETTERS>-<n>: <text>" in loop_record["rounds"][0]["error"]
+    assert "- FT-OWNER: x" in loop_record["rounds"][0]["error"]
     assert (loop_record["closed"], loop_record["closed_round"]) == ("no-rubric", 0)
