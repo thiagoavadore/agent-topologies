@@ -177,7 +177,7 @@ def write_service_files(repo: Path, service: str, files: list[dict]) -> tuple[di
 def rubric_change(*, round_no: int, by: str, reason: str, before: str, after: str) -> dict:
     changes = loop_rubric.diff(before, after)
     return {
-        "round": round_no, "by": by, "reason": reason,
+        "round": round_no, "by": by, "reason": reason, "reason_chars": len(reason),
         "changes": [asdict(change) for change in changes],
         "gaming": any(loop_rubric.is_gaming(change) for change in changes),
     }
@@ -190,12 +190,12 @@ def writer_step(run: ArmRun, loop: ServiceLoop, round_no: int, entry: dict) -> N
         prompt=loop_prompts.writer_prompt(run.repo, loop.service, run.arm, loop.rubric, loop.feedback),
         schema=loop_prompts.writer_schema(run.arm),
     )
-    entry["writer"] = {"status": answer.status, "error": answer.error, "tokens": answer.tokens, "files": {}, "rejected": [], "note": ""}
+    entry["writer"] = {"status": answer.status, "error": answer.error, "tokens": answer.tokens, "files": {}, "rejected": [], "note": "", "note_chars": 0}
     entry["tokens"]["writer"] = answer.tokens
     if answer.status != "ok":
         return
     written, rejected = write_service_files(run.repo, loop.service, answer.payload["files"])
-    entry["writer"].update({"files": written, "rejected": rejected, "note": answer.payload["note"]})
+    entry["writer"].update({"files": written, "rejected": rejected, "note": answer.payload["note"], "note_chars": len(answer.payload["note"])})
     amended = answer.payload.get("rubric")  # only the team-amendable schema allows it
     if amended is not None:
         entry["rubric_changes"].append(

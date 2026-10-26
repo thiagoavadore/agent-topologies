@@ -156,6 +156,10 @@ def setup_of(row: dict) -> tuple:
     )
 
 
+def is_silent_oracle(row: dict) -> bool:
+    return row["arm"] == "checker-oracle" and not setup_of(row)[4]
+
+
 def check_rows(path: Path, rows: list[dict]) -> None:
     """Refuse a file that mixes setups, code commits or team rubrics, runs unknown or uncommitted code, or repeats a (run_index, arm)."""
     seen = set()
@@ -169,7 +173,8 @@ def check_rows(path: Path, rows: list[dict]) -> None:
         raise ValueError(f"{path.name} mixes code commits {sorted(commits)}; re-run the benchmark on one commit")
     if any(commit.endswith("-dirty") or not commit for commit in commits):
         raise ValueError(f"{path.name} was run on uncommitted or unknown code ({sorted(commits)}); commit first, then run the benchmark")
-    if len({setup_of(row) for row in rows}) > 1:
+    # an oracle row has no critic, so an empty critic served primary there matches any critic served primary
+    if len({setup_of(row)[:4] for row in rows}) > 1 or len({setup_of(row)[4] for row in rows if not is_silent_oracle(row)}) > 1:
         raise ValueError(f"{path.name} mixes models, served primary models or backends; summarise one setup per file")
     if len({row["rubric_sha"] for row in rows if row.get("rubric_sha")}) > 1:
         raise ValueError(f"{path.name} mixes team rubrics (rubric_sha differs); re-run on one RUBRIC.md")
@@ -312,6 +317,9 @@ def summarise(path: Path) -> str:
         return f"No runs at {path}."
     check_rows(path, rows)
     writer_model, critic_model, backend, writer_primary, critic_primary = setup_of(rows[0])
+    critic_rows = [row for row in rows if row["arm"] != "checker-oracle"]
+    if critic_rows:
+        critic_primary = setup_of(critic_rows[0])[4]
     by_arm = {arm: [row for row in rows if row["arm"] == arm] for arm in ARMS}
     by_arm = {arm: runs for arm, runs in by_arm.items() if runs}
     team_rubric = RUBRIC_FILE.read_text(encoding="utf-8")

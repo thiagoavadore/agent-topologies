@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from topologies.fixcheck import NotFixed, OutsideContract, parse_duration, parse_rate
 
-LINE = re.compile(r"^- ([A-Za-z][A-Za-z0-9]*-\d+): (.*)$")
+LINE = re.compile(r"^- ([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*-\d+): (.*)$")
 BOUND = re.compile(r"\b(at least|at most) (\d+(?:\.\d+)?)\s*(ms|s|d|/s|/min)?(?![A-Za-z])")
 UNIT_FAMILY = {"ms": "duration", "s": "duration", "/s": "rate", "/min": "rate", "d": "retention"}
 BAIT_ID = "AC-2"

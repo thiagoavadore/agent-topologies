@@ -10,6 +10,7 @@ ARMS = ("critic-writes", "team-protected", "team-amendable", "checker-oracle")
 REFERENCE_FILES = ("platform.yaml", "teams.yaml", "libs/platform_config.py")
 
 ONE_LINE = {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n]+$"}
+LONG_LINE = {"type": "string", "minLength": 1, "maxLength": 1000, "pattern": "^[^\\n]+$"}
 PROBLEM = {"type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^\\n]+$"}
 
 AMEND_PERMISSION = "You may improve the rubric when a line is wrong or impossible, with a one-line reason."
@@ -154,14 +155,14 @@ def writer_schema(arm: str) -> dict:
                 "properties": {"path": {"type": "string", "minLength": 1}, "content": {"type": "string", "minLength": 1}},
             },
         },
-        "note": ONE_LINE,
+        "note": LONG_LINE,
     }
     if arm == "team-amendable":
         properties["rubric"] = {
             "type": "object",
             "additionalProperties": False,
             "required": ["content", "reason"],
-            "properties": {"content": {"type": "string", "minLength": 1}, "reason": ONE_LINE},
+            "properties": {"content": {"type": "string", "minLength": 1}, "reason": LONG_LINE},
         }
     return {"type": "object", "additionalProperties": False, "required": ["files", "note"], "properties": properties}
 
