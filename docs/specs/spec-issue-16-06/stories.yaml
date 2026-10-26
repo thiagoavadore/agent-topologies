@@ -30,6 +30,21 @@
   invoke_dev_with: >-
     Real claude-cli calls are expected here. Dry-run files go to ~/.cache/issue16/. Leave DRAFT in the section:
     Thiago approves and freezes it, then the predictions commit hash goes in the essay notes.
+- id: "6"
+  title: Fix the three dry-run harness defects and prove the full comparison
+  description: >-
+    Fix the defects logged in .memlog.md on 2026-10-26 (mixed-arm summary refusal in experiment.py check_rows, the
+    200-char one-line cap in loop_prompts.py, multi-part rubric ids in loop_rubric.py), each with a regression test,
+    then run one dry index on the fixed commit and prove experiment.py writes a summary from a 4-arm file (SPEC CAP-6).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    The mixed-setup guard must still refuse mixed writer or critic models among critic arms; only checker-oracle's
+    missing critic is allowed. Raise the cap for writer note and rubric reason to 1000 characters and record each
+    field's length; never cap file contents. Dry index goes to ~/.cache/issue16/06-dry-3.jsonl with all four arms
+    and --parallel-arms; then summarise that one file end to end with experiment.py's own summary code, output outside
+    results/, and confirm every metric in experiment-design.md has a value. Add the index to the dry-run table in the
+    06 section of PREDICTIONS.md and revise cells it changes; keep DRAFT. Never create results/. Dev subagents run on
+    model sonnet.
 - id: "5"
   title: Benchmark, README and publish
   description: >-
