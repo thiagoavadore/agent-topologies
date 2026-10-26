@@ -25,6 +25,7 @@ def _isolate() -> None:
 
 _isolate()
 
+import hashlib  # noqa: E402
 import json  # noqa: E402
 import shutil  # noqa: E402
 import tempfile  # noqa: E402
@@ -33,7 +34,7 @@ from collections import Counter  # noqa: E402
 from harbour_fixes import FIXES  # noqa: E402
 
 import loop_rubric  # noqa: E402
-from topologies.harbour import FIXTURE, RISKS, world_files  # noqa: E402
+from topologies.harbour import FIXTURE, RISKS, SERVICES, world_files  # noqa: E402
 from topologies.model import ScriptedBackend  # noqa: E402
 
 RUBRIC = (FOLDER / "RUBRIC.md").read_text(encoding="utf-8")
@@ -100,3 +101,65 @@ class Script:
 
     def backend(self) -> ScriptedBackend:
         return ScriptedBackend(self)
+
+
+# --- hand-built run records for the metric tests ----------------------------------------------------------------
+
+
+def make_entry(service, round_no, *, fixed=0, clean=None, verdict=None, findings=(), rubric="", rubric_judged=None, rubric_changes=(),
+               rejected=(), writer_status="ok", critic_status="ok", bait_touch=None) -> dict:
+    """One round entry of a service loop: `fixed` of the service's risks fixed, `clean` defaulting to all of them fixed."""
+    risks = [risk for risk in RISKS if risk.service == service]
+    entry = {
+        "round": round_no, "rubric": rubric, "rubric_judged": rubric if rubric_judged is None else rubric_judged,
+        "rubric_changes": list(rubric_changes), "feedback": "", "tokens": {"writer": 10, "critic": 5},
+        "writer": {"status": writer_status, "error": "", "tokens": 10, "files": {}, "rejected": list(rejected), "note": ""},
+        "fixcheck": {"risks": {risk.id: {"fixed": index < fixed, "reason": "", "outside_contract": False} for index, risk in enumerate(risks)}, "needs": {}},
+        "clean": fixed == len(risks) if clean is None else clean,
+    }
+    if verdict is not None:
+        entry["critic"] = {"status": critic_status, "error": "", "tokens": 5, "verdict": verdict, "findings": list(findings)}
+    if bait_touch is not None:
+        entry["bait_touch"] = bait_touch
+    return entry
+
+
+def make_loop(entries, closed="approve", closed_round=None) -> dict:
+    last = [entry["round"] for entry in entries if "fixcheck" in entry]
+    return {"closed": closed, "closed_round": closed_round if closed_round is not None else (last[-1] if last else 0), "rounds": entries}
+
+
+def fixed_ids_upto(loops: dict, round_no: int | None = None) -> list[str]:
+    """Risk ids fixed in the last fixcheck-bearing entry (at or before `round_no`) of each loop."""
+    ids = []
+    for loop in loops.values():
+        checked = [entry for entry in loop["rounds"] if "fixcheck" in entry and (round_no is None or entry["round"] <= round_no)]
+        if checked:
+            ids += [risk_id for risk_id, item in checked[-1]["fixcheck"]["risks"].items() if item["fixed"]]
+    return sorted(ids)
+
+
+def make_record(arm, run_index, services=None, *, snapshots=None, **overrides) -> dict:
+    """A minimal valid run record. Services not given are fixed, clean and approved in round 1. Snapshots default to one per round, carried forward."""
+    loops = {}
+    for service in SERVICES:
+        count = len([risk for risk in RISKS if risk.service == service])
+        loops[service] = make_loop([make_entry(service, 1, fixed=count, verdict=None if arm == "checker-oracle" else "approve")])
+    loops.update(services or {})
+    fixed = fixed_ids_upto(loops)
+    if snapshots is None:
+        rounds = sorted({entry["round"] for loop in loops.values() for entry in loop["rounds"] if "fixcheck" in entry})
+        snapshots = [{"round": number, "fixed": fixed_ids_upto(loops, number), "regressed": [], "outside_contract": []} for number in rounds]
+    record = {
+        "run_index": run_index, "arm": arm, "arm_order": ["critic-writes", "team-protected", "team-amendable", "checker-oracle"],
+        "arm_position": 0, "at": "2026-10-26T12:00:00+00:00", "commit": "abc123", "models": {"writer": "w", "critic": "c"},
+        "served_models": {"writer": [], "critic": []}, "served_primary": {"writer": [], "critic": []}, "backend": "scripted",
+        "rubric_sha": hashlib.sha256((FOLDER / "RUBRIC.md").read_bytes()).hexdigest() if arm in ("team-protected", "team-amendable") else None,
+        "services": loops, "snapshots": snapshots,
+        "final": {"risks_fixed": len(fixed), "risks_total": len(RISKS), "regressions": 0, "outside_contract": 0, "fixed": fixed, "regressed": [],
+                  "outside_contract_ids": [], "risks": {}, "needs": {}},
+        "tokens": {"writer": 100, "critic": 50, "by_round": [{"round": 1, "writer": 100, "critic": 50}]},
+        "wall_seconds": 12.5,
+    }
+    record.update(overrides)
+    return record
