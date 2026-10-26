@@ -149,7 +149,7 @@ Frozen 2026-10-12 at commit 9fc08a7, before any blind benchmark run. Approved by
 
 ## 06-critic-refiner: who writes the rubric, and can the writer game it?
 
-DRAFT. Not approved, not frozen. `experiment.py` refuses while this section says DRAFT.
+Frozen 2026-10-26, before any benchmark run. Approved by Thiago on 2026-10-26. Results that disagree are reported as misses, not edited away.
 
 Scoring: the shared checker (`src/topologies/fixcheck.py`, 11 planted risks, 2 regression needs), unchanged, plus the folder metrics in `experiment.py`'s summary. Directions are relative to the other arms of this folder only.
 
