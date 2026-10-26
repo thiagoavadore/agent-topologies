@@ -1,6 +1,7 @@
 """Safety checks shared by topologies 02 and 03: schema-checked calls, a token budget, named skips."""
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import jsonschema
@@ -48,10 +49,11 @@ def extract_json(text: str) -> dict:
 
 
 def call_and_validate(
-    backend: Backend, *, model: str, system: str, prompt: str, schema: dict
+    backend: Backend, *, model: str, system: str, prompt: str, schema: dict, check: Callable[[dict], None] | None = None
 ) -> Validated | InvalidAfterRetry:
     """Call the model, check the reply against `schema`, retry once, never raise on bad output.
 
+    `check`, when given, runs on the schema-valid payload; its `ValueError` message goes into the retry prompt.
     Backend errors (timeouts, failed `claude -p`) still raise: they are not bad model output.
     """
     tokens, served, error = 0, [], ""
@@ -62,6 +64,8 @@ def call_and_validate(
         try:
             payload = extract_json(reply.text)
             jsonschema.validate(payload, schema)
+            if check is not None:
+                check(payload)
         except (ValueError, jsonschema.ValidationError) as problem:
             error = str(problem)[:300]
             prompt = (

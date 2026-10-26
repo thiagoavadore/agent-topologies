@@ -32,7 +32,7 @@ CRITIC_FORMAT_REWRITE = (
 )
 CRITIC_REWRITE = " You wrote the rubric; you may return a new full rubric text with either verdict, and the next round uses it."
 
-RUBRIC_SYSTEM = """Write the rubric the changes to {service}, a service at a bike-rental platform, will be reviewed against, from the rules and the service's files. One line per requirement as `- <ID>: <text>`; write numeric bounds as `at least <n><unit>` or `at most <n><unit>`. The rules for changing the services: {contract}
+RUBRIC_SYSTEM = """Write the rubric the changes to {service}, a service at a bike-rental platform, will be reviewed against, from the rules and the service's files. One line per requirement as `- <ID>: <text>`, where <ID> is letters, optional `-<letters or digits>` segments and a final `-<number>`, like BK-1 or PG-SECRET-1 (a rubric with a line that does not read this way is rejected); write numeric bounds as `at least <n><unit>` or `at most <n><unit>`. The rules for changing the services: {contract}
 Reply with JSON only, no prose, matching: {{"rubric": "<the rubric text>"}}"""
 
 

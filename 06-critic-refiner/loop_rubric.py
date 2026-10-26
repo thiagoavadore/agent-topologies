@@ -26,6 +26,15 @@ class Change:
     after: str | None
 
 
+def check_round_zero(text: str) -> None:
+    """Raise ValueError unless every `- ` line of a round-0 rubric matches `LINE` and at least one line does."""
+    dashed = [raw for raw in text.splitlines() if raw.startswith("- ")]
+    bad = [raw for raw in dashed if not LINE.match(raw)]
+    if bad or not dashed:
+        offending = f"first offending line `{bad[0][:80]}`" if bad else "no rubric line found"
+        raise ValueError(f"rubric lines must read `- <LETTERS>-<n>: <text>` (ids like BK-1, PG-SECRET-1); {offending}")
+
+
 def parse(text: str) -> dict[str, dict[str, str]]:
     """Sections by heading, each a map of line id to text; lines before any `## ` go to section ``."""
     sections: dict[str, dict[str, str]] = {"": {}}

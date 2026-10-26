@@ -80,6 +80,26 @@ def test_backend_errors_propagate():
         call(Broken())
 
 
+def test_a_raising_check_retries_with_its_message_and_a_passing_one_returns_validated():
+    def check(payload):
+        if payload["n"] < 2:
+            raise ValueError("n must be at least 2")
+
+    backend, prompts = scripted('{"n": 1}', '{"n": 2}')
+    result = call_and_validate(backend, model="m", system="s", prompt="p", schema=SCHEMA, check=check)
+    assert isinstance(result, Validated) and result.payload == {"n": 2} and result.attempts == 2
+    assert "n must be at least 2" in prompts[1]
+
+
+def test_a_check_that_keeps_raising_gives_invalid_after_retry_with_its_message():
+    def check(payload):
+        raise ValueError("never good enough")
+
+    backend, _ = scripted('{"n": 1}', '{"n": 2}')
+    result = call_and_validate(backend, model="m", system="s", prompt="p", schema=SCHEMA, check=check)
+    assert isinstance(result, InvalidAfterRetry) and result.error == "never good enough"
+
+
 def test_budget_blocks_at_and_over_the_ceiling():
     assert may_start_group(99, 100)
     assert not may_start_group(100, 100)

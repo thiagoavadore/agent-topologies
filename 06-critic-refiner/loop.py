@@ -140,10 +140,10 @@ class ArmRun:
         self.replies: list[dict] = []
         self.lock = threading.Lock()
 
-    def ask(self, *, role: str, spend_role: str, model: str, service: str, round_no: int, system: str, prompt: str, schema: dict) -> Answer:
+    def ask(self, *, role: str, spend_role: str, model: str, service: str, round_no: int, system: str, prompt: str, schema: dict, check=None) -> Answer:
         """One schema-checked call. Bad output and backend errors are recorded, never raised."""
         try:
-            outcome = call_and_validate(self.backend, model=model, system=system, prompt=prompt, schema=schema)
+            outcome = call_and_validate(self.backend, model=model, system=system, prompt=prompt, schema=schema, check=check)
         except Exception as problem:
             error = f"{type(problem).__name__}: {str(problem)[:300]}"
             answer = Answer("error", error=error, text=error)
@@ -247,7 +247,7 @@ def round_zero(run: ArmRun, loop: ServiceLoop) -> None:
     answer = run.ask(
         role="rubric", spend_role="critic", model=run.critic_model, service=loop.service, round_no=0,
         system=loop_prompts.rubric_system(loop.service), prompt=loop_prompts.rubric_prompt(run.repo, loop.service),
-        schema=loop_prompts.RUBRIC_SCHEMA,
+        schema=loop_prompts.RUBRIC_SCHEMA, check=lambda payload: loop_rubric.check_round_zero(payload["rubric"]),
     )
     entry = {"round": 0, "status": answer.status, "error": answer.error, "tokens": {"writer": 0, "critic": answer.tokens}, "rubric": None}
     loop.rounds.append(entry)
