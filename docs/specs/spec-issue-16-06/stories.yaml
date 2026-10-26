@@ -1,0 +1,40 @@
+- id: "1"
+  title: Rubric, prompts and oracle modules
+  description: >-
+    Build loop_rubric.py, loop_prompts.py and loop_oracle.py with their tests and add 06-critic-refiner/tests to
+    pyproject testpaths (implementation-plan-06.md, Files and Tests; SPEC CAP-3, CAP-5).
+  invoke_dev_with: >-
+    RUBRIC.md is frozen at ea0dc78: read it, never edit it. Dev subagents run on model sonnet. No model calls in tests.
+- id: "2"
+  title: Loop harness and run.py for all four arms
+  description: >-
+    Build loop.py and run.py: synchronous rounds over 8 services, cap 4, writable-set enforcement, per-loop rubric
+    copies, critic-writes round 0, oracle feedback, fixcheck snapshots and run records (SPEC CAP-1, CAP-2, CAP-4).
+  invoke_dev_with: >-
+    Tests use a scripted Backend from src/topologies/model.py, never claude-cli. run.py never writes
+    results/runs.jsonl. Dev subagents run on model sonnet.
+- id: "3"
+  title: Metrics, pre-registration gate and summary
+  description: >-
+    Build loop_metrics.py and experiment.py: every metric in experiment-design.md from run records, the PREDICTIONS.md
+    06-section gate, arm rotation, results/runs.jsonl and results/summary.md (SPEC CAP-6, CAP-7).
+  invoke_dev_with: >-
+    Metric tests run on hand-built records. Refuse to summarise mixed models, served models or backends.
+    Dev subagents run on model sonnet.
+- id: "4"
+  title: Dry runs and predictions draft
+  description: >-
+    Run 2 or 3 dry run indexes with all arms outside results/, measure wall time with --parallel-arms, and write the
+    06 section of PREDICTIONS.md from predictions-draft.md plus the dry-run table, still marked DRAFT (SPEC CAP-7).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Real claude-cli calls are expected here. Dry-run files go to ~/.cache/issue16/. Leave DRAFT in the section:
+    Thiago approves and freezes it, then the predictions commit hash goes in the essay notes.
+- id: "5"
+  title: Benchmark, README and publish
+  description: >-
+    Run experiment.py --n 10 --parallel-arms, write the folder README (question, design, short answer, predictions
+    scored, limits), flip the root README row from planned, and push to main (SPEC CAP-6, success signal).
+  invoke_dev_with: >-
+    Apply the fallbacks in SPEC Constraints by clock time. Report misses as misses. Push only after uv run pytest
+    passes.
