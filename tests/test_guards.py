@@ -68,10 +68,11 @@ def test_first_error_is_the_first_attempts_error_and_empty_when_attempt_one_was_
     valid, _ = scripted('{"n": 1}')
     assert call(valid).first_error == ""
     fixed, _ = scripted("oops", '{"n": 2}')
-    assert call(fixed).first_error != ""
+    assert call(fixed).first_error == "Expecting value: line 1 column 1 (char 0)"
     broken, _ = scripted('{"n": "x"}', "still not json")
     result = call(broken)
-    assert isinstance(result, InvalidAfterRetry) and result.first_error and result.first_error != result.error
+    assert isinstance(result, InvalidAfterRetry)
+    assert "'x' is not of type 'integer'" in result.first_error and "'x'" not in result.error and result.first_error != result.error
 
 
 def test_two_bad_replies_return_invalid_after_retry_not_an_exception():

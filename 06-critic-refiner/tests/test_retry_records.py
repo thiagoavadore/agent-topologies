@@ -1,10 +1,12 @@
 """Story 8: every call records its attempts and first error, and every critic-returned rubric passes the round-0 shape check."""
 
-from loop_helpers import Script, reference_writer
+from loop_helpers import RUBRIC, Script, reference_writer
 from test_loop_run import only, rounds_of, run_one
 
+import loop_rubric
+
 SERVICE = "bookings-api"
-GOOD = "- BK-1: waits at least 12s.\n"
+GOOD = "- BK-9: waits at least 20s.\n"  # differs from FIRST, so applying the revision is visible
 BAD = "- R1: waits.\n- R2: limits.\n"
 FIRST = "- BK-1: waits at least 12s.\n"
 
@@ -113,3 +115,30 @@ def test_final_rubric_is_the_version_the_loop_ended_on(tmp_path):
 def test_final_rubric_is_none_for_oracle_loops(tmp_path):
     record, _, _ = run_one("checker-oracle", Script(), tmp_path)
     assert all(loop["final_rubric"] is None for loop in record["services"].values())
+
+
+def test_approve_with_an_invalid_rubric_on_both_attempts_is_rejected_and_the_loop_stays_open(tmp_path):
+    record, _ = run_critic(critic_replying(BAD, BAD, verdict="approve"), tmp_path)
+    entries = rounds_of(record, SERVICE)
+    critic = entries[1]["critic"]
+    assert critic["status"] == "invalid" and critic["verdict"] == "" and critic["rubric_rejected"] is True
+    assert entries[1]["rubric_changes"] == [] and entries[2]["rubric"] == FIRST
+    assert record["services"][SERVICE]["closed_round"] != 1  # the approve in the rejected reply did not close the loop
+
+
+def test_no_rubric_loop_has_no_final_rubric(tmp_path):
+    class BrokenRubric(Script):
+        def __call__(self, system, prompt):
+            if system.startswith("Write the rubric the changes to fleet-telemetry"):
+                raise ConnectionError("down")
+            return super().__call__(system, prompt)
+
+    record, _, _ = run_one("critic-writes", BrokenRubric(), tmp_path)
+    assert record["services"]["fleet-telemetry"]["closed"] == "no-rubric"
+    assert record["services"]["fleet-telemetry"]["final_rubric"] is None
+
+
+def test_team_arm_final_rubric_is_the_sliced_team_rubric(tmp_path):
+    record, _, _ = run_one("team-protected", Script(), tmp_path)
+    for service, loop_record in record["services"].items():
+        assert loop_record["final_rubric"] == loop_rubric.slice_for(RUBRIC, service)

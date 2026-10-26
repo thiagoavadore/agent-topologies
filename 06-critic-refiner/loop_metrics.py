@@ -224,11 +224,11 @@ def critic_rubric(runs: list[dict]) -> dict[str, dict]:
         absent = 0
         for record in runs:
             loop = record["services"][service]
-            if loop["final_rubric"] is not None:  # the version the loop ended on; None for a loop that never got a rubric
+            if loop.get("final_rubric") is not None:  # the version the loop ended on; None for a loop that never got a rubric
                 counts.append(len(loop_rubric.lines_by_id(loop["final_rubric"])))
-            rejected.append(sum(1 for entry in loop["rounds"] if entry.get("critic", {}).get("rubric_rejected")))
             if loop["closed"] != "no-rubric":  # a loop that never got a rubric has no revisions to average, like it has no line count
                 revisions.append(sum(1 for entry in loop["rounds"] for edit in entry.get("rubric_changes", []) if edit["by"] == "critic"))
+                rejected.append(sum(1 for entry in loop["rounds"] if entry.get("critic", {}).get("rubric_rejected")))
             ids_seen = set()
             for entry in loop["rounds"]:
                 judged = loop_rubric.lines_by_id(entry.get("rubric_judged") or "")

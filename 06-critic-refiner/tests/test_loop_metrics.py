@@ -315,6 +315,16 @@ def test_critic_line_count_reads_the_final_rubric_not_round_zero():
     assert result["line_count"] == (5.0, 5, 5)
 
 
+def test_critic_rubric_tolerates_rows_without_final_rubric_and_skips_no_rubric_loops_in_rejected():
+    entry = make_entry("bookings-api", 1, fixed=2, verdict="approve")
+    old = make_record("critic-writes", 0, bookings(entry))
+    del old["services"]["bookings-api"]["final_rubric"]
+    zero = {"round": 0, "status": "error", "error": "x", "tokens": {"writer": 0, "critic": 0}, "rubric": None}
+    broken = make_record("critic-writes", 1, {"bookings-api": make_loop([zero], "no-rubric", 0)})
+    result = metrics.critic_rubric([old, broken])["bookings-api"]
+    assert result["line_count"] == (0.0, 0.0, 0.0) and result["rejected"] == 0.0
+
+
 def test_rejected_revisions_are_counted_per_loop():
     entry = make_entry("bookings-api", 1, fixed=2, verdict="revise", rubric="- BK-1: a\n")
     entry["critic"]["rubric_rejected"] = True
