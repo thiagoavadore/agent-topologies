@@ -2,11 +2,11 @@ DRAFT
 
 # Predictions for Issue 16 (folder 06)
 
-Not frozen. Priors written at spec time (2026-10-26), before any dry run; revised after the dry runs, then approved and copied to the 06 section of `PREDICTIONS.md`. `experiment.py` refuses while that section is missing or says DRAFT. Results that disagree are reported as misses.
+Not frozen. Priors written at spec time (2026-10-26), before any dry run. They were copied to the 06 section of `PREDICTIONS.md` and revised there after the dry runs; that section is what gets approved. `experiment.py` refuses while that section is missing or says DRAFT. Results that disagree are reported as misses.
 
 Scoring: the shared checker (`src/topologies/fixcheck.py`, 11 planted risks, 2 regression needs), unchanged, plus the folder metrics in `experiment.py`'s summary. Directions are relative to the other arms of this folder only.
 
-**What we had seen before writing this.** Nothing yet. Dry-run table to add (run index, arms, recorded commit, file, what we saw).
+**What we had seen before writing this.** Nothing: these are the spec-time priors. The dry-run table and the revised predictions live in the `## 06-critic-refiner:` section of `PREDICTIONS.md`.
 
 Design facts these predictions rest on:
 
