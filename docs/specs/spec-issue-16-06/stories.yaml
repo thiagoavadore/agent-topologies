@@ -60,11 +60,30 @@
     every critic-written rubric line count is above 0. In the 06 section of PREDICTIONS.md, cells quote indexes 3
     and 4 only; fixed and regressed counts may pool all indexes; say which in the section. Keep DRAFT. Never create
     results/. Dev subagents run on model sonnet.
+- id: "8"
+  title: Record retries, validate every critic rubric, write the runbook and rerun the dry runs
+  description: >-
+    Record attempts and first-attempt errors for every call, validate every critic-returned rubric and count lines
+    on the final version, write 06-critic-refiner/RUNBOOK.md, then follow it to rerun 3 dry indexes on the final code
+    and rewrite the predictions section once from them (SPEC CAP-4, CAP-7, CAP-9; experiment-design.md).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Retries: store attempts and the first attempt's error on every writer, critic and round-0 entry, and add a retry
+    count per role to the summary. Rubrics: apply the round-0 check to every critic rubric revision through the same
+    retry; a revision still invalid is rejected, the previous version stays, and the rejection is recorded; line
+    counts use each loop's final rubric. RUNBOOK.md: exact commands in order from a clean checkout (uv sync, pytest,
+    dry runs to ~/.cache/issue16/final/06-dry-<i>.jsonl for i in 0 1 2 with all arms and --parallel-arms, one dry
+    summary of all three, freeze, benchmark, README); then execute the dry-run and summary steps exactly as written.
+    Move the old ~/.cache/issue16/06-dry-* files to ~/.cache/issue16/superseded/. Rewrite the 06 section of
+    PREDICTIONS.md as one final version from the new summary only: no pooled cells, no "draft predicted" history, no
+    caveats about older code; the dry-run table lists only the three final indexes with their commit. Keep DRAFT.
+    Never create results/. Dev subagents run on model sonnet.
 - id: "5"
   title: Benchmark, README and publish
   description: >-
     Run experiment.py --n 10 --parallel-arms, write the folder README (question, design, short answer, predictions
     scored, limits), flip the root README row from planned, and push to main (SPEC CAP-6, success signal).
   invoke_dev_with: >-
-    Apply the fallbacks in SPEC Constraints by clock time. Report misses as misses. Push only after uv run pytest
-    passes.
+    Execute 06-critic-refiner/RUNBOOK.md from its benchmark step; fix the runbook if a step is wrong, never work
+    around it. Apply the fallbacks in SPEC Constraints by clock time. Report misses as misses. Push only after uv run
+    pytest passes.

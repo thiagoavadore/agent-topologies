@@ -37,6 +37,9 @@ Issue 15 (published 13 Oct 2026) closed with: "Next week, the oracle. A critic t
 - **CAP-6**
   - **intent:** The benchmark turns runs into a per-arm result the issue can quote.
   - **success:** `uv run 06-critic-refiner/experiment.py --n 10` writes `results/runs.jsonl` and `results/summary.md` with every metric in `experiment-design.md`; the README states question, design, short answer, predictions scored, limits; the root README row is flipped from "planned".
+- **CAP-9**
+  - **intent:** The whole run is reproducible from one runbook, so any fix is followed by rerunning the steps it invalidates.
+  - **success:** `06-critic-refiner/RUNBOOK.md` lists the commands in order (tests, dry runs, dry summary, predictions input, freeze, benchmark, README); run top to bottom on the final commit, it regenerates the dry-run files and summary the frozen predictions cite.
 - **CAP-7**
   - **intent:** The benchmark is pre-registered.
   - **success:** `experiment.py` refuses while `PREDICTIONS.md` lacks the 06 section or that section says DRAFT; dry runs are disclosed in the frozen predictions; results that disagree are reported as misses.
