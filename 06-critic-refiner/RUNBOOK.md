@@ -2,7 +2,7 @@
 
 One procedure. Run the steps top to bottom on the commit that holds the code and this file. Every dry run, summary and prediction cites that one commit.
 
-Supersede rule: any later change under `06-critic-refiner/` (except `results/`), `src/` or `fixtures/` (the paths `loop.code_commit` checks) supersedes the dry runs. Move `~/.cache/issue16/final/` to `~/.cache/issue16/superseded/final-<old short commit>/` and rerun from step 3. Never pool or caveat runs from two commits.
+Supersede rule: a change to code or data the runs read supersedes the dry runs: any `.py` file or `RUBRIC.md` under `06-critic-refiner/`, or anything under `src/` or `fixtures/`. Check with `git diff --quiet <dry commit> HEAD -- '06-critic-refiner/*.py' 06-critic-refiner/RUBRIC.md src fixtures` (exit 0 means the dry runs stand). Markdown docs (this file, `README.md`) do not supersede. If superseded, move `~/.cache/issue16/final/` to `~/.cache/issue16/superseded/final-<old short commit>/` and rerun from step 3. Never pool or caveat runs from two commits.
 
 `ClaudeCliBackend` may need the Bash sandbox disabled to reach the `claude` CLI. A step that fails as written stops the run.
 
@@ -28,5 +28,6 @@ Supersede rule: any later change under `06-critic-refiner/` (except `results/`),
    Observe: exit 0; the summary has the Retries table and final rubric line counts above 0 for every `critic-writes` service.
 7. Predictions input: rewrite the 06 section of `PREDICTIONS.md` from `~/.cache/issue16/final/06-dry-summary.md`, the three row files and the step 4 times only. It keeps the DRAFT line. Commit it.
 8. Freeze: Thiago approves, deletes the DRAFT line, commits `PREDICTIONS.md`, and records `git rev-parse HEAD`. Observe: `grep -c DRAFT PREDICTIONS.md` prints `0` (DRAFT appears only in the 06 section). Do not run `experiment.py` to check: without `--summarise-only` it runs a paid index into `results/` once the gate passes. Step 9's gate refuses while the section still says DRAFT.
-9. Benchmark: `time uv run 06-critic-refiner/experiment.py --n 10 --parallel-arms`. Observe: `06-critic-refiner/results/runs.jsonl` and `results/summary.md` exist; note the `real` time.
-10. README: write `06-critic-refiner/README.md` from `results/summary.md`, flip the root `README.md` row, run `uv run pytest`, push to `main`. Observe: tests pass, push accepted.
+9. Benchmark. First the supersede check: `git diff --quiet <dry commit> HEAD -- '06-critic-refiner/*.py' 06-critic-refiner/RUBRIC.md src fixtures`, where `<dry commit>` is the commit in the predictions' dry-run table. Observe: exit 0; otherwise go back to step 3. Then `time uv run 06-critic-refiner/experiment.py --n 10 --parallel-arms`. Observe: `06-critic-refiner/results/runs.jsonl` and `results/summary.md` exist; note the `real` time.
+10. README: write `06-critic-refiner/README.md` from `results/summary.md`, flip the root `README.md` row, run `uv run pytest`, commit. Observe: tests pass.
+11. Publish: the work lives on branch `worktree-issue-16-06`. From the main checkout (`~/dev/agent-topologies`, on `main`): `git merge --ff-only worktree-issue-16-06`, then `git push origin main`. Observe: fast-forward, push accepted; note the results commit (`git log -1 --format=%h -- 06-critic-refiner/results`) for the essay.
