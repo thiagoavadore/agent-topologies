@@ -2,15 +2,22 @@
 title: 'Fix the three dry-run harness defects and prove the full comparison'
 type: 'bugfix'
 created: '2026-10-26'
-status: 'in-progress'
+status: 'done'
 baseline_revision: '8155790dc77684276eb9312fb6948e85fadbf179'
 review_loop_iteration: 0
-followup_review_recommended: false
+followup_review_recommended: true
 context:
   - '{project-root}/dev/agent-topologies/.claude/worktrees/issue-16-06/docs/specs/spec-issue-16-06/experiment-design.md'
   - '{project-root}/dev/agent-topologies/.claude/worktrees/issue-16-06/docs/specs/spec-issue-16-06/stories/4-dry-runs-and-predictions-draft.md'
 warnings: ['oversized']
-deferred: []
+deferred:
+  - summary: >-
+      critic-writes round-0 rubrics with ids lacking a hyphen (R1) or a final digit (FT-OWNER) still miss loop_rubric.LINE, so their critic-written rubric line counts read 0.
+    evidence: |-
+      Dry index 3 (06-dry-3-summary.md): bookings-api 0.0 lines (ids R1, R2, ...), fleet-telemetry 0.0 lines (ids FT-OWNER, FT-INSTANCES, ...) and 15 findings citing absent lines; the other six services parse 8 to 14 lines. RUBRIC_SYSTEM says `- <ID>: <text>` without an id shape. Story 6's intent scopes defect 3 to multi-part ids; disclosed as an open item in PREDICTIONS.md and the vault run brief's Technical debt.
+    location: >-
+      06-critic-refiner/loop_prompts.py RUBRIC_SYSTEM; 06-critic-refiner/loop_rubric.py:8
+    severity: medium
 ---
 
 <intent-contract>
@@ -81,6 +88,19 @@ deferred: []
 
 ## Review Triage Log
 
+### 2026-10-26 — Review pass
+- intent_gap: 0
+- bad_spec: 0
+- patch: 3 (high 0, medium 1, low 2)
+- defer: 1 (high 0, medium 1, low 0)
+- reject: 30 (high 0, medium 2, low 28)
+- addressed_findings:
+  - `[medium]` `[patch]` wasted-rounds cells still read "Highest, 5 to 8" for `team-amendable` (and "highest" for `team-protected`) while citing 5.75 vs 5.5 and an index-3 value of 3.0; both now read "about level", `team-amendable` range 3 to 8, revision trail kept.
+  - `[low]` `[patch]` round-1 share cell said "0.95 to 1.00" beside an index-3 value of 1.10; now gives the pooled 4-index share per arm and explains a share above 1.00 (a risk reached, then lost).
+  - `[low]` `[patch]` surprise list implied index 3 already triggered a surprise; now says surprises are scored on the n=10 means.
+
+Note: the planner's AC "every critic-writes service shows a round-0 line count above 0" failed (bookings-api, fleet-telemetry at 0). It went beyond the intent, which asks that every metric has a value (met), so the cause is deferred, not fixed in this story.
+
 ## Design Notes
 
 Defect 1 rule, as code shape: compare `(writer, critic, backend, writer_primary)` over all rows; compare `critic_primary` over rows except `checker-oracle` rows whose `critic_primary` is empty. Keep it explicit, not a wildcard sentinel inside `setup_of`'s tuple.
@@ -96,3 +116,26 @@ Index 3's arm order is `arm_order(3)`; index 3 is the first dry run whose rows a
 - `uv run 06-critic-refiner/experiment.py --n 1` -- expected: "still says DRAFT", exit 1
 - `git diff --quiet 8155790 -- 06-critic-refiner/RUBRIC.md src fixtures` -- expected: exit 0
 - `test ! -e 06-critic-refiner/results` -- expected: exit 0
+
+## Auto Run Result
+
+Status: done
+
+Summary: fixed the three story-4 harness defects in `d3ba083` with 14 regression tests: `check_rows` lets a `checker-oracle` row with an empty critic served primary sit beside critic arms (every other mismatch still refused); writer `note` and amend `reason` cap at 1000 characters, recorded as `note_chars` / `reason_chars`; `loop_rubric.LINE` accepts multi-part ids like `PG-SECRET-1`. Ran dry index 3 on `d3ba083` (all four arms, `--parallel-arms`) to `~/.cache/issue16/06-dry-3.jsonl` and summarised that one 4-arm file with `experiment.py --summarise-only` to `~/.cache/issue16/06-dry-3-summary.md`: every `experiment-design.md` metric has a value. Added index 3 to the `PREDICTIONS.md` 06 dry-run table and revised the cells it changes; DRAFT kept.
+
+Files changed:
+- `06-critic-refiner/experiment.py`: oracle exemption in `check_rows`; footer critic primary from a critic-arm row.
+- `06-critic-refiner/loop_prompts.py`: `LONG_LINE` (1000) for `note` and `reason`.
+- `06-critic-refiner/loop.py`: `note_chars`, `reason_chars` in records.
+- `06-critic-refiner/loop_rubric.py`: multi-part ids in `LINE`.
+- `06-critic-refiner/tests/test_harness_defects.py`: regression tests for every I/O row.
+- `PREDICTIONS.md`: index 3 row, defects marked fixed in `d3ba083`, fourth open item (round-0 id shapes), revised cells over 4 indexes.
+- Outside the repo: `~/.cache/issue16/06-dry-3.jsonl`, `06-dry-3-summary.md`, `replies/3-<arm>.jsonl`; vault run brief `## Technical debt` updated.
+
+Index 3 (arm order checker-oracle > critic-writes > team-protected > team-amendable), fixed / regressed / wall: `critic-writes` 10 / 0 / 127 s (lost `fleet-telemetry.single_point_of_failure` in round 3, cap hit), `team-protected` 11 / 0 / 114 s, `team-amendable` 11 / 0 / 56 s, `checker-oracle` 11 / 0 / 22 s; index wall about 128 s by clock; 0 invalid writer replies; 0 backend errors.
+
+Review: 3 patches applied (medium 1, low 2), 1 deferred, 30 rejected. Follow-up review recommended: true (score 3×1 + 1×2 = 5).
+
+Verification (2026-10-26): `uv run pytest -q` gave `577 passed in 166.00s` (563 + 14; code unchanged since `d3ba083`); `jq -r .commit 06-dry-3.jsonl | sort -u` gave only `d3ba08300460104d72794f269ded478fb18546d2`; `--summarise-only` exited 0; `experiment.py --n 1` printed "Refusing to run: the 06 section of PREDICTIONS.md still says DRAFT." and exited 1; `git diff --quiet 8155790 -- 06-critic-refiner/RUBRIC.md src fixtures` exited 0; `06-critic-refiner/results` absent.
+
+Residual risks: critic-written rubric tables read 0 lines for services whose round-0 ids miss `<letters>-<n>` (deferred; either fix moves the benchmark commit off `d3ba083`). The 4-index cells in `PREDICTIONS.md` pool indexes 0-2 (`5588e88`, note-cap defect) with index 3 (`d3ba083`), disclosed in the section. Index 3 is one run per arm.
