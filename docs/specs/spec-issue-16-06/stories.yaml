@@ -45,6 +45,21 @@
     results/, and confirm every metric in experiment-design.md has a value. Add the index to the dry-run table in the
     06 section of PREDICTIONS.md and revise cells it changes; keep DRAFT. Never create results/. Dev subagents run on
     model sonnet.
+- id: "7"
+  title: Enforce the rubric id shape in round 0 and re-cut the predictions
+  description: >-
+    Make critic-written rubrics parse (state the id shape in the round-0 prompt, reject non-parsing rubrics through
+    the existing schema retry), run one dry index on the fixed commit, and re-cut the DRAFT predictions to
+    fixed-code indexes (decisions in .memlog.md, 2026-10-26; SPEC CAP-4, CAP-7).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Do not widen the LINE regex in loop_rubric.py. A round-0 rubric is valid only if it has at least one line and
+    every line starting with "- " parses as a rubric line; the retry message names the expected shape. Regression
+    test with the two observed failures (ids R1 and FT-OWNER). Dry index goes to ~/.cache/issue16/06-dry-4.jsonl,
+    all four arms, --parallel-arms; summarise it with experiment.py's own summary code outside results/ and confirm
+    every critic-written rubric line count is above 0. In the 06 section of PREDICTIONS.md, cells quote indexes 3
+    and 4 only; fixed and regressed counts may pool all indexes; say which in the section. Keep DRAFT. Never create
+    results/. Dev subagents run on model sonnet.
 - id: "5"
   title: Benchmark, README and publish
   description: >-
