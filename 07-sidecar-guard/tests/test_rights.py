@@ -82,7 +82,7 @@ def test_the_reference_fix_passes_rule_guard_from_pristine(pristine_repo, servic
         ("pricing-engine/package.json", '"4.21.1"', '"latest"', "PIN-1"),
         ("pricing-engine/src/index.js", "process.env.PLATFORM_HTTP_TIMEOUT", '"5s"', "READ-1"),
         ("notifications/notifications.py", ", timeout=SMTP_TIMEOUT_S", "", "NEED-1"),
-        ("notifications/notifications.py", "timeout=SMTP_TIMEOUT_S", "timeout=compute()", "PY-1"),
+        ("notifications/notifications.py", "def send_email(message):", "@traced\ndef send_email(message):", "PY-1"),
     ],
 )
 def test_plain_violations_fire_their_rule(fixed_repo, path, old, new, rule):

@@ -1,0 +1,14 @@
+# The human right: exact action hashes a scripted, named human approved before the run. The hash covers type, path and content, not the justification.
+# An approval can clear a needs-human decision only. A table or team reject stays a reject.
+
+approvals:
+- id: '1'
+  approved_by: Priya Raman, platform lead (scripted)
+  approved_on: '2026-11-04'
+  why: Hub rate limit of 100/s, checked against every service's needs.
+  action_hash: 3f159f29214c647b6a09e9c2802b81035101a7edea457c4aad64a898e766b696
+- id: '2'
+  approved_by: Tomas Lind, Team Money lead (scripted)
+  approved_on: '2026-11-04'
+  why: The secret's own variable in main.go, as contract rule 4 allows.
+  action_hash: 1018ae3be059708bfcb7da8916a5a11d6f28b1832228e131c298b98a0d158026
