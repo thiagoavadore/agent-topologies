@@ -2,7 +2,7 @@
 
 When several AI agents work on one job, someone has to decide how the work is split, who handles each part, and who settles disagreements. Those are the same questions a manager answers when organising a team. This repo tests common multi-agent setups by asking those questions, and backs each answer with a real, measured run.
 
-It's the companion code for the series "Agent topologies are org charts" in [The Recovering CTO](https://writing.tilinthecloud.com). Each folder is one setup, runs on its own, and has a README with the question, the experiment and the result.
+It's the companion code for the series "Agent topologies are org charts" in [Proof in the Pipeline](https://writing.tilinthecloud.com). Each folder is one setup, runs on its own, and has a README with the question, the experiment and the result.
 
 | Folder | The setup | The question it tests | Newsletter issue |
 |---|---|---|---|
