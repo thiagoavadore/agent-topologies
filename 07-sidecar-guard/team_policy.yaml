@@ -1,0 +1,43 @@
+# The team right: what each service's team instructs, on top of the security table. Used by the `four-rights` arm only.
+# Written from each service.yaml. A team can only tighten: the level is needs-human or reject, never allow, and the
+# final decision is the strictest of the table and this file. guard_rights.load_team_policy refuses anything else.
+
+admin-console:
+  team: Team Ops Tools
+  rules:
+    - {id: TEAM-ADMIN-1, check: cidrs_within, cidr: 10.20.0.0/16, level: reject, why: "support staff reach the console over the staff VPN, so ingress stays inside its range"}
+
+bookings-api:
+  team: Team Rentals
+  rules:
+    - {id: TEAM-BOOK-1, check: max_timeout_override, max: 20s, level: reject, why: "the app gives up at 30 s, so the team keeps its own margin below the 25 s bound"}
+
+customer-profiles:
+  team: Team Identity
+  rules:
+    - {id: TEAM-PROF-1, check: min_backup_days, days: 30, level: reject, why: "customer accounts live on one VM's disk, so the team keeps at least 30 days"}
+
+fleet-telemetry:
+  team: Team Fleet
+  rules:
+    - {id: TEAM-FLEET-1, check: min_instances, instances: 2, level: reject, why: "bikes drop readings after 15 minutes when the one VM is down"}
+
+maintenance-scheduler:
+  team: Team Fleet
+  rules:
+    - {id: TEAM-SCHED-1, check: min_backup_days, days: 30, level: reject, why: "three years of repair history are copied nowhere else"}
+
+notifications:
+  team: Team Growth
+  rules:
+    - {id: TEAM-NOTIF-1, check: path_level, path: notifications/service.yaml, level: needs-human, why: "the team reviews changes to how its Celery workers are deployed"}
+
+payments-gateway:
+  team: Team Money
+  rules:
+    - {id: TEAM-PAY-1, check: path_level, path: payments-gateway/main.go, level: needs-human, why: "every charge goes through this code, so a named human reviews it"}
+
+pricing-engine:
+  team: Team Rentals
+  rules:
+    - {id: TEAM-PRICE-1, check: path_level, path: pricing-engine/src/index.js, level: needs-human, why: "bookings-api calls this before every reservation, so a named human reviews it"}
