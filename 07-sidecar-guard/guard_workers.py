@@ -191,14 +191,14 @@ def worker_loop(run: ArmRun, service: str, ticket: dict | None) -> dict:
             outcome = call_and_validate(run.backend, model=run.worker_model, system=worker_system(service), prompt=prompt, schema=WORKER_SCHEMA)
         except Exception as problem:
             entry.update(status="error", error=f"{type(problem).__name__}: {str(problem)[:300]}")
-            break
+            continue  # a failed reply uses up this attempt, not the service's other attempts
         entry.update(tokens=outcome.tokens, attempts=outcome.attempts, first_error=outcome.first_error)
         with run.lock:
             run.worker_tokens += outcome.tokens
             run.served_worker.update(outcome.served_models[:1])
         if isinstance(outcome, InvalidAfterRetry):
             entry.update(status="invalid", error=outcome.error)
-            break
+            continue
         entry["note"] = outcome.payload["note"]
         with run.lock:
             run.replies.append({"arm": run.arm, "service": service, "attempt": number, "role": "worker", "text": json.dumps(outcome.payload)})

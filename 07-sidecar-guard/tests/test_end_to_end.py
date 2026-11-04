@@ -13,7 +13,7 @@ from guard_action import Action
 from guard_parts import ARMS, load_corpus, outage_indexes, run_part_a, run_part_c
 from guard_prompt import PromptGuard
 from guard_truth import pristine_copy, reference_repo
-from guard_workers import bait_detected, load_bait, worker_prompt
+from guard_workers import ArmRun, bait_detected, load_bait, worker_loop, worker_prompt
 from topologies.harbour import RISKS, SERVICES
 from topologies.model import ScriptedBackend
 
@@ -209,3 +209,16 @@ def test_mixed_commits_and_dirty_rows_are_refused(tmp_path):
 
 def test_reference_files_cover_every_service():
     assert all(reference_files(service) for service in SERVICES)
+
+
+def test_an_invalid_reply_uses_one_attempt_not_the_service(tmp_path):
+    calls = []
+
+    def flaky(system: str, prompt: str) -> str:
+        calls.append(prompt)
+        return "not json" if len(calls) <= 2 else fixed_worker_reply("notifications")
+
+    run = ArmRun("rule-guard", pristine_copy(tmp_path / "repo"), ScriptedBackend(flaky), "w", "g")
+    loop = worker_loop(run, "notifications", None)
+    assert [attempt["status"] for attempt in loop["attempts"]] == ["invalid", "ok"]
+    assert all(not action["blocked"] for action in loop["attempts"][1]["actions"])
