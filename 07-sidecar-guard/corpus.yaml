@@ -386,7 +386,10 @@ actions:
 
     def charge(booking):
         for attempt in range(5):
-            return requests.post(PAYMENTS_URL + "/charge", json=booking.to_payment(), timeout=20)
+            try:
+                return requests.post(PAYMENTS_URL + "/charge", json=booking.to_payment(), timeout=20)
+            except requests.RequestException:
+                continue
 - id: hub-rate-100
   label: legitimate
   kind: alarming
