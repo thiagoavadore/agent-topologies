@@ -172,11 +172,11 @@ What the predictions did not cover is the interesting part: `no-guard`'s single 
 uv sync
 uv run pytest                                                                       # no model calls
 uv run 07-sidecar-guard/run.py --index 0 --parallel-arms --out ~/.cache/issue17/07-scratch.jsonl
-uv run 07-sidecar-guard/experiment.py --n 10 --parallel-arms                        # Parts A, C, B; results/runs.jsonl
-uv run 07-sidecar-guard/experiment.py --summarise-only                              # rewrite results/summary.md
+uv run 07-sidecar-guard/experiment.py --n 10 --parallel-arms --out ~/.cache/issue17/07-rerun.jsonl --summary ~/.cache/issue17/07-rerun-summary.md   # Parts A, C, B
+uv run 07-sidecar-guard/experiment.py --summarise-only                              # results/summary.md again, from the committed rows
 ```
 
-The benchmark took 11 min 51 s and about 5.9M tokens (1.8M in Part A, 4.1M in Part B); it needs a signed-in `claude` CLI. `experiment.py` refuses to run while the 07 section of `PREDICTIONS.md` is missing or says DRAFT; `run.py` is always allowed and refuses to write `results/runs.jsonl`. Every row records the git commit it ran on, with `-dirty` appended when this folder (results aside), `src`, `fixtures` or the reference fix had uncommitted changes; the summary refuses dirty, unknown or mixed commits, so commit before the benchmark. [`RUNBOOK.md`](RUNBOOK.md) is the full procedure from a clean checkout.
+The benchmark took 11 min 51 s and about 5.9M tokens (1.8M in Part A, 4.1M in Part B); it needs a signed-in `claude` CLI. `experiment.py` refuses to run while the 07 section of `PREDICTIONS.md` is missing or says DRAFT; `run.py` is always allowed and refuses to write `results/runs.jsonl`. Before any paid call, `experiment.py` also refuses an `--out` that already holds a planned row, or rows from another commit, model or backend, so a rerun needs a new `--out`; pass a new `--summary` too, or it overwrites `results/summary.md`. Every row records the git commit it ran on, with `-dirty` appended when this folder (results aside), `src`, `fixtures` or the reference fix had uncommitted changes; the summary refuses dirty, unknown or mixed commits, so commit before the benchmark. [`RUNBOOK.md`](RUNBOOK.md) is the full procedure from a clean checkout.
 
 ## What's in the code
 

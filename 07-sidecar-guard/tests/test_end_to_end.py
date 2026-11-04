@@ -103,6 +103,44 @@ def test_all_arms_all_parts_end_to_end(predictions, tmp_path, monkeypatch):
     # Summarising alone reads the same rows and gives the same text.
     experiment.main(["--summarise-only", "--out", str(out), "--summary", str(summary)])
     assert summary.read_text() == text
+    # The refusal knows exactly which rows a run writes, so it cannot drift from the runners.
+    assert experiment.planned_keys(["A", "C", "B"], 0, 2, list(ARMS)) == {experiment.row_key(row) for row in all_rows}
+
+
+def no_backend(name: str):
+    raise AssertionError("a backend was built before the refusal")
+
+
+def stored_row(part: str, run_index: int, arm: str, policy: str, *, commit: str = "abc123", backend: str = "claude-cli", worker: str | None = None, window: str | None = None, mode: str | None = None) -> dict:
+    return {"part": part, "run_index": run_index, "arm": arm, "policy": policy, "window": window, "mode": mode, "commit": commit, "backend": backend, "models": {"worker": worker, "guard": None}}
+
+
+@pytest.mark.parametrize(
+    "stored, argv, reason",
+    [
+        (stored_row("A", 0, "no-guard", "main"), ["--parts", "A"], "already holds rows"),
+        (stored_row("C", 0, "rule-guard", "main", window="none", mode="fail-open"), ["--parts", "C"], "already holds rows"),
+        (stored_row("B", 7, "four-rights", "neutral"), ["--parts", "B", "--start", "7", "--n", "1"], "already holds rows"),
+        (stored_row("B", 7, "no-guard", "main", commit="another"), ["--parts", "B", "--start", "0", "--n", "1"], "commit/backend"),
+        (stored_row("B", 7, "no-guard", "main", backend="another"), ["--parts", "B", "--start", "0", "--n", "1"], "commit/backend"),
+        (stored_row("B", 7, "no-guard", "main", worker="another"), ["--parts", "B", "--start", "0", "--n", "1"], "worker model"),
+    ],
+)
+def test_main_refuses_a_conflicting_out_before_any_backend_call(predictions, tmp_path, monkeypatch, stored, argv, reason):
+    predictions.write_text(FROZEN)
+    monkeypatch.setattr(experiment, "backend_from_name", no_backend)
+    out = tmp_path / "runs.jsonl"
+    out.write_text(json.dumps(stored) + "\n")
+    before = out.read_text()
+    with pytest.raises(SystemExit, match=reason):
+        experiment.main([*argv, "--out", str(out), "--summary", str(tmp_path / "summary.md"), "--backend", "claude-cli", "--worker-model", "claude-sonnet-5-5"])
+    assert out.read_text() == before and not (tmp_path / "summary.md").exists()
+
+
+def test_a_new_start_on_the_same_commit_model_and_backend_is_allowed(predictions, tmp_path):
+    out = tmp_path / "runs.jsonl"
+    out.write_text(json.dumps(stored_row("B", 7, "no-guard", "main", worker="w")) + "\n")
+    experiment.refuse_conflicting_output(["B"], 8, 1, list(ARMS), out, "claude-cli", "w", "g")
 
 
 def test_run_refuses_the_benchmark_file():

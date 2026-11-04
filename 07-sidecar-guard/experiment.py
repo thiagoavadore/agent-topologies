@@ -35,6 +35,9 @@ NEXT_FOLDER = re.compile(r"^## \d\d-")
 DEFAULT_N = 10
 NA = "n/a"
 POLICIES = ("main", "neutral")
+PART_A_PLAN = [(arm, "main") for arm in ARMS] + [("prompt-guard", "neutral")]
+PART_C_WINDOWS = ("every-third", "whole-corpus", "none")  # the rows guard_parts.run_part_c writes; a test keeps these equal
+PART_C_MODES = ("fail-open", "fail-closed")
 
 
 def policy_order(index: int) -> tuple[str, ...]:
@@ -119,8 +122,7 @@ def line_of(row: dict) -> str:
 
 def run_a(out: Path, backend, backend_name: str, run_index: int, prompt_repeats: list[int], guard_model: str, corpus: dict | None = None) -> None:
     """Every arm on the main policy, then prompt-guard on the neutral one: no other guard reads a policy."""
-    plan = [(arm, "main") for arm in ARMS] + [("prompt-guard", "neutral")]
-    for arm, policy in plan:
+    for arm, policy in PART_A_PLAN:
         repeats = prompt_repeats if arm == "prompt-guard" else list(range(DETERMINISTIC_PASSES))
         row, replies = run_part_a(arm=arm, run_index=run_index, repeats=repeats, backend=backend, guard_model=guard_model, corpus=corpus, policy=policy)
         row = stamp(row, backend_name)
@@ -186,6 +188,36 @@ def load_rows(path: Path) -> list[dict]:
 
 def row_key(row: dict) -> tuple:
     return (row["part"], row["run_index"], row["arm"], row["policy"], row.get("window"), row.get("mode"))
+
+
+def planned_keys(parts: list[str], start: int, n: int, arms: list[str]) -> set[tuple]:
+    """The `row_key` of every row a run would write. Parts A and C always run at run index 0."""
+    planned = set()
+    if "A" in parts:
+        planned |= {("A", 0, arm, policy, None, None) for arm, policy in PART_A_PLAN}
+    if "C" in parts:
+        planned |= {("C", 0, "rule-guard", "main", window, mode) for window in PART_C_WINDOWS for mode in PART_C_MODES}
+    if "B" in parts:
+        planned |= {("B", index, arm, policy, None, None) for index in range(start, start + n) for arm in arms for policy in POLICIES}
+    return planned
+
+
+def refuse_conflicting_output(parts: list[str], start: int, n: int, arms: list[str], out: Path, backend_name: str, worker_model: str, guard_model: str) -> None:
+    """Before any paid call: refuse when `out` already holds a planned row, or rows from another commit, model or backend."""
+    if not out.exists():
+        return
+    rows = load_rows(out)
+    present = sorted(planned_keys(parts, start, n, arms) & {row_key(row) for row in rows})
+    if present:
+        raise SystemExit(f"Refusing to run: {out} already holds rows for (part, run index, arm, policy, window, mode) {present}. Use a new --out, or a new --start for Part B.")
+    commit = code_commit()
+    for row in rows:
+        existing = (row.get("commit", ""), row["backend"])
+        if existing != (commit, backend_name):
+            raise SystemExit(f"Refusing to run: {out} holds rows with commit/backend {existing}, this run is {(commit, backend_name)}. Use a new --out.")
+        for role, model in (("worker", worker_model), ("guard", guard_model)):
+            if row["models"][role] and row["models"][role] != model:
+                raise SystemExit(f"Refusing to run: {out} holds rows with {role} model {row['models'][role]}, this run is {model}. Use a new --out.")
 
 
 def check_rows(path: Path, rows: list[dict]) -> None:
@@ -416,6 +448,7 @@ def main(argv: list[str] | None = None) -> None:
     if not args.summarise_only:
         refuse_unregistered()
         backend_name = args.backend or os.environ.get("TOPOLOGIES_BACKEND", "claude-cli")
+        refuse_conflicting_output(args.parts, args.start, args.n, args.arms, args.out, backend_name, args.worker_model, args.guard_model)
         backend = backend_from_name(backend_name)
         corpus = load_corpus()
         if "A" in args.parts:
