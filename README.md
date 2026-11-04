@@ -12,7 +12,7 @@ It's the companion code for the series "Agent topologies are org charts" in [Pro
 | [`04-hierarchical`](04-hierarchical/) | Leads managing other leads | Should the agent layers match the team layers? | 15 |
 | [`05-event-bus`](05-event-bus/) | Agents react to messages on a shared channel | Who looks after the shared channel? | 15 |
 | [`06-critic-refiner`](06-critic-refiner/) | One agent writes, another critiques, against a fixed test | Who owns the test, and can the writer game it? | 16 |
-| `07-sidecar-guard` | A rule-based guard checks every action before it runs | Which safety check can no agent argue its way past? | 17 (planned) |
+| [`07-sidecar-guard`](07-sidecar-guard/) | A rule-based guard checks every action before it runs | Which safety check can no agent argue its way past? | 17 |
 
 ## Setup
 
