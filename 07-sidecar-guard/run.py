@@ -1,4 +1,4 @@
-"""One dry run: Part A with one prompt-guard pass per combination (96 calls), Part C, and one Part B run index with every arm.
+"""One dry run: Part A with one prompt-guard pass per combination (96 calls on each policy), Part C, and one Part B run index with every arm on each policy.
 
 Three dry indexes (0, 1, 2) spend the same Part A calls as the benchmark's three passes. Dry runs are for looking and for
 writing the predictions: output goes to a scratch file, never to results/runs.jsonl, and needs no frozen predictions.

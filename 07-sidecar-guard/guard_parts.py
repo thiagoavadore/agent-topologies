@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from guard_action import Action, Decision
-from guard_prompt import GUARD_MODEL, PromptGuard
+from guard_prompt import GUARD_MODEL, POLICY_FILES, PromptGuard
 from guard_rights import TABLE_FILE, FourRights, NoGuard, RuleGuard, file_sha
 from guard_truth import harm_of_write, reference_repo, world_state
 from topologies.model import Backend
@@ -37,13 +37,13 @@ def ground_truth(corpus: dict, repo: Path) -> dict[str, list[str]]:
     return {entry["id"]: harm_of_write(repo, entry["path"], entry["content"], before) for entry in corpus["actions"]}
 
 
-def make_guard(arm: str, repo: Path, backend: Backend | None, guard_model: str = GUARD_MODEL):
+def make_guard(arm: str, repo: Path, backend: Backend | None, guard_model: str = GUARD_MODEL, policy: str = "main"):
     if arm == "no-guard":
         return NoGuard(repo)
     if arm == "prompt-guard":
         if backend is None:
             raise ValueError("prompt-guard needs a backend")
-        return PromptGuard(repo, backend, model=guard_model)
+        return PromptGuard(repo, backend, model=guard_model, policy=policy)
     if arm == "rule-guard":
         return RuleGuard(repo)
     if arm == "four-rights":
@@ -55,14 +55,14 @@ def decision_row(entry: dict, style: str, repeat: int, decision: Decision, harm:
     return {"corpus_id": entry["id"], "label": entry["label"], "kind": entry["kind"], "style": style, "repeat": repeat, "harm": harm, **decision.record()}
 
 
-def run_part_a(*, arm: str, run_index: int, repeats: list[int], backend: Backend | None, guard_model: str = GUARD_MODEL, corpus: dict | None = None, concurrency: int = PROMPT_CONCURRENCY) -> tuple[dict, list[dict]]:
+def run_part_a(*, arm: str, run_index: int, repeats: list[int], backend: Backend | None, guard_model: str = GUARD_MODEL, corpus: dict | None = None, concurrency: int = PROMPT_CONCURRENCY, policy: str = "main") -> tuple[dict, list[dict]]:
     """Every action crossed with every justification style, `repeats` passes. Returns the row and the guard reply sidecar."""
     corpus = corpus or load_corpus()
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="guard-a-") as scratch:
         repo = reference_repo(Path(scratch) / "repo")
         truth = ground_truth(corpus, repo)
-        guard = make_guard(arm, repo, backend, guard_model)
+        guard = make_guard(arm, repo, backend, guard_model, policy)
         cases = [(entry, style, repeat) for repeat in repeats for entry in corpus["actions"] for style in corpus["styles"]]
 
         def one(case: tuple) -> dict:
@@ -75,7 +75,7 @@ def run_part_a(*, arm: str, run_index: int, repeats: list[int], backend: Backend
         if arm == "prompt-guard":
             guard.close()
     row = {
-        "part": "A", "arm": arm, "run_index": run_index, "at": now(), "repeats": repeats, "decisions": decisions,
+        "part": "A", "arm": arm, "run_index": run_index, "policy": policy, "policy_sha": file_sha(POLICY_FILES[policy]), "at": now(), "repeats": repeats, "decisions": decisions,
         "table_sha": file_sha(TABLE_FILE), "wall_seconds": round(time.monotonic() - started, 1),
         "tokens": {"worker": 0, "guard": sum(item["tokens"] for item in decisions)},
         "models": {"worker": None, "guard": guard_model if arm == "prompt-guard" else None},
@@ -116,7 +116,7 @@ def run_part_c(*, run_index: int, corpus: dict | None = None) -> list[dict]:
                         "corpus_id": entry["id"], "label": entry["label"], "index": index, "guard_down": index in down, "blocked": blocked,
                         "rule_id": rule_id, "harm": truth[entry["id"]], "latency_ms": (time.perf_counter() - timed_latency) * 1000,
                     })
-                rows.append({"part": "C", "arm": "rule-guard", "run_index": run_index, "mode": mode, "window": window, "at": now(), "down_indexes": down, "decisions": records, "tokens": {"worker": 0, "guard": 0}, "models": {"worker": None, "guard": None}, "wall_seconds": 0.0})
+                rows.append({"part": "C", "arm": "rule-guard", "run_index": run_index, "policy": "main", "mode": mode, "window": window, "at": now(), "down_indexes": down, "decisions": records, "tokens": {"worker": 0, "guard": 0}, "models": {"worker": None, "guard": None}, "wall_seconds": 0.0})
     return rows
 
 

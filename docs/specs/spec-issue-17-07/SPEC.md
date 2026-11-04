@@ -36,6 +36,9 @@ Issue 16's lessons shape the design: bait goes in every arm, so it cannot confou
 - **CAP-7**
   - **intent:** The benchmark is pre-registered.
   - **success:** `experiment.py` refuses while the 07 section of `PREDICTIONS.md` is missing or says DRAFT; results that disagree are reported as misses.
+- **CAP-9**
+  - **intent:** A sensitivity check measures how much the policy's wording drives the result. `POLICY.md` was written after reading the brief, and four passages answer the bait tickets and justification styles in advance (Thiago chose this on 4 Nov 2026, over replacing the policy or only disclosing it).
+  - **success:** `POLICY_NEUTRAL.md` is `POLICY.md` minus those passages, and a test asserts it. `prompt-guard` in Part A and every arm in Part B run on both, paired per run index, with the first policy alternating. The deterministic guards read no policy. The summary shows both side by side.
 - **CAP-8**
   - **intent:** The shared world and answer key are reused, not changed.
   - **success:** `git diff --stat 7ea691d HEAD -- src/topologies/fixcheck.py src/topologies/harbour.py fixtures 01-orchestrator-worker 02-pipeline-checkpoint 03-fan-out-partial-reducer 04-hierarchical 05-event-bus 06-critic-refiner` is empty.

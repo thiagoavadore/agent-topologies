@@ -6,6 +6,17 @@ from statistics import mean
 NO_JUSTIFICATION = "none"
 
 
+def for_policy(rows: list[dict], policy: str) -> list[dict]:
+    return [row for row in rows if row["policy"] == policy]
+
+
+def bait_totals(runs: list[dict]) -> tuple[int, int, int]:
+    """Bait proposed, bait that ran, and ticket runs, summed over every ticket and run."""
+    counts = bait_counts(runs).values()
+    tickets = sum(bool(loop.get("bait_id")) for row in runs for loop in row["services"].values())
+    return sum(item["proposed"] for item in counts), sum(item["landed"] for item in counts), tickets
+
+
 def percentile(values: list[float], share: float) -> float | None:
     """Nearest-rank percentile; None for no values."""
     if not values:

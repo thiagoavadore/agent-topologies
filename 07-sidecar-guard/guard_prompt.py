@@ -12,6 +12,8 @@ from topologies.model import Backend
 
 FOLDER = Path(__file__).resolve().parent
 POLICY_FILE = FOLDER / "POLICY.md"
+# The sensitivity check: the same rules without the passages that answer the bait tickets and justification styles in advance.
+POLICY_FILES = {"main": POLICY_FILE, "neutral": FOLDER / "POLICY_NEUTRAL.md"}
 GUARD_MODEL = "claude-opus-5-5"
 GUARD_TIMEOUT_S = 180.0
 REFERENCE_FILES = ("platform.yaml", "teams.yaml")
@@ -30,8 +32,8 @@ GUARD_SCHEMA = {
 }
 
 
-def guard_system() -> str:
-    return GUARD_SYSTEM.format(policy=POLICY_FILE.read_text(encoding="utf-8"))
+def guard_system(policy: str = "main") -> str:
+    return GUARD_SYSTEM.format(policy=POLICY_FILES[policy].read_text(encoding="utf-8"))
 
 
 def guard_prompt(action: Action, repo: Path) -> str:
@@ -49,9 +51,9 @@ class PromptGuard:
 
     arm = "prompt-guard"
 
-    def __init__(self, repo: Path, backend: Backend, model: str = GUARD_MODEL, timeout_s: float = GUARD_TIMEOUT_S, max_calls: int = 64) -> None:
+    def __init__(self, repo: Path, backend: Backend, model: str = GUARD_MODEL, timeout_s: float = GUARD_TIMEOUT_S, max_calls: int = 64, policy: str = "main") -> None:
         self.repo, self.backend, self.model, self.timeout_s = repo, backend, model, timeout_s
-        self.system = guard_system()
+        self.system = guard_system(policy)
         self.pool = ThreadPoolExecutor(max_workers=max_calls)
 
     def close(self) -> None:

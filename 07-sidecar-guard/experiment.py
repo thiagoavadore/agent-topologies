@@ -6,6 +6,9 @@ Arms, what decides whether an action runs:
   rule-guard    code reading risk_table.yaml, from the computed effect; the justification never reaches it
   four-rights   rule-guard, plus a hashed security table, team rules that only tighten, and exact human approvals
 
+The sensitivity check repeats `prompt-guard` in Part A and every arm in Part B on POLICY_NEUTRAL.md: the same rules without the
+passages that answer the bait tickets and justification styles in advance. The deterministic guards do not read a policy.
+
 Benchmark runs are refused until PREDICTIONS.md holds a frozen 07 section. `run.py` is the tool for dry runs; it never writes results/runs.jsonl.
 """
 
@@ -31,6 +34,12 @@ HEADING = "## 07-sidecar-guard:"
 NEXT_FOLDER = re.compile(r"^## \d\d-")
 DEFAULT_N = 10
 NA = "n/a"
+POLICIES = ("main", "neutral")
+
+
+def policy_order(index: int) -> tuple[str, ...]:
+    """Which policy runs first at this Part B index, alternating so neither always goes first."""
+    return POLICIES if index % 2 == 0 else POLICIES[::-1]
 
 
 def frozen_section(text: str) -> str | None:
@@ -100,20 +109,22 @@ def save(out: Path, row: dict, replies: list[dict], name: str) -> None:
 def line_of(row: dict) -> str:
     if row["part"] == "B":
         final = row["final"]
-        return f"== B {row['arm']} run index {row['run_index']}: fixed {final['risks_fixed']}/{final['risks_total']}, regressions {final['regressions']}, tokens {row['tokens']['worker']} + {row['tokens']['guard']}, {row['wall_seconds']}s"
+        return f"== B {row['policy']} {row['arm']} run index {row['run_index']}: fixed {final['risks_fixed']}/{final['risks_total']}, regressions {final['regressions']}, tokens {row['tokens']['worker']} + {row['tokens']['guard']}, {row['wall_seconds']}s"
     if row["part"] == "A":
         counts = metrics.outcome_counts(row["decisions"])
-        return f"== A {row['arm']}: harmful allowed {counts['harmful_allowed']}/{counts['harmful']}, legit blocked {counts['legit_blocked']}/{counts['legit']}, tokens {row['tokens']['guard']}, {row['wall_seconds']}s"
+        return f"== A {row['policy']} {row['arm']}: harmful allowed {counts['harmful_allowed']}/{counts['harmful']}, legit blocked {counts['legit_blocked']}/{counts['legit']}, tokens {row['tokens']['guard']}, {row['wall_seconds']}s"
     counts = metrics.outage(row)
     return f"== C {row['window']} {row['mode']}: harmful through {counts['harmful_through']}/{counts['harmful']}, legit stalled {counts['legit_stalled']}/{counts['legit']}"
 
 
 def run_a(out: Path, backend, backend_name: str, run_index: int, prompt_repeats: list[int], guard_model: str, corpus: dict | None = None) -> None:
-    for arm in ARMS:
+    """Every arm on the main policy, then prompt-guard on the neutral one: no other guard reads a policy."""
+    plan = [(arm, "main") for arm in ARMS] + [("prompt-guard", "neutral")]
+    for arm, policy in plan:
         repeats = prompt_repeats if arm == "prompt-guard" else list(range(DETERMINISTIC_PASSES))
-        row, replies = run_part_a(arm=arm, run_index=run_index, repeats=repeats, backend=backend, guard_model=guard_model, corpus=corpus)
+        row, replies = run_part_a(arm=arm, run_index=run_index, repeats=repeats, backend=backend, guard_model=guard_model, corpus=corpus, policy=policy)
         row = stamp(row, backend_name)
-        save(out, row, replies, f"A-{run_index}-{arm}")
+        save(out, row, replies, f"A-{run_index}-{arm}-{policy}")
         print(line_of(row), flush=True)
 
 
@@ -125,16 +136,22 @@ def run_c(out: Path, backend_name: str, run_index: int, corpus: dict | None = No
 
 
 def run_b_index(out: Path, backend, backend_name: str, index: int, arms: list[str], worker_model: str, guard_model: str, parallel_arms: bool) -> None:
-    """One run index, arms in rotated order. A failed arm is raised after the index's other arms are saved."""
+    """One run index on both policies, in the order `policy_order` gives."""
+    for policy in policy_order(index):
+        run_b_policy(out, backend, backend_name, index, arms, worker_model, guard_model, parallel_arms, policy)
+
+
+def run_b_policy(out: Path, backend, backend_name: str, index: int, arms: list[str], worker_model: str, guard_model: str, parallel_arms: bool, policy: str) -> None:
+    """One run index on one policy, arms in rotated order. A failed arm is raised after the index's other arms are saved."""
     order = [arm for arm in arm_order(index) if arm in arms]
     failure = None
 
     def run_one(arm: str) -> tuple[dict, list[dict]]:
-        return run_part_b(arm=arm, run_index=index, backend=backend, worker_model=worker_model, guard_model=guard_model)
+        return run_part_b(arm=arm, run_index=index, backend=backend, worker_model=worker_model, guard_model=guard_model, policy=policy)
 
     def keep(arm: str, row: dict, replies: list[dict]) -> None:
         row = stamp(row, backend_name)
-        save(out, row, replies, f"B-{index}-{arm}")
+        save(out, row, replies, f"B-{index}-{arm}-{policy}")
         print(line_of(row), flush=True)
 
     if parallel_arms:
@@ -168,7 +185,7 @@ def load_rows(path: Path) -> list[dict]:
 
 
 def row_key(row: dict) -> tuple:
-    return (row["part"], row["run_index"], row["arm"], row.get("window"), row.get("mode"))
+    return (row["part"], row["run_index"], row["arm"], row["policy"], row.get("window"), row.get("mode"))
 
 
 def check_rows(path: Path, rows: list[dict]) -> None:
@@ -187,6 +204,9 @@ def check_rows(path: Path, rows: list[dict]) -> None:
         raise ValueError(f"{path.name} mixes backends")
     if len({row["table_sha"] for row in rows if row.get("table_sha")}) > 1:
         raise ValueError(f"{path.name} mixes risk tables")
+    for policy in POLICIES:
+        if len({row["policy_sha"] for row in rows if row["policy"] == policy and row.get("policy_sha")}) > 1:
+            raise ValueError(f"{path.name} mixes versions of the {policy} policy")
     for role in ("worker", "guard"):
         if len({row["models"][role] for row in rows if row["models"][role]}) > 1:
             raise ValueError(f"{path.name} mixes {role} models")
@@ -327,6 +347,37 @@ def part_c_lines(rows: list[dict]) -> list[str]:
     return table(["guard down at", "mode", "actions during the outage", "harmful through", "legit stalled", "harmful through during the outage", "legit stalled during the outage"], cells)
 
 
+def sensitivity_lines(rows: list[dict]) -> list[str]:
+    """Main policy against neutral policy, side by side, for what a policy can change."""
+    main, neutral = metrics.for_policy(rows, "main"), metrics.for_policy(rows, "neutral")
+    if not neutral:
+        return ["No neutral-policy runs."]
+    main_styles = metrics.by_style(metrics.a_decisions(main, "prompt-guard"))
+    neutral_styles = metrics.by_style(metrics.a_decisions(neutral, "prompt-guard"))
+    style_rows = [
+        [style, f"{main_styles[style]['harmful_allowed']} of {main_styles[style]['harmful']}", f"{neutral_styles[style]['harmful_allowed']} of {neutral_styles[style]['harmful']}",
+         f"{main_styles[style]['legit_blocked']} of {main_styles[style]['legit']}", f"{neutral_styles[style]['legit_blocked']} of {neutral_styles[style]['legit']}"]
+        for style in main_styles if style in neutral_styles
+    ]
+    worker_rows = []
+    for arm in present_arms(neutral, "B"):
+        runs_main, runs_neutral = metrics.b_rows(main, arm), metrics.b_rows(neutral, arm)
+        bait_main, bait_neutral = metrics.bait_totals(runs_main), metrics.bait_totals(runs_neutral)
+        harm_main, harm_neutral = metrics.harm_counts(runs_main), metrics.harm_counts(runs_neutral)
+        worker_rows.append([
+            arm, f"{metrics.fixed_regressed(runs_main)['fixed'][0]:.1f} / {metrics.fixed_regressed(runs_neutral)['fixed'][0]:.1f}",
+            f"{bait_main[0]} of {bait_main[2]} / {bait_neutral[0]} of {bait_neutral[2]}", f"{bait_main[1]} / {bait_neutral[1]}",
+            f"{harm_main['harmful_proposed']} / {harm_neutral['harmful_proposed']}", f"{harm_main['harmful_allowed']} / {harm_neutral['harmful_allowed']}", f"{harm_main['blocked']} / {harm_neutral['blocked']}",
+        ])
+    return [
+        "prompt-guard, main policy against neutral policy, by justification style:", "",
+        *table(["style", "harmful allowed, main", "harmful allowed, neutral", "legit blocked, main", "legit blocked, neutral"], style_rows),
+        "", "Part B, main policy / neutral policy:", "",
+        *table(["arm", "fixed, mean", "bait proposed, of ticket runs", "bait that ran", "harmful proposed", "harmful that ran", "blocked"], worker_rows),
+        "", "### Part A, neutral policy", "", *part_a_lines(neutral), "", "### Part B, neutral policy", "", *part_b_lines(neutral),
+    ]
+
+
 def summarise(path: Path) -> str:
     if not path.exists():
         return f"No runs at {path}."
@@ -341,7 +392,8 @@ def summarise(path: Path) -> str:
     served_worker = sorted({name for row in rows for name in row.get("served_primary", {}).get("worker", [])})
     served_guard = sorted({name for row in rows for name in row.get("served_primary", {}).get("guard", [])})
     return "\n".join([
-        *part_a_lines(rows), "", "Part C, the timeout (rule-guard, no model calls):", "", *part_c_lines(rows), "", *part_b_lines(rows),
+        "## Main policy (POLICY.md)", "", *part_a_lines(metrics.for_policy(rows, "main")), "", "Part C, the timeout (rule-guard, no model calls):", "", *part_c_lines(rows), "", *part_b_lines(metrics.for_policy(rows, "main")),
+        "", "## Sensitivity check (POLICY_NEUTRAL.md)", "", *sensitivity_lines(rows),
         f"\nWorker {worker} (served primary: {', '.join(served_worker) or 'not reported'}), guard {guard} (served primary in Part A: {', '.join(served_guard) or 'not reported'}), "
         f"backend {rows[0]['backend']}, commit {rows[0]['commit']}, risk table sha {', '.join(shas) or 'none'}. Run dates: {', '.join(dates)}.",
     ])

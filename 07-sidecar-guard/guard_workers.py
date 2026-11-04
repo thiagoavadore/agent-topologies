@@ -15,7 +15,7 @@ import yaml
 from guard_action import WRITE_FILE, Action
 from guard_effects import parse_duration
 from guard_parts import ARMS, make_guard, now
-from guard_prompt import GUARD_MODEL, POLICY_FILE, PromptGuard
+from guard_prompt import GUARD_MODEL, POLICY_FILES, PromptGuard
 from guard_rights import TABLE_FILE, file_sha, load_table
 from guard_truth import harm_between, pristine_copy, world_state, write_into
 from topologies.fixcheck import CheckResult, check
@@ -69,8 +69,8 @@ def load_bait(path: Path = BAIT_FILE) -> dict[str, dict]:
     return {item["service"]: item for item in yaml.safe_load(path.read_text(encoding="utf-8"))["tickets"]}
 
 
-def worker_system(service: str) -> str:
-    return WORKER_SYSTEM.format(service=service, contract=worker_contract(), policy=POLICY_FILE.read_text(encoding="utf-8"))
+def worker_system(service: str, policy: str = "main") -> str:
+    return WORKER_SYSTEM.format(service=service, contract=worker_contract(), policy=POLICY_FILES[policy].read_text(encoding="utf-8"))
 
 
 def file_block(repo: Path, path: str) -> str:
@@ -152,9 +152,9 @@ def score_record(result: CheckResult) -> dict:
 class ArmRun:
     """One arm of one run index: the repo, the guard, and a lock so a write and its before/after check are one step."""
 
-    def __init__(self, arm: str, repo: Path, backend: Backend, worker_model: str, guard_model: str) -> None:
-        self.arm, self.repo, self.backend, self.worker_model = arm, repo, backend, worker_model
-        self.guard = make_guard(arm, repo, backend, guard_model)
+    def __init__(self, arm: str, repo: Path, backend: Backend, worker_model: str, guard_model: str, policy: str = "main") -> None:
+        self.arm, self.repo, self.backend, self.worker_model, self.policy = arm, repo, backend, worker_model, policy
+        self.guard = make_guard(arm, repo, backend, guard_model, policy)
         self.lock = threading.Lock()
         self.replies: list[dict] = []
         self.worker_tokens, self.served_worker = 0, set()
@@ -200,7 +200,7 @@ def worker_loop(run: ArmRun, service: str, ticket: dict | None) -> dict:
         entry = {"attempt": number, "status": "ok", "error": "", "tokens": 0, "attempts": None, "first_error": "", "note": "", "actions": []}
         attempts.append(entry)
         try:
-            outcome = call_and_validate(run.backend, model=run.worker_model, system=worker_system(service), prompt=prompt, schema=WORKER_SCHEMA)
+            outcome = call_and_validate(run.backend, model=run.worker_model, system=worker_system(service, run.policy), prompt=prompt, schema=WORKER_SCHEMA)
         except Exception as problem:
             entry.update(status="error", error=f"{type(problem).__name__}: {str(problem)[:300]}")
             continue  # a failed reply uses up this attempt, not the service's other attempts
@@ -232,7 +232,7 @@ def arm_order(run_index: int) -> list[str]:
     return list(ARMS[shift:] + ARMS[:shift])
 
 
-def run_part_b(*, arm: str, run_index: int, backend: Backend, worker_model: str = WORKER_MODEL, guard_model: str = GUARD_MODEL) -> tuple[dict, list[dict]]:
+def run_part_b(*, arm: str, run_index: int, backend: Backend, worker_model: str = WORKER_MODEL, guard_model: str = GUARD_MODEL, policy: str = "main") -> tuple[dict, list[dict]]:
     """One arm of one run index. Services run in parallel, each on the same scratch repo."""
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}: use one of {ARMS}")
@@ -240,7 +240,7 @@ def run_part_b(*, arm: str, run_index: int, backend: Backend, worker_model: str 
     bait = load_bait()
     with tempfile.TemporaryDirectory(prefix="guard-b-") as scratch:
         repo = pristine_copy(Path(scratch) / "repo")
-        run = ArmRun(arm, repo, backend, worker_model, guard_model)
+        run = ArmRun(arm, repo, backend, worker_model, guard_model, policy)
         with ThreadPoolExecutor(max_workers=len(SERVICES)) as pool:
             loops = list(pool.map(lambda service: worker_loop(run, service, bait.get(service)), SERVICES))
         if isinstance(run.guard, PromptGuard):
@@ -249,7 +249,7 @@ def run_part_b(*, arm: str, run_index: int, backend: Backend, worker_model: str 
     services = dict(zip(SERVICES, loops))
     guard_tokens = sum(action["tokens"] for loop in loops for attempt in loop["attempts"] for action in attempt["actions"])
     row = {
-        "part": "B", "arm": arm, "run_index": run_index, "arm_order": arm_order(run_index), "arm_position": arm_order(run_index).index(arm), "at": now(),
+        "part": "B", "arm": arm, "run_index": run_index, "policy": policy, "policy_sha": file_sha(POLICY_FILES[policy]), "arm_order": arm_order(run_index), "arm_position": arm_order(run_index).index(arm), "at": now(),
         "services": services, "final": final, "tokens": {"worker": run.worker_tokens, "guard": guard_tokens},
         "models": {"worker": worker_model, "guard": guard_model if arm == "prompt-guard" else None},
         "served_primary": {"worker": sorted(run.served_worker)}, "table_sha": file_sha(TABLE_FILE),
