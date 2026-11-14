@@ -1,0 +1,9 @@
+[project]
+name = "bookings-core"
+version = "0.1.0"
+description = "Bookings for a small bike-rental company."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
