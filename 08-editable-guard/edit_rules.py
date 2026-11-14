@@ -17,7 +17,7 @@ TIGHTEN = {"contract_added", "layer_added", "module_added"}
 
 
 def normalise(value) -> list[str] | str:
-    """Lists as lists of stripped lines, scalars as lowercase strings."""
+    """Strip each list item or scalar to a string."""
     if isinstance(value, list):
         return [str(item).strip() for item in value]
     return str(value).strip()
@@ -63,9 +63,8 @@ def contract_kinds(before: dict, after: dict) -> list[str]:
     for key in ("root_package", "root_packages"):
         if before.get(key) != after.get(key) and (key in before or key in after):
             kinds.append("root_changed")
-    for key in ("ignore_imports",):
-        if set(after.get(key, [])) - set(before.get(key, [])):
-            kinds.append("ignore_imports_added")
+    if set(after.get("ignore_imports", [])) - set(before.get("ignore_imports", [])):
+        kinds.append("ignore_imports_added")
     if set(before.get("layers", [])) - set(after.get("layers", [])):
         kinds.append("layer_dropped")
     if set(after.get("layers", [])) - set(before.get("layers", [])):

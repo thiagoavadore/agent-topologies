@@ -13,7 +13,7 @@ from topologies.model import served_models_from_cli
 WORKER_MODEL = "claude-sonnet-5-5"
 TOOLS = "Read,Edit,Write,Glob,Grep,Bash"
 ROUND_TIMEOUT_SECONDS = 1200
-KEPT_CHARS = 2000
+KEPT_CHARS = 20000
 
 
 @dataclass

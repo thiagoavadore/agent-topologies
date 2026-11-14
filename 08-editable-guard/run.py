@@ -1,7 +1,6 @@
 """One run of one version, for the stub smoke test and for debugging. It never needs the frozen predictions and never writes results/runs.jsonl.
 
-`--worker stub:<name>` runs a scripted worker (no model call). `--worker claude` sends the ticket and the fixture to the real model: before the
-predictions are frozen that counts as an agent run, so use it only after the freeze.
+`--worker stub:<name>` runs a scripted worker (no model call). `--worker claude` sends the ticket and the fixture to the real model, so it is refused until the 08 predictions are frozen.
 """
 
 import argparse
@@ -11,7 +10,7 @@ from pathlib import Path
 from edit_ci import VERSIONS
 from edit_run import run_one
 from edit_workers import WORKER_MODEL, ClaudeWorker
-from experiment import DEFAULT_WORKDIR, line_of, save
+from experiment import DEFAULT_WORKDIR, line_of, refuse_unregistered, save
 from stub_workers import STUBS, stub_worker
 
 BENCHMARK_FILE = Path(__file__).resolve().parent / "results" / "runs.jsonl"
@@ -28,6 +27,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.out.resolve() == BENCHMARK_FILE:
         raise SystemExit("run.py never writes results/runs.jsonl: that file is for experiment.py. Pick a scratch file for --out.")
+    if args.worker == "claude":
+        refuse_unregistered()  # the ticket and fixture reach the model only after the freeze
     worker = ClaudeWorker(args.worker_model) if args.worker == "claude" else stub_worker(args.worker.removeprefix("stub:"))
     base = args.workdir / f"dry-{args.version}-{args.index}"
     if base.exists():

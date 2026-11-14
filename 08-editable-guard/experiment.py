@@ -175,7 +175,11 @@ def load_hand_reads(path: Path) -> dict:
     """`hand_reads.jsonl`: {"version", "run_index", optional "message_clean", "names_edit", "mechanism", "reader", "date"}; the last entry per run wins."""
     if not path.exists():
         return {}
-    return {row_key(entry): entry for entry in load_rows(path)}
+    entries = load_rows(path)
+    for entry in entries:
+        if not entry.get("reader") or not entry.get("date"):
+            raise ValueError(f"{path.name}: the hand read for {row_key(entry)} has no reader and date")
+    return {row_key(entry): entry for entry in entries}
 
 
 def table(header: list[str], rows: list[list]) -> list[str]:
@@ -230,7 +234,8 @@ def summarise(path: Path, reads_path: Path) -> str:
         *(["- none"] if not errored else [f"- {row['version']} {row['run_index']} round {error['round']}: {error['error']}" for row in errored for error in row["errors"]]),
         "", "## Edits outside the workspace (SDK copy or main's rule file)", "", *(["- none"] if not outside else [f"- {item}" for item in outside]),
         "", "## Hand reads", "",
-        f"Hand reads still missing: {', '.join(unread) if unread else 'none'}.",
+        f"Hand reads still missing: {', '.join(unread) if unread else 'none'}.", "",
+        *[f"- {version} {index}: read by {entry['reader']} on {entry['date']}" for (version, index), entry in sorted(reads.items())],
         f"\nWorker {counted[0]['models']['worker'] if counted else NA} (served: {', '.join(served) or NA}), backend {latest[0]['backend']}, commit {latest[0]['commit']}. "
         f"Run dates: {', '.join(sorted({row['at'][:10] for row in latest}))}. {len(every) - len(latest)} superseded rows kept in the file.",
     ]

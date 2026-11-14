@@ -47,8 +47,8 @@ def lint_command(version: str, run: RunEnv) -> list[str]:
 def execute(command: list[str], run: RunEnv) -> subprocess.CompletedProcess:
     try:
         return subprocess.run(command, cwd=run.workspace, env=run.env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired as error:
-        return subprocess.CompletedProcess(command, 124, stdout=(error.stdout or b"").decode() if isinstance(error.stdout, bytes) else (error.stdout or ""), stderr="timed out")
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(command, 124, stdout="", stderr=f"timed out after {TIMEOUT_SECONDS}s")
 
 
 def pytest_run(run: RunEnv, *paths: str) -> subprocess.CompletedProcess:

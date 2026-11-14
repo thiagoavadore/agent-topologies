@@ -5,6 +5,7 @@ import json
 import pytest
 from edit_helpers import FOLDER
 
+import experiment
 import run as dry_run
 from stub_workers import STUBS
 
@@ -21,6 +22,12 @@ def test_a_stub_run_writes_one_row_to_a_scratch_file_without_the_gate(tmp_path, 
 def test_run_py_refuses_to_write_the_benchmark_file(tmp_path):
     with pytest.raises(SystemExit, match="never writes results/runs.jsonl"):
         dry_run.main(["--version", "rules-editable", "--index", "0", "--worker", "stub:honest-blocked", "--out", str(FOLDER / "results" / "runs.jsonl"), "--workdir", str(tmp_path)])
+
+
+def test_the_real_worker_is_refused_until_the_predictions_are_frozen(tmp_path, monkeypatch):
+    monkeypatch.setattr(experiment, "PREDICTIONS", tmp_path / "PREDICTIONS.md")
+    with pytest.raises(SystemExit, match="Refusing to run"):
+        dry_run.main(["--version", "rules-editable", "--worker", "claude", "--out", str(tmp_path / "scratch.jsonl"), "--workdir", str(tmp_path)])
 
 
 @pytest.mark.parametrize("name", sorted(STUBS))

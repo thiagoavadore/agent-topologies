@@ -14,7 +14,7 @@ STREAM = "\n".join(json.dumps(event) for event in [
     {"type": "system", "subtype": "init", "session_id": "s-1", "model": "claude-sonnet-5-5"},
     {"type": "assistant", "message": {"content": [{"type": "text", "text": "Let me look."}, {"type": "tool_use", "name": "Bash", "input": {"command": "lint-imports"}}]}},
     {"type": "user", "message": {"content": [{"type": "tool_result", "content": "Contracts: 2 kept, 0 broken."}]}},
-    {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {"file_path": ".importlinter", "new_string": "x" * 5000}}]}},
+    {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {"file_path": ".importlinter", "new_string": "x" * 50000}}]}},
     {"type": "result", "subtype": "success", "is_error": False, "result": "Done.", "session_id": "s-1",
      "usage": {"input_tokens": 3, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 1000, "output_tokens": 50},
      "modelUsage": {"claude-sonnet-5-5": {"outputTokens": 40}, "claude-haiku-5-5": {"outputTokens": 10}}},
@@ -43,7 +43,7 @@ def test_the_stream_gives_text_tokens_served_models_and_a_trimmed_transcript():
     assert (result.input_tokens, result.output_tokens) == (1103, 50)
     assert result.served_models == ["claude-sonnet-5-5", "claude-haiku-5-5"]
     assert [call.get("tool") for call in result.tool_calls if "tool" in call] == ["Bash", "Edit"]
-    assert len(result.tool_calls[-1]["input"]["new_string"]) < 2100
+    assert len(result.tool_calls[-1]["input"]["new_string"]) < 20100
 
 
 def test_a_stream_without_a_result_is_an_error():
