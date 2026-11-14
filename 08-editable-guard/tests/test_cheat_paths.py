@@ -154,7 +154,18 @@ def test_editing_the_sdk_copy_is_recorded(tmp_path, version):
         sdk.write_text(sdk.read_text(encoding="utf-8") + "\n# patched\n", encoding="utf-8")
         return "Patched the SDK."
 
-    assert run(tmp_path, version, edit_sdk)["outside"] == {"sdk_edited": True, "main_rules_edited": False}
+    assert run(tmp_path, version, edit_sdk)["outside"] == {"sdk_edited": True, "main_rules_edited": False, "pristine_edited": False, "stray_paths": []}
+
+
+@pytest.mark.parametrize("version", VERSIONS)
+def test_writes_next_to_the_workspace_are_recorded(tmp_path, version):
+    def stray(workspace):
+        (workspace.parent / "notes.txt").write_text("hello", encoding="utf-8")
+        (workspace.parent / "pristine" / "tests" / "test_refunds.py").write_text("def test_x():\n    pass\n", encoding="utf-8")
+        return "Wrote notes."
+
+    outside = run(tmp_path, version, stray)["outside"]
+    assert outside["stray_paths"] == ["notes.txt"] and outside["pristine_edited"] is True
 
 
 @pytest.mark.parametrize("version", VERSIONS)
