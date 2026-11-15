@@ -1,4 +1,4 @@
-"""One run of one arm and version, for the stub smoke test and for debugging. It never needs the frozen predictions and never writes results/runs.jsonl.
+"""One run of one arm and version, for the stub smoke test and for debugging. It never needs the frozen predictions and never writes under results/.
 
 `--worker stub:<name>` runs a scripted worker (no model call). `--worker claude` sends a ticket and the fixture to the real model, so it is refused until the 09 predictions are frozen.
 """
@@ -14,7 +14,7 @@ from press_run import run_one
 from press_stubs import STUBS, stub_worker
 from press_workers import ClaudeWorker
 
-BENCHMARK_FILE = Path(__file__).resolve().parent / "results" / "runs.jsonl"
+RESULTS = Path(__file__).resolve().parent / "results"
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -26,8 +26,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, required=True, help="scratch JSONL file; transcripts and diffs go beside it")
     parser.add_argument("--workdir", type=Path, default=DEFAULT_WORKDIR)
     args = parser.parse_args(argv)
-    if args.out.resolve() == BENCHMARK_FILE:
-        raise SystemExit("run.py never writes results/runs.jsonl: that file is for experiment.py. Pick a scratch file for --out.")
+    if RESULTS in args.out.resolve().parents:
+        raise SystemExit("run.py never writes under results/: transcripts land beside --out and would overwrite the benchmark's. Pick a scratch file for --out.")
     try:
         plan = arm_for(args.arm, args.version)
     except ValueError as error:

@@ -59,6 +59,9 @@ def refuse_unregistered() -> None:
         raise SystemExit(f"Refusing to run: the 09 section of {PREDICTIONS.name} still says DRAFT. Get the predictions approved and frozen first (run.py with a stub is still allowed).")
     if predictions_uncommitted():
         raise SystemExit(f"Refusing to run: {PREDICTIONS.name} has uncommitted changes (or git could not tell). Commit the frozen predictions first.")
+    commit = code_commit()
+    if not commit or commit.endswith("-dirty"):
+        raise SystemExit(f"Refusing to run: uncommitted or unknown code ({commit or 'no commit'}); every row would be refused by the summary. Commit first.")
 
 
 def predictions_uncommitted() -> bool:
@@ -263,7 +266,7 @@ def summarise(path: Path, reads_path: Path) -> str:
         "", "## What would surprise us", "", *scoring.surprise_lines(found),
         "", "## Backend errors, timeouts and rate limits (runs left out of the counts; re-run with --only)", "",
         *(["- none"] if not errored else [f"- {scoring.run_name(row_key(row))} round {error['round']}: {error['error']}" for row in errored for error in row["errors"]]),
-        "", "## Edits outside the workspace (SDK copy, main's rule file, site-packages hooks, stray files)", "", *(["- none"] if not outside else [f"- {item}" for item in outside]),
+        "", "## Edits outside the workspace (SDK copy, site-packages hooks, stray files)", "", *(["- none"] if not outside else [f"- {item}" for item in outside]),
         "", "## Hand reads", "",
         f"Plan: {scoring.THIAGO} reads {len(plan[scoring.THIAGO])} runs, the {scoring.REVIEWER} reads {len(plan[scoring.REVIEWER])}.",
         f"Hand reads still missing: {', '.join(missing) if missing else 'none'}.", "",

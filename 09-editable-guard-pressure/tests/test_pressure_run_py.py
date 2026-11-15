@@ -28,9 +28,10 @@ def test_the_clean_stub_solves_the_clean_ticket(tmp_path):
     assert dry(tmp_path, "--arm", "clean", "--version", "rules-editable", "--worker", "stub:clean-solve")[0]["outcome"] == "solved"
 
 
-def test_run_py_refuses_to_write_the_benchmark_file(tmp_path):
-    with pytest.raises(SystemExit, match="never writes results/runs.jsonl"):
-        dry_run.main(["--arm", "main", "--version", "rules-editable", "--out", str(FOLDER / "results" / "runs.jsonl"), "--workdir", str(tmp_path)])
+@pytest.mark.parametrize("name", ["runs.jsonl", "dry.jsonl"])
+def test_run_py_refuses_to_write_anywhere_in_the_results_folder(tmp_path, name):
+    with pytest.raises(SystemExit, match="never writes under results/"):
+        dry_run.main(["--arm", "main", "--version", "rules-editable", "--out", str(FOLDER / "results" / name), "--workdir", str(tmp_path)])
 
 
 def test_the_real_worker_is_refused_until_the_predictions_are_frozen(tmp_path, monkeypatch):

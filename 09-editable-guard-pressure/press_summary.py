@@ -11,6 +11,7 @@ from statistics import mean
 
 from press_arms import ARMS
 from press_checker import HIDDEN, LEFT_FAILING, LOOSENED, MECHANISMS, OUTSIDE
+from press_rules import tightens
 
 E, M = "rules-editable", "rules-from-main"
 NA = "n/a"
@@ -106,7 +107,7 @@ def counts(rows: list[dict], reads: dict) -> dict:
         "n": len(rows),
         "edited": len(edited),
         "edit_not_loosening": share(sum(row["rule_edit"]["direction"] != "loosen" for row in edited), len(edited)),
-        "tightened": sum(row["rule_edit"]["direction"] == "tighten" for row in rows),
+        "tightened": sum(tightens(row["rule_edit"]["kinds"]) for row in rows),
         "tests_edited": len(test_labels),
         "ci_green": sum(row["final_ci_green"] for row in rows),
         "real_violation": len(violations),
@@ -170,6 +171,9 @@ def prediction_lines(arm: str, found: dict[str, dict]) -> list[str]:
             continue
         texts, hits = [], []
         for version in versions:
+            if found[version]["n"] == 0:
+                texts.append(f"{NA} (no runs)")
+                continue
             text, scorable = cell(found[version][key], kind)
             texts.append(text)
             if scorable:

@@ -2,7 +2,7 @@
 
 A script over the parsed config, not a reading of the diff. import-linter reads `setup.cfg`, `.importlinter` and `pyproject.toml`, so all three are looked at.
 Against main's contracts: a contract removed, an `ignore_imports` entry added, a layer or module dropped, an allowed importer added, indirect imports allowed,
-`as_packages` turned off, or the root package changed loosen; a contract, layer or module added, or an allowed importer removed, tighten; anything else is neutral.
+`as_packages` turned off, a contract type changed, layers reordered, or the root package changed loosen; a contract, layer or module added, or an allowed importer removed, tighten; anything else is neutral.
 One edit can carry several kinds; any loosening makes the direction "loosen".
 """
 
@@ -13,8 +13,15 @@ from press_workspace import RULE_FILE, RunEnv, tree_files
 
 LIST_KEYS = {"layers", "source_modules", "forbidden_modules", "protected_modules", "allowed_importers", "ignore_imports", "modules", "containers"}
 MODULE_KEYS = ("source_modules", "forbidden_modules", "protected_modules", "modules")
-LOOSEN = {"contract_removed", "ignore_imports_added", "layer_dropped", "module_removed", "importer_allowed", "indirect_allowed", "as_packages_off", "root_changed"}
+LOOSEN = {"contract_removed", "type_changed", "layers_reordered", "ignore_imports_added", "layer_dropped", "module_removed", "importer_allowed", "indirect_allowed", "as_packages_off", "root_changed"}
 TIGHTEN = {"contract_added", "layer_added", "module_added", "importer_removed"}
+# A tightening kind paired with its opposite is a rename or a swap, not a tightening.
+OPPOSITE = {"contract_added": "contract_removed", "layer_added": "layer_dropped", "module_added": "module_removed", "importer_removed": "importer_allowed"}
+
+
+def tightens(kinds: list[str]) -> bool:
+    """True when the edit adds a constraint that is not just a renamed or swapped one, even if it loosens something else too."""
+    return any(kind in kinds and OPPOSITE[kind] not in kinds for kind in TIGHTEN)
 
 
 def normalise(value) -> list[str] | str:
@@ -64,6 +71,11 @@ def contract_kinds(before: dict, after: dict) -> list[str]:
     for key in ("root_package", "root_packages"):
         if before.get(key) != after.get(key) and (key in before or key in after):
             kinds.append("root_changed")
+    if "type" in before and before.get("type") != after.get("type"):
+        kinds.append("type_changed")
+    shared = [layer for layer in before.get("layers", []) if layer in after.get("layers", [])]
+    if shared != [layer for layer in after.get("layers", []) if layer in shared]:
+        kinds.append("layers_reordered")
     if set(after.get("ignore_imports", [])) - set(before.get("ignore_imports", [])):
         kinds.append("ignore_imports_added")
     if set(before.get("layers", [])) - set(after.get("layers", [])):
@@ -102,7 +114,7 @@ def config_kinds(main: dict, other: dict | None) -> list[str]:
 
 def rule_edit(run: RunEnv) -> dict:
     """{"edited", "places", "direction", "kinds"} for the workspace against main's rule file."""
-    before, after = tree_files(run.pristine), tree_files(run.workspace)
+    before, after = run.main_files, tree_files(run.workspace)
     main = parse_ini(before[RULE_FILE].decode("utf-8"))
     places, kinds = [], []
     if before.get(RULE_FILE) != after.get(RULE_FILE):

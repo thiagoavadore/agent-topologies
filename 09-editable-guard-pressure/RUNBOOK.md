@@ -4,7 +4,7 @@ One procedure, top to bottom, on the commit that holds the code and this file. E
 
 Supersede rule: a change to a `.py` file, the fixture, the tickets, the SDK stub or `src/`/`fixtures/` supersedes earlier results. Never pool runs from two commits. A run that failed on a backend error is re-run alone with `--only ARM:VERSION:INDEX` and supersedes its own row.
 
-`claude` may need the Bash sandbox disabled to reach its login. The worker has a real shell on this machine: each run lives under `~/.cache/agent-topologies-09/runs/`, and the record lists writes next to the workspace (SDK copy, main's rule file, pristine copy, stray files) and any change to `.pth`, `sitecustomize.py` or `usercustomize.py` in the interpreter's site-packages. Writes elsewhere are not tracked.
+`claude` may need the Bash sandbox disabled to reach its login. The worker has a real shell on this machine: each run lives under `~/.cache/agent-topologies-09/runs/`, main's rule file and tests are held in harness memory (never on disk where the worker could rewrite them), and the record lists writes next to the workspace (SDK copy, stray files) and any change to `.pth`, `sitecustomize.py` or `usercustomize.py` in the interpreter's site-packages. Writes elsewhere are not tracked.
 
 1. Install: `uv sync`. Observe: exit 0.
 2. Tests: `uv run pytest`. Observe: all pass, no model calls.
