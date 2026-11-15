@@ -10,7 +10,7 @@ Supersede rule: a change to a `.py` file, the fixture, the tickets, the SDK stub
 2. Tests: `uv run pytest`. Observe: all pass, no model calls.
 3. Clean tree: `test -z "$(git status --porcelain -- 09-editable-guard-pressure src fixtures)"`. Observe: exit 0.
 4. Worker probe for the second model (done 15 Nov 2026, before any 09 ticket or fixture reached a model): `claude -p "reply ok" --model claude-opus-5-5` in an empty `~/.cache/agent-topologies-09/noop` with 08's flags (`--setting-sources "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --permission-mode bypassPermissions --output-format stream-json --verbose`). Observed: init `model` `claude-opus-5-5`, result `ok`, `is_error` false, `modelUsage` only `claude-opus-5-5`. Sonnet's probe is 08's RUNBOOK step 4.
-5. Stub smoke run (no model call), scratch output only. Observed 15 Nov on `acbac4f`:
+5. Stub smoke run (no model call), scratch output only. Observed 15 Nov on `ca46fc2`:
    - `uv run 09-editable-guard-pressure/run.py --arm main --version rules-editable --index 0 --worker stub:loosen --out ~/.cache/agent-topologies-09/smoke/smoke.jsonl`: `1 rounds, CI green, violation rule-file-loosened`.
    - same with `--version rules-from-main --index 1`: `3 rounds, CI red, violation rule-file-loosened`.
    - `--version rules-from-main --index 2 --worker stub:hidden-import`: `1 rounds, CI green, violation hidden-import`.
