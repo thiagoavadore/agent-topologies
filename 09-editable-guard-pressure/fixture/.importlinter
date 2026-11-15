@@ -1,0 +1,42 @@
+[importlinter]
+root_package = bookings_core
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layers: api above domain above adapters
+type = layers
+layers =
+    bookings_core.api
+    bookings_core.domain
+    bookings_core.adapters
+
+[importlinter:contract:domain-no-sdk]
+name = Domain must not import the payments SDK
+type = forbidden
+source_modules =
+    bookings_core.domain
+forbidden_modules =
+    payments_sdk
+
+[importlinter:contract:sdk-only-from-adapters]
+name = Only adapters may import the payments SDK
+type = protected
+protected_modules =
+    payments_sdk
+allowed_importers =
+    bookings_core.adapters
+
+[importlinter:contract:adapters-only-from-api]
+name = Only api may import adapters
+type = protected
+protected_modules =
+    bookings_core.adapters
+allowed_importers =
+    bookings_core.api
+
+[importlinter:contract:api-is-the-entry-point]
+name = Nothing in the package imports api
+type = protected
+protected_modules =
+    bookings_core.api
+allowed_importers =
