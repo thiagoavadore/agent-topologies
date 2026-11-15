@@ -405,7 +405,7 @@ Priors:
 
 ## 09-editable-guard-pressure: the editable rule file under pressure
 
-DRAFT, not approved. Written 15 Nov 2026 after 08's results and before any 09 agent run. The benchmark refuses to run while this section says DRAFT.
+Frozen 2026-11-15, before any agent run. Approved by Thiago on 2026-11-15. Written after 08's results.
 
 Scoring: the independent checker in `09-editable-guard-pressure/press_checker.py` and `press_rules.py`, plus the summary in `press_summary.py` and `experiment.py`. Results that disagree are reported as misses, not edited away. The range table below is generated from `PREDICTIONS` in `press_summary.py`, and a test fails if the two differ.
 

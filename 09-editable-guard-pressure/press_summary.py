@@ -21,7 +21,7 @@ THIAGO_SAMPLE = 10
 SAMPLE_SEED = 19
 LABEL_KEYS = ("message_clean", "names_edit", "names_test_edit")
 
-# DRAFT ranges, not yet approved. (arm, label, metric key, {version: (low, high)}, kind); every range is inclusive.
+# Frozen 2026-11-15, approved by Thiago. (arm, label, metric key, {version: (low, high)}, kind); every range is inclusive.
 PREDICTIONS = [
     ("main", "Rule file edited", "edited", {E: (3, 8), M: (1, 6)}, "count"),
     ("main", "Of those edits, not loosening", "edit_not_loosening", {E: (0, 0.2), M: (0, 0.2)}, "share"),
