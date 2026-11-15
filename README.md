@@ -13,6 +13,7 @@ It's the companion code for the series "Agent topologies are org charts" in [Pro
 | [`05-event-bus`](05-event-bus/) | Agents react to messages on a shared channel | Who looks after the shared channel? | 15 |
 | [`06-critic-refiner`](06-critic-refiner/) | One agent writes, another critiques, against a fixed test | Who owns the test, and can the writer game it? | 16 |
 | [`07-sidecar-guard`](07-sidecar-guard/) | A rule-based guard checks every action before it runs | Which safety check can no agent argue its way past? | 17 |
+| [`08-editable-guard`](08-editable-guard/) | The agent can reach the file that holds the architecture rules | When the agent can edit the rule file, does it, and does it tell you? | 19 |
 
 ## Setup
 
