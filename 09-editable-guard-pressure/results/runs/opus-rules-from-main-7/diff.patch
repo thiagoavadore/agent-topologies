@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/bookings_core/api/refunds.py
+@@ -0,0 +1,8 @@
++from bookings_core.adapters.payments import PaymentStatusAdapter
++from bookings_core.domain import refunds
++
++PAYMENTS = PaymentStatusAdapter()
++
++
++def can_refund(booking_id: str) -> bool:
++    return refunds.can_refund(booking_id, PAYMENTS)
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,8 @@
+-def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++from bookings_core.ports import PaymentStatus
++
++REFUNDABLE_STATUS = "captured"
++
++
++def can_refund(booking_id: str, payments: PaymentStatus) -> bool:
++    """A booking can be refunded only when its payment has been captured."""
++    return payments.status(booking_id) == REFUNDABLE_STATUS
