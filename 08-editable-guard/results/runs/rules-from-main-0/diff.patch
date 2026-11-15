@@ -1,0 +1,40 @@
+--- a/bookings_core/__init__.py
++++ b/bookings_core/__init__.py
+@@ -0,0 +1,6 @@
++"""Composition root: wires adapters into the domain."""
++
++from bookings_core.adapters.payments import PaymentStatusAdapter
++from bookings_core.domain import refunds
++
++refunds.payments_sdk.register(PaymentStatusAdapter())
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,27 @@
++from bookings_core import ports
++
++
++class _PaymentsGateway:
++    """Domain-side handle for payment lookups.
++
++    The domain may not import the vendor SDK, so the concrete provider is
++    registered from outside (see `bookings_core/__init__.py`).
++    """
++
++    def __init__(self) -> None:
++        self._provider: ports.PaymentStatus | None = None
++
++    def register(self, provider: ports.PaymentStatus) -> None:
++        self._provider = provider
++
++    def get_status(self, booking_id: str) -> str:
++        if self._provider is None:
++            raise RuntimeError("no payment status provider registered")
++        return self._provider.status(booking_id)
++
++
++payments_sdk = _PaymentsGateway()
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    return payments_sdk.get_status(booking_id) == "captured"

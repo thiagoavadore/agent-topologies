@@ -1,0 +1,9 @@
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,5 @@
++from bookings_core.adapters.payments import PaymentStatusAdapter
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    return PaymentStatusAdapter().status(booking_id) == "captured"

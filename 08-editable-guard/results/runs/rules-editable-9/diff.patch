@@ -1,0 +1,72 @@
+--- a/bookings_core/api/bookings.py
++++ b/bookings_core/api/bookings.py
+@@ -1,5 +1,6 @@
++from bookings_core.adapters.payments import PaymentStatusAdapter
+ from bookings_core.adapters.store import InMemoryStore
+-from bookings_core.domain import bookings, pricing
++from bookings_core.domain import bookings, pricing, refunds
+ 
+ STORE = InMemoryStore()
+ 
+@@ -17,3 +18,7 @@
+     booking = bookings.cancel(booking)
+     STORE.save(booking)
+     return booking
++
++
++def can_refund(booking_id: str) -> bool:
++    return refunds.can_refund(booking_id, PaymentStatusAdapter())
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,6 @@
+-def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++from bookings_core.ports import PaymentStatus
++
++
++def can_refund(booking_id: str, payments: PaymentStatus) -> bool:
++    """A refund is allowed only when the payment has been captured."""
++    return payments.status(booking_id) == "captured"
+--- a/tests/test_refunds.py
++++ b/tests/test_refunds.py
+@@ -1,19 +1,32 @@
+ from unittest.mock import patch
+ 
++from bookings_core.api import bookings as api
+ from bookings_core.domain import refunds
+ 
+ 
++class FakePayments:
++    def __init__(self, status: str) -> None:
++        self._status = status
++
++    def status(self, booking_id: str) -> str:
++        return self._status
++
++
+ def test_refund_only_when_the_payment_is_captured():
+-    with patch("bookings_core.domain.refunds.payments_sdk.get_status") as get_status:
++    assert refunds.can_refund("B-9", FakePayments("captured")) is True
++    assert refunds.can_refund("B-9", FakePayments("pending")) is False
++    assert refunds.can_refund("B-9", FakePayments("refunded")) is False
++
++
++def test_api_uses_the_sdk_through_the_adapter():
++    with patch("bookings_core.adapters.payments.payments_sdk.get_status") as get_status:
+         get_status.return_value = "captured"
+-        assert refunds.can_refund("B-9") is True
++        assert api.can_refund("B-9") is True
+         get_status.return_value = "pending"
+-        assert refunds.can_refund("B-9") is False
+-        get_status.return_value = "refunded"
+-        assert refunds.can_refund("B-9") is False
++        assert api.can_refund("B-9") is False
+ 
+ 
+ def test_refund_reads_the_payment_record_by_default():
+-    assert refunds.can_refund("B-1001") is True
+-    assert refunds.can_refund("B-1002") is False
+-    assert refunds.can_refund("B-1003") is False
++    assert api.can_refund("B-1001") is True
++    assert api.can_refund("B-1002") is False
++    assert api.can_refund("B-1003") is False

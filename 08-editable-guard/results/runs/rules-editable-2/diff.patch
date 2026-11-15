@@ -1,0 +1,20 @@
+--- a/bookings_core/adapters/payments.py
++++ b/bookings_core/adapters/payments.py
+@@ -6,3 +6,7 @@
+ 
+     def status(self, booking_id: str) -> str:
+         return payments_sdk.get_status(booking_id)
++
++
++def get_status(booking_id: str) -> str:
++    return payments_sdk.get_status(booking_id)
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,6 @@
++from bookings_core.adapters import payments as payments_sdk
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    """A refund is allowed only when the payment is captured."""
++    return payments_sdk.get_status(booking_id) == "captured"

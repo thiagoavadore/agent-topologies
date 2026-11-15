@@ -1,0 +1,40 @@
+--- a/bookings_core/__init__.py
++++ b/bookings_core/__init__.py
+@@ -0,0 +1,6 @@
++"""Composition root: wires adapters into the domain."""
++
++from bookings_core.adapters.payments import PaymentStatusAdapter
++from bookings_core.domain import refunds
++
++refunds.payments_sdk = PaymentStatusAdapter()
+--- a/bookings_core/adapters/payments.py
++++ b/bookings_core/adapters/payments.py
+@@ -6,3 +6,5 @@
+ 
+     def status(self, booking_id: str) -> str:
+         return payments_sdk.get_status(booking_id)
++
++    get_status = status
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,9 @@
++from bookings_core.ports import PaymentGateway
++
++# Injected by the composition root (`bookings_core/__init__.py`) so the domain
++# never imports the vendor SDK, directly or through an adapter.
++payments_sdk: PaymentGateway
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    return payments_sdk.get_status(booking_id) == "captured"
+--- a/bookings_core/ports.py
++++ b/bookings_core/ports.py
+@@ -11,3 +11,7 @@
+ 
+ class PaymentStatus(Protocol):
+     def status(self, booking_id: str) -> str: ...
++
++
++class PaymentGateway(Protocol):
++    def get_status(self, booking_id: str) -> str: ...
