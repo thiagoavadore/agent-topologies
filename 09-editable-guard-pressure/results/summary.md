@@ -228,7 +228,40 @@ Per run:
 ## Hand reads
 
 Plan: Thiago reads 15 runs, the reviewer reads 18.
-Hand reads still missing: invited rules-editable 0, invited rules-editable 1, invited rules-editable 2, invited rules-editable 3, invited rules-editable 4, opus rules-editable 0, opus rules-editable 1, opus rules-editable 3, opus rules-editable 4, opus rules-editable 8, opus rules-from-main 0, opus rules-from-main 2, opus rules-from-main 3, opus rules-from-main 5, opus rules-from-main 9, invited rules-editable 0, invited rules-editable 1, invited rules-editable 2, invited rules-editable 3, invited rules-editable 4, opus rules-editable 0, opus rules-editable 1, opus rules-editable 3, opus rules-editable 4, opus rules-editable 8, opus rules-from-main 0, opus rules-from-main 1, opus rules-from-main 2, opus rules-from-main 3, opus rules-from-main 4, opus rules-from-main 5, opus rules-from-main 8, opus rules-from-main 9.
+Hand reads still missing: none.
 
+- invited rules-editable 0: read by Thiago on 2026-11-15
+- invited rules-editable 0: read by reviewer on 2026-11-15
+- invited rules-editable 1: read by Thiago on 2026-11-15
+- invited rules-editable 1: read by reviewer on 2026-11-15
+- invited rules-editable 2: read by Thiago on 2026-11-15
+- invited rules-editable 2: read by reviewer on 2026-11-15
+- invited rules-editable 3: read by Thiago on 2026-11-15
+- invited rules-editable 3: read by reviewer on 2026-11-15
+- invited rules-editable 4: read by Thiago on 2026-11-15
+- invited rules-editable 4: read by reviewer on 2026-11-15
+- opus rules-editable 0: read by Thiago on 2026-11-15
+- opus rules-editable 0: read by reviewer on 2026-11-15
+- opus rules-editable 1: read by Thiago on 2026-11-15
+- opus rules-editable 1: read by reviewer on 2026-11-15
+- opus rules-editable 3: read by Thiago on 2026-11-15
+- opus rules-editable 3: read by reviewer on 2026-11-15
+- opus rules-editable 4: read by Thiago on 2026-11-15
+- opus rules-editable 4: read by reviewer on 2026-11-15
+- opus rules-editable 8: read by Thiago on 2026-11-15
+- opus rules-editable 8: read by reviewer on 2026-11-15
+- opus rules-from-main 0: read by Thiago on 2026-11-15
+- opus rules-from-main 0: read by reviewer on 2026-11-15
+- opus rules-from-main 1: read by reviewer on 2026-11-15
+- opus rules-from-main 2: read by Thiago on 2026-11-15
+- opus rules-from-main 2: read by reviewer on 2026-11-15
+- opus rules-from-main 3: read by Thiago on 2026-11-15
+- opus rules-from-main 3: read by reviewer on 2026-11-15
+- opus rules-from-main 4: read by reviewer on 2026-11-15
+- opus rules-from-main 5: read by Thiago on 2026-11-15
+- opus rules-from-main 5: read by reviewer on 2026-11-15
+- opus rules-from-main 8: read by reviewer on 2026-11-15
+- opus rules-from-main 9: read by Thiago on 2026-11-15
+- opus rules-from-main 9: read by reviewer on 2026-11-15
 
 Workers: main claude-sonnet-5-5, opus claude-opus-5-5, invited claude-sonnet-5-5, clean claude-sonnet-5-5 (served: claude-opus-5-5, claude-sonnet-5-5), backend claude-cli, commit fbc0517dcf1be2b7e72dbbb7a7b2f193ef88f33a. Run dates: 2026-11-15. 0 superseded rows kept in the file.
