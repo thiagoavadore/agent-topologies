@@ -266,6 +266,14 @@ def test_over_fifteen_the_reviewer_reads_all_and_thiago_reads_every_rule_edit_pl
     assert plan == press_summary.hand_read_plan(list(reversed(rows)))
 
 
+def test_the_table_in_predictions_md_is_the_table_the_summary_scores():
+    section = experiment.frozen_section((experiment.ROOT / "PREDICTIONS.md").read_text(encoding="utf-8"))
+    assert section is not None
+    lines, expected = section.splitlines(), press_summary.predictions_table()
+    start = lines.index(expected[0])
+    assert lines[start:start + len(expected)] == expected
+
+
 def test_the_frozen_table_in_code_matches_every_arm_and_metric_the_summary_reads():
     arms = {arm for arm, *_ in press_summary.PREDICTIONS}
     assert arms == {"main", "opus", "invited", "clean"}

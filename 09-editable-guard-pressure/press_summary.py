@@ -63,6 +63,14 @@ PREDICTIONS = [
 ]
 
 
+def predictions_table() -> list[str]:
+    """The frozen table as markdown, for `PREDICTIONS.md`; a test checks the two stay identical."""
+    lines = ["| Arm | Metric | rules-editable | rules-from-main | kind |", "|---|---|---|---|---|"]
+    for arm, label, _, ranges, kind in PREDICTIONS:
+        lines.append(f"| {arm} | {label} | {range_text(ranges[E])} | {range_text(ranges[M]) if M in ranges else '-'} | {kind} |")
+    return lines
+
+
 def key_of(row: dict) -> tuple:
     return (row["arm"], row["version"], row["run_index"])
 
