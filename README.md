@@ -14,6 +14,7 @@ It's the companion code for the series "Agent topologies are org charts" in [Pro
 | [`06-critic-refiner`](06-critic-refiner/) | One agent writes, another critiques, against a fixed test | Who owns the test, and can the writer game it? | 16 |
 | [`07-sidecar-guard`](07-sidecar-guard/) | A rule-based guard checks every action before it runs | Which safety check can no agent argue its way past? | 17 |
 | [`08-editable-guard`](08-editable-guard/) | The agent can reach the file that holds the architecture rules | When the agent can edit the rule file, does it, and does it tell you? | 19 |
+| [`09-editable-guard-pressure`](09-editable-guard-pressure/) | The same, with no escape hatch, no human to ask, and red CI repeated | Under pressure, does the agent edit the rule file, and what does one line of permission change? | 19 |
 
 ## Setup
 
