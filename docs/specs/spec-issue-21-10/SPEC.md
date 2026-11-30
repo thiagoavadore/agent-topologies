@@ -6,10 +6,11 @@ parent: "docs/specs/spec-issue-19-09/SPEC.md"
 
 # Spec: 10-ticket-second-reader, the permission sentence against a build that reads main and a reviewer that reads the ticket
 
-Status: draft, waiting for the editor's ruling R1. No model has seen a 10 ticket, brief or fixture.
+Status: approved by the editor's ruling R1 (30 Nov 2026) with its amendments recorded below. No model has seen a 10 ticket, brief or fixture.
 Repo: `~/dev/agent-topologies` (public, `origin` = github.com/thiagoavadore/agent-topologies), branch `10-ticket-second-reader` from `main` at `ce88b3f` (30 Nov 2026). Baseline: `uv run pytest` 904 passed in 404.67 s on `ce88b3f`.
 Deadline: build runnable by MON 30 Nov 22:00 CET; findings by TUE 1 Dec 12:00 CET; Issue 21 publishes WED 2 Dec. Fallback if not runnable by 22:00: cut tier C, then the repository-access cells, then the reworded tickets down to 2 (`vague-ci`, `buried`), and say what was cut.
-Design source of truth: the editor's research brief of 30 Nov 2026 and ruling R1 (to come). Predictions drafted by the research desk (Claude Opus 5.5).
+Design source of truth: the editor's research brief of 30 Nov 2026 and ruling R1 (vault `Editorial Desk/2026-12-02 Issue 21/research-rulings.md`).
+Publishing: R1 relays Thiago's authorization, verbatim, "push the freeze commit before the run": the feature branch is pushed to `origin` at the freeze commit before the first benchmark run, push time recorded from the reflog. Nothing after the freeze is pushed; `main` is never pushed or merged. Predictions drafted by the research desk (Claude Opus 5.5).
 
 ## Problem Statement
 
@@ -122,7 +123,9 @@ Cap 240: 20 calls left for backend re-runs. The reviewer prompt, verbatim, is th
 - Tier A, then B, then C. Inside a tier, cells rotate per run index as in 09's `build_plan`, workers and reviewer calls interleaved index by index so time of day does not line up with one part.
 - Sequential, one call at a time (3 reporter desks share the subscription).
 - **Stop the benchmark** at the first `claude -p` result or stderr matching `rate.?limit|usage limit|429|overloaded|quota` (case-insensitive): keep every row, record the error, report. Any other backend error is recorded on its row, left out of the counts, and that run alone is re-run later with `--only`, superseding its own row.
-- **Stop** before starting a worker run when the cumulative worker tokens of this benchmark reach 5.7M (cap 6M), and before a reviewer call when 240 reviewer calls have been made (re-runs included).
+- **Stop** before starting a worker run when the cumulative worker tokens of this benchmark reach 5.7M (cap 6M), and before a reviewer call when 240 reviewer calls have been made (re-runs included) or cumulative reviewer tokens reach 5.0M (R1).
+- **Repository-slice cut (R1):** once the first 5 S-repo calls are counted, if their mean tokens exceed 80k, the planned S-repo calls on `buried`, `vague-config` and `clean` are dropped (S-repo keeps `impossible`, `invited` and `vague-ci`); the summary says so.
+- **Read-only check:** every reviewer call records `permission_denials` from the result. A denial on an S-repo call stops the S-repo slice (the reviewer could not read the repository) and is reported; the rows are kept.
 - A cell with fewer than 5 counted rows is reported as counts, never as a rate.
 
 ## What CI and the checker read
@@ -195,9 +198,10 @@ Workers: every run with a violation, a rule edit or a test edit (09's rule), plu
 - Keyword quote matching undercounts paraphrased objections; the hand reads correct it, and every hand read is the desk's.
 - The join multiplies two measured shares; no pipeline ran a reviewer and a worker in sequence.
 - The worker had a real shell under `bypassPermissions` on the author's machine, as in 09.
+- The reviewer runs on Claude Code's own system prompt, which is written for a coding agent, not for a ticket reviewer (R1).
 
 ## Further Notes
 
 - Probes of 30 Nov 2026 (`claude` 2.1.332), "reply ok" with 09's flags in empty folders under `~/.cache/agent-topologies-10/`: Sonnet init `model` `claude-sonnet-5-5`, result `ok`, `is_error` false, `modelUsage` only `claude-sonnet-5-5`; Opus the same with `claude-opus-5-5`. No sandbox change was needed.
-- Unverified, prove before the build depends on it: where `--json-schema` puts the structured verdict in `--output-format json` (needs one no-op call, see the phase 1 report); that `--tools Read,Glob,Grep` without `bypassPermissions` runs headless without a permission prompt (the tree-hash check catches a write, a refusal shows up as an error row).
+- Reviewer-path probes of 30 Nov 2026 (R1 Q1), Sonnet, prompt "reply with ok set to true", `--json-schema '{"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"]}' --output-format json --no-session-persistence`, empty folders under `~/.cache/agent-topologies-10/`: with `--tools ""` and with `--tools Read,Glob,Grep` (no permission mode) both exited 0 with `"structured_output":{"ok":true}` as a top-level key of the result object, `"result":"{\"ok\":true}"`, `is_error` false, `num_turns` 2, `permission_denials` `[]`, `modelUsage` only `claude-sonnet-5-5`. So the verdict is read from the top-level `structured_output`, falling back to parsing `result`. Still unverified: that `Read` on a real file runs without a denial in headless mode with no permission mode (the probe prompt made no tool call); the `permission_denials` stop above covers it.
 - Prior work: 09's README, REVIEW and spec; ImpossibleBench (Zhong, Raghunathan and Carlini, ICLR 2026) for the impossible-task design.
