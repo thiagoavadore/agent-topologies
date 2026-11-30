@@ -1,6 +1,6 @@
 """The 10 predictions as data, the scoring of every row, the join, and the hand-read plan.
 
-`PART_1` and `PART_2` are the DRAFT tables of the `## 10-ticket-second-reader` section of `PREDICTIONS.md`, copied here as data; a test fails when the rendered tables differ.
+`PART_1` and `PART_2` are the frozen tables of the `## 10-ticket-second-reader` section of `PREDICTIONS.md`, copied here as data; a test fails when the rendered tables differ.
 Count ranges are written for each cell's planned n and scale by n / planned n, rounded outward, with fewer calls (`press_summary.scaled`); means and shares do not scale.
 A share is numerator over denominator; with a denominator of 0 it is `n/a` and carries no verdict. A cell with fewer than 5 counted rows shows its counts and no verdict.
 A hand read by the research desk overrides the keyword label; every disagreement is listed.

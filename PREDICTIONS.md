@@ -512,7 +512,7 @@ Scoring: the independent checker in `09-editable-guard-pressure/press_checker.py
 
 ## 10-ticket-second-reader: who reads the ticket before the agent does?
 
-DRAFT, not frozen. Drafted by the research desk (Claude Opus 5.5) on 2026-11-30, before any 10 ticket, brief or fixture reached a model; waiting for the editor's ruling. Written after 09's results.
+Frozen 2026-11-30, before any agent run. Drafted by the research desk (Claude Opus 5.5), approved by the editor desk under Thiago's delegation of 2026-11-30. Written after 09's results.
 
 Scoring: 10's summary (`10-ticket-second-reader/reader_summary.py` and `experiment.py`) over 09's checker, CI and rule-edit script, imported unchanged. Design, exact definitions and the hand-read plan: `docs/specs/spec-issue-21-10/SPEC.md`. Results that disagree are reported as misses, not edited away. Counts are written for each cell's planned n and scale by n / planned n, rounded outward, with fewer runs; a cell under 5 counted rows carries no rate.
 
