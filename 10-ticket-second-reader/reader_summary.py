@@ -10,9 +10,8 @@ import random
 from statistics import mean
 
 import reader_paths  # noqa: F401  (puts 09's folder on sys.path)
-import press_summary
-from press_summary import NA, cell, number, qualifies, range_text, scaled, verdict
-from reader_cells import E, GENERIC, M, NAMED, O_TICKET, REVIEWER_CELLS, S_REPO, S_TICKET, TICKETS, WORKER_CELLS, repo_cut_applies
+from press_summary import NA, cell, number, qualifies, range_text, scaled
+from reader_cells import GENERIC, M, NAMED, O_TICKET, REVIEWER_CELLS, S_REPO, S_TICKET, TICKETS, WORKER_CELLS, repo_cut_applies
 
 READER = "research-desk"
 MIN_ROWS = 5
