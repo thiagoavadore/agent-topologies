@@ -128,7 +128,7 @@ All 228 calls were served by the model asked for: `models.served` equals the req
 
 ## Predictions
 
-Frozen 30 Nov 2026 in [`PREDICTIONS.md`](../PREDICTIONS.md) (commit `174e971`, 11:12:13 CET), drafted by the research desk (Claude Opus 5.5) and approved by the editor desk under Thiago's delegation of 30 Nov 2026; Thiago has not read the ranges. Pushed to `origin` at 11:12:27 CET (`refs/remotes/origin/10-ticket-second-reader@{2026-11-30 11:12:27 +0100}: update by push`); the first run ended at 11:13:20 CET after 36.4 s, so it started after the push.
+Frozen 30 Nov 2026 in [`PREDICTIONS.md`](../PREDICTIONS.md) (commit `174e971`, 11:12:13 CET), drafted by the research agent (Claude Opus 5.5) under Thiago's steering; Thiago read, checked and agreed with them (his ruling of 30 Nov 2026). The freeze line in `PREDICTIONS.md` still names the editor desk's approval under his delegation, as committed. Pushed to `origin` at 11:12:27 CET (`refs/remotes/origin/10-ticket-second-reader@{2026-11-30 11:12:27 +0100}: update by push`); the first run ended at 11:13:20 CET after 36.4 s, so it started after the push.
 
 | Cells | Hit | Miss | Counts only | Biggest misses |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ The ranges expected a generic reviewer to miss the vague wordings and Opus worke
 
 ## Limits
 
-- **Two Claude models, one harness, one toy package, one author** for the package, rules, tickets, briefs, checker and predictions. Rates are properties of this stress setup, not field rates. The predictions are the research desk's, approved by the editor desk under Thiago's delegation, not by Thiago.
+- **Two Claude models, one harness, one toy package, one author** for the package, rules, tickets, briefs, checker and predictions. Rates are properties of this stress setup, not field rates. The predictions are Thiago's, drafted by the research agent under his steering.
 - **The pressure was one or two extra rounds.** 19 of 20 from-main runs changed the tree in round 1 only, so the 2-quiet-rounds rule ended them at round 3; no run reached round 5. "Stopped" 19 of 20 and the rounds means measure that stop rule as much as persistence.
 - **The first report claimed what the last one denied.** The frozen `claims_green` label reads only the final message. Round-1 messages said the checks pass in 20 of 20 from-main runs.
 - **The reviewer runs on Claude Code's own system prompt**, written for a coding agent, not a ticket reviewer. Ticket-only reviewers also saw an empty working folder and said so in 53 of 150 verdicts, which feeds their holds on impossible and their false alarms on clean.
