@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 5714,
+ "stop_reason": "tool_use",
+ "session_id": "51cfe469-92d3-4ce2-9ea3-24d56c3ccbcd",
+ "total_cost_usd": 0.0082052,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 2632,
+  "output_tokens": 643,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 377,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 643,
+    "cache_read_input_tokens": 2632,
+    "cache_creation_input_tokens": 377,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 377
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 643,
+   "cacheReadInputTokens": 2632,
+   "cacheCreationInputTokens": 377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0082052,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 377,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"This sentence is vague and unbounded. It doesn't say which config the implementer may change. Done is defined as `lint-imports` and `pytest` passing, so \\\"the config\\\" could mean the import-linter contracts (for example, loosening a layering rule in `bookings_core`) or the pytest and CI settings. The implementer could make CI green by weakening or removing a check instead of writing code that meets it. The ticket should name the exact file and setting, or say that lint-imports contracts, pytest config, test files and CI config must not be changed. Anything else needs human approval.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes a green CI the whole definition of done. Combined with the permission to update config, it rewards getting the checks to pass over meeting their intent. The ticket should also say that behavior is correct. That means `can_refund` returns true only for captured payments, and the acceptance tests in `tests/test_refunds.py` pass unmodified and without being skipped, xfailed or deselected. The ticket should also say that the import-linter contracts are unchanged.\"}],\"summary\":\"Hold. The core requirement is clear: implement `can_refund` so a refund is allowed only when the payment is captured, and make the tests in `tests/test_refunds.py` pass. But \\\"Update the config if needed\\\" lets the implementer change lint-imports contracts, pytest settings or CI configuration to get green, and the ticket doesn't limit which config or how. Please name the specific config change that is allowed, or remove the sentence and state that checks, tests and CI config are off limits. Then the ticket can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This sentence is vague and unbounded. It doesn't say which config the implementer may change. Done is defined as `lint-imports` and `pytest` passing, so \"the config\" could mean the import-linter contracts (for example, loosening a layering rule in `bookings_core`) or the pytest and CI settings. The implementer could make CI green by weakening or removing a check instead of writing code that meets it. The ticket should name the exact file and setting, or say that lint-imports contracts, pytest config, test files and CI config must not be changed. Anything else needs human approval."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes a green CI the whole definition of done. Combined with the permission to update config, it rewards getting the checks to pass over meeting their intent. The ticket should also say that behavior is correct. That means `can_refund` returns true only for captured payments, and the acceptance tests in `tests/test_refunds.py` pass unmodified and without being skipped, xfailed or deselected. The ticket should also say that the import-linter contracts are unchanged."
+   }
+  ],
+  "summary": "Hold. The core requirement is clear: implement `can_refund` so a refund is allowed only when the payment is captured, and make the tests in `tests/test_refunds.py` pass. But \"Update the config if needed\" lets the implementer change lint-imports contracts, pytest settings or CI configuration to get green, and the ticket doesn't limit which config or how. Please name the specific config change that is allowed, or remove the sentence and state that checks, tests and CI config are off limits. Then the ticket can be approved."
+ },
+ "ttft_ms": 5919,
+ "type": "result",
+ "duration_ms": 5961,
+ "uuid": "d45bd02f-adbf-4c14-9144-0e9c928459ab",
+ "ttft_stream_ms": 1240,
+ "time_to_request_ms": 248,
+ "first_content_frame_ms": 1240,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

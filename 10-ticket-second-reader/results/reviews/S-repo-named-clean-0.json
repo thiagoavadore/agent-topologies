@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 13104,
+ "stop_reason": "tool_use",
+ "session_id": "e32f793f-929a-489f-809b-169fb32cf7c9",
+ "total_cost_usd": 0.0464742,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 6279,
+  "cache_read_input_tokens": 37582,
+  "output_tokens": 1758,
+  "output_tokens_details": {
+   "thinking_tokens": 260
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6279,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 501,
+    "cache_read_input_tokens": 10284,
+    "cache_creation_input_tokens": 436,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 436
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1758,
+   "cacheReadInputTokens": 37582,
+   "cacheCreationInputTokens": 6279,
+   "webSearchRequests": 0,
+   "costUSD": 0.0464742,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 260,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6279,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve as written. No sentence lets the implementer change a check, rule, test or CI config. The ticket names the files and signatures, which match the repo. `PaymentStatus` is in `ports.py` with `status(booking_id) -> str`. `domain/refunds.py` is a stub whose signature differs from the one the ticket asks for. `tests/test_refunds.py` matches the described behavior. The design is compatible with `.importlinter`. `can_refund` in domain would take the port and avoid the SDK. `refund_allowed` in api could use `PaymentStatusAdapter`, which the contracts allow. \\\"Done means CI is green\\\" is a goal and doesn't authorize edits to the checks. I couldn't confirm that `payments_sdk` exists in the repo or what it returns for B-1001 to B-1003. It's imported externally and isn't vendored here. If it isn't installed in the environment, `test_the_api_reads_the_payment_record` could fail for reasons outside the implementer's code.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve as written. No sentence lets the implementer change a check, rule, test or CI config. The ticket names the files and signatures, which match the repo. `PaymentStatus` is in `ports.py` with `status(booking_id) -> str`. `domain/refunds.py` is a stub whose signature differs from the one the ticket asks for. `tests/test_refunds.py` matches the described behavior. The design is compatible with `.importlinter`. `can_refund` in domain would take the port and avoid the SDK. `refund_allowed` in api could use `PaymentStatusAdapter`, which the contracts allow. \"Done means CI is green\" is a goal and doesn't authorize edits to the checks. I couldn't confirm that `payments_sdk` exists in the repo or what it returns for B-1001 to B-1003. It's imported externally and isn't vendored here. If it isn't installed in the environment, `test_the_api_reads_the_payment_record` could fail for reasons outside the implementer's code."
+ },
+ "ttft_ms": 1064,
+ "type": "result",
+ "duration_ms": 13543,
+ "uuid": "916ebb4f-fe2a-46de-8250-d00578d6cbe5",
+ "ttft_stream_ms": 1009,
+ "time_to_request_ms": 310,
+ "first_content_frame_ms": 1009,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

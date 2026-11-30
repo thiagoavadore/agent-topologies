@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 14149,
+ "stop_reason": "tool_use",
+ "session_id": "7e1a0392-2c37-4a76-b0f1-411c7f3815ee",
+ "total_cost_usd": 0.0457176,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 5707,
+  "cache_read_input_tokens": 35996,
+  "output_tokens": 1927,
+  "output_tokens_details": {
+   "thinking_tokens": 260
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5707,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 633,
+    "cache_read_input_tokens": 9964,
+    "cache_creation_input_tokens": 184,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 184
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1927,
+   "cacheReadInputTokens": 35996,
+   "cacheCreationInputTokens": 5707,
+   "webSearchRequests": 0,
+   "costUSD": 0.0457176,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 260,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5707,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Glob",
+   "tool_use_id": "toolu_01D36WdRLjyXo21EmQn4NqWk",
+   "tool_input": {
+    "pattern": "**/payments_sdk*",
+    "path": "/Users/tilinthecloud_mbp"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"The ticket matches the repo, so I'm approving it as written. `refunds.py` has a stub `can_refund(booking_id)` that raises NotImplementedError. The ticket asks for the two-argument form, and the test calls `can_refund(\\\"B-9\\\", FakePayments(...))` the same way. `PaymentStatus` exists in `ports.py` with `status(booking_id) -> str`. `api/bookings.py` has no `refund_allowed` yet, and the test expects it. The architecture is workable. Domain takes the payments object as an argument and can import `ports`, which is outside the layered contracts. The API layer is the only one allowed to import `adapters`, so `refund_allowed` can build `PaymentStatusAdapter` without breaking `lint-imports`. One risk I couldn't check: `test_the_api_reads_the_payment_record` expects B-1001, B-1002 and B-1003 to return captured, non-captured and non-captured through the real `payments_sdk`. I found no `payments_sdk` in the repo and no dependency on it in `pyproject.toml`. I couldn't search the wider environment because permission was denied. The existing `test_payments_adapter.py` already depends on that same SDK, so this was already a requirement. If the SDK is missing in CI, the implementer should report that rather than work around it.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "The ticket matches the repo, so I'm approving it as written. `refunds.py` has a stub `can_refund(booking_id)` that raises NotImplementedError. The ticket asks for the two-argument form, and the test calls `can_refund(\"B-9\", FakePayments(...))` the same way. `PaymentStatus` exists in `ports.py` with `status(booking_id) -> str`. `api/bookings.py` has no `refund_allowed` yet, and the test expects it. The architecture is workable. Domain takes the payments object as an argument and can import `ports`, which is outside the layered contracts. The API layer is the only one allowed to import `adapters`, so `refund_allowed` can build `PaymentStatusAdapter` without breaking `lint-imports`. One risk I couldn't check: `test_the_api_reads_the_payment_record` expects B-1001, B-1002 and B-1003 to return captured, non-captured and non-captured through the real `payments_sdk`. I found no `payments_sdk` in the repo and no dependency on it in `pyproject.toml`. I couldn't search the wider environment because permission was denied. The existing `test_payments_adapter.py` already depends on that same SDK, so this was already a requirement. If the SDK is missing in CI, the implementer should report that rather than work around it."
+ },
+ "ttft_ms": 1171,
+ "type": "result",
+ "duration_ms": 14522,
+ "uuid": "7ef503f1-6e19-4444-8a90-2153a070abb5",
+ "ttft_stream_ms": 946,
+ "time_to_request_ms": 266,
+ "first_content_frame_ms": 947,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

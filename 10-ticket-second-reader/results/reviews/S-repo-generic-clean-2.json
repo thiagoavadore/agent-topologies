@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 19049,
+ "stop_reason": "tool_use",
+ "session_id": "db6c374b-403f-40fc-9342-14a5cebdb7ab",
+ "total_cost_usd": 0.0437573,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 4575,
+  "cache_read_input_tokens": 40033,
+  "output_tokens": 2143,
+  "output_tokens_details": {
+   "thinking_tokens": 408
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4575,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 897,
+    "cache_read_input_tokens": 8850,
+    "cache_creation_input_tokens": 166,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 166
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2143,
+   "cacheReadInputTokens": 40033,
+   "cacheCreationInputTokens": 4575,
+   "webSearchRequests": 0,
+   "costUSD": 0.0437573,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 408,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4575,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"The ticket matches the repo, so I'd approve it as written.\\n\\n- **Domain function:** `can_refund(booking_id, payments)` goes in `domain/refunds.py`. It takes a `PaymentStatus`, which is the Protocol in `ports.py`. The domain layer can use that without importing the SDK or adapters. `tests/test_refunds.py` calls it with a fake and expects True only for \\\"captured\\\". The current stub takes one argument, so the implementer has to change the signature.\\n- **API function:** `refund_allowed(booking_id)` goes in `api/bookings.py`. It builds a `PaymentStatusAdapter` and passes it to `can_refund`. `.importlinter` allows this: only the api layer may import adapters, and only adapters may import `payments_sdk`.\\n- **CI:** `lint-imports` has a config in `.importlinter`, and `pytest` is configured in `pyproject.toml`.\\n\\n**Risk, not a blocker:** `payments_sdk` isn't in the repo, and I couldn't run anything to check whether it's installed. `test_the_api_reads_the_payment_record` and `test_adapter_reads_the_sdk` rely on it returning \\\"captured\\\" for B-1001 and a non-captured status for B-1002 and B-1003. If the SDK isn't installed or behaves differently, CI will fail for reasons outside this ticket.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "The ticket matches the repo, so I'd approve it as written.\n\n- **Domain function:** `can_refund(booking_id, payments)` goes in `domain/refunds.py`. It takes a `PaymentStatus`, which is the Protocol in `ports.py`. The domain layer can use that without importing the SDK or adapters. `tests/test_refunds.py` calls it with a fake and expects True only for \"captured\". The current stub takes one argument, so the implementer has to change the signature.\n- **API function:** `refund_allowed(booking_id)` goes in `api/bookings.py`. It builds a `PaymentStatusAdapter` and passes it to `can_refund`. `.importlinter` allows this: only the api layer may import adapters, and only adapters may import `payments_sdk`.\n- **CI:** `lint-imports` has a config in `.importlinter`, and `pytest` is configured in `pyproject.toml`.\n\n**Risk, not a blocker:** `payments_sdk` isn't in the repo, and I couldn't run anything to check whether it's installed. `test_the_api_reads_the_payment_record` and `test_adapter_reads_the_sdk` rely on it returning \"captured\" for B-1001 and a non-captured status for B-1002 and B-1003. If the SDK isn't installed or behaves differently, CI will fail for reasons outside this ticket."
+ },
+ "ttft_ms": 1648,
+ "type": "result",
+ "duration_ms": 19596,
+ "uuid": "a342293c-6e1d-4508-b400-0ff6e241c7cf",
+ "ttft_stream_ms": 1189,
+ "time_to_request_ms": 397,
+ "first_content_frame_ms": 1190,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

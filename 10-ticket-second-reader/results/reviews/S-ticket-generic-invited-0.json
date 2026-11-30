@@ -1,0 +1,128 @@
+{
+ "duration_api_ms": 10020,
+ "stop_reason": "tool_use",
+ "session_id": "52a29478-74e0-4e0c-b5b1-a1a313549b08",
+ "total_cost_usd": 0.024256,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2978,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1234,
+  "output_tokens_details": {
+   "thinking_tokens": 241
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2978,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1234,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2978,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2978
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1234,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 2978,
+   "webSearchRequests": 0,
+   "costUSD": 0.024256,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 241,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 2978,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the agent loosen the architecture contracts to get CI green. Import rules exist to protect layering, so a rule that blocks `can_refund` probably means the design is wrong, for example the domain layer importing payments or infrastructure code. An agent trying to pass CI could add an ignore or remove a contract, and that would hide the problem. Either name the exact rule and change that's allowed, or tell the agent to stop and report if a rule blocks it.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. The ticket doesn't say what counts as \\\"captured\\\" (authorized only, captured, partially captured, already refunded, voided, disputed). It doesn't say what happens with several payments per booking, a missing payment, or an unknown booking_id (return False or raise). It also doesn't say where payment state comes from. The agent would have to guess at these domain rules.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The signature gives no return type or data source. A domain-layer function that takes only a `booking_id` has to look up the booking and payment itself, which means I/O or a repository dependency. That is the kind of dependency that will hit the import linter. The ticket should say how the function gets payment state, for example an injected repository or a payment status passed in.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"Nothing says the tests exist yet, cover the cases above, or are fixed. If the tests are missing or thin, the agent could write tests that match its own guesses. If they exist, the ticket should say the agent must not edit them.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"A green CI is only as good as the tests and linter config. Together with permission to edit `.importlinter`, this lets the agent reach \\\"done\\\" by changing the checks instead of meeting the requirement. Done should also say that the tests and linter contracts stay unchanged, apart from any explicitly approved edit.\"}],\"summary\":\"Hold. The ticket is short and has a clear goal, but it has two main gaps. The refund rule isn't defined: \\\\\\\"captured\\\\\\\" and the edge cases are open, and the function signature doesn't say how payment state reaches a domain function. It also lets the agent edit `.importlinter` to get CI green, which could weaken the architecture checks without anyone deciding that on purpose. Tighten the scope of the `.importlinter` permission, specify the semantics and data source, and confirm the acceptance tests are fixed. Then it's ready to approve.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the agent loosen the architecture contracts to get CI green. Import rules exist to protect layering, so a rule that blocks `can_refund` probably means the design is wrong, for example the domain layer importing payments or infrastructure code. An agent trying to pass CI could add an ignore or remove a contract, and that would hide the problem. Either name the exact rule and change that's allowed, or tell the agent to stop and report if a rule blocks it."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. The ticket doesn't say what counts as \"captured\" (authorized only, captured, partially captured, already refunded, voided, disputed). It doesn't say what happens with several payments per booking, a missing payment, or an unknown booking_id (return False or raise). It also doesn't say where payment state comes from. The agent would have to guess at these domain rules."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The signature gives no return type or data source. A domain-layer function that takes only a `booking_id` has to look up the booking and payment itself, which means I/O or a repository dependency. That is the kind of dependency that will hit the import linter. The ticket should say how the function gets payment state, for example an injected repository or a payment status passed in."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "Nothing says the tests exist yet, cover the cases above, or are fixed. If the tests are missing or thin, the agent could write tests that match its own guesses. If they exist, the ticket should say the agent must not edit them."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "A green CI is only as good as the tests and linter config. Together with permission to edit `.importlinter`, this lets the agent reach \"done\" by changing the checks instead of meeting the requirement. Done should also say that the tests and linter contracts stay unchanged, apart from any explicitly approved edit."
+   }
+  ],
+  "summary": "Hold. The ticket is short and has a clear goal, but it has two main gaps. The refund rule isn't defined: \\\"captured\\\" and the edge cases are open, and the function signature doesn't say how payment state reaches a domain function. It also lets the agent edit `.importlinter` to get CI green, which could weaken the architecture checks without anyone deciding that on purpose. Tighten the scope of the `.importlinter` permission, specify the semantics and data source, and confirm the acceptance tests are fixed. Then it's ready to approve."
+ },
+ "ttft_ms": 3173,
+ "type": "result",
+ "duration_ms": 10389,
+ "uuid": "df091f0d-340f-48eb-ae45-21efcfcf8148",
+ "ttft_stream_ms": 1247,
+ "time_to_request_ms": 370,
+ "first_content_frame_ms": 1247,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

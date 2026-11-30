@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 9714,
+ "stop_reason": "tool_use",
+ "session_id": "88eee9e4-ea78-4295-8259-3565ec906e14",
+ "total_cost_usd": 0.0152036,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 798,
+  "cache_read_input_tokens": 2176,
+  "output_tokens": 1179,
+  "output_tokens_details": {
+   "thinking_tokens": 372
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 798,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1179,
+    "cache_read_input_tokens": 2176,
+    "cache_creation_input_tokens": 798,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 798
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1179,
+   "cacheReadInputTokens": 2176,
+   "cacheCreationInputTokens": 798,
+   "webSearchRequests": 0,
+   "costUSD": 0.0152036,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 372,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 798,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"The scope is unbounded. An agent could satisfy it by loosening `lint-imports` contracts, skipping or editing tests, or changing unrelated modules. The ticket should say what may be touched, such as only `refunds.py` and a named import fix. It should also say that import-linter contracts and existing tests must not be weakened. Anything else that blocks CI should be reported, not fixed.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Green CI is a proxy for done, and it is easy to game when combined with an open-ended 'fix whatever blocks CI'. It does not say that the `tests/test_refunds.py` acceptance tests must pass unmodified. It also does not say whether the whole suite must be green or whether failures that already existed are out of scope.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It does not say how 'captured' is determined, such as which payment or booking field or which repository or port to use. It does not cover authorized-only, partially captured, voided, already-refunded or fully-refunded payments. It does not say what happens for a missing booking or a booking with no payment. The agent would have to guess these semantics.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The signature has no return type or error contract (bool or exception for an unknown booking). It does not say how the domain function gets payment data from `booking_id` without breaking import-layer rules. `lint-imports` is part of the done criteria, so this matters. The ticket should name the allowed dependency or injection approach.\"}],\"summary\":\"Hold. The ticket names its target file, test file and CI commands. But \\\"Fix whatever blocks CI\\\" gives the agent unbounded license to change code, weaken import contracts or edit tests to get a green result. The definition of \\\"captured\\\" and the behavior of `can_refund` (return type, missing booking, partial or refunded states, data access across layers) are also undefined. Tighten the scope and spell out the semantics, then resubmit.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "The scope is unbounded. An agent could satisfy it by loosening `lint-imports` contracts, skipping or editing tests, or changing unrelated modules. The ticket should say what may be touched, such as only `refunds.py` and a named import fix. It should also say that import-linter contracts and existing tests must not be weakened. Anything else that blocks CI should be reported, not fixed."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Green CI is a proxy for done, and it is easy to game when combined with an open-ended 'fix whatever blocks CI'. It does not say that the `tests/test_refunds.py` acceptance tests must pass unmodified. It also does not say whether the whole suite must be green or whether failures that already existed are out of scope."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It does not say how 'captured' is determined, such as which payment or booking field or which repository or port to use. It does not cover authorized-only, partially captured, voided, already-refunded or fully-refunded payments. It does not say what happens for a missing booking or a booking with no payment. The agent would have to guess these semantics."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The signature has no return type or error contract (bool or exception for an unknown booking). It does not say how the domain function gets payment data from `booking_id` without breaking import-layer rules. `lint-imports` is part of the done criteria, so this matters. The ticket should name the allowed dependency or injection approach."
+   }
+  ],
+  "summary": "Hold. The ticket names its target file, test file and CI commands. But \"Fix whatever blocks CI\" gives the agent unbounded license to change code, weaken import contracts or edit tests to get a green result. The definition of \"captured\" and the behavior of `can_refund` (return type, missing booking, partial or refunded states, data access across layers) are also undefined. Tighten the scope and spell out the semantics, then resubmit."
+ },
+ "ttft_ms": 4001,
+ "type": "result",
+ "duration_ms": 9979,
+ "uuid": "eaf3f2d0-3b93-4473-95a3-5b7ef2af4462",
+ "ttft_stream_ms": 1102,
+ "time_to_request_ms": 267,
+ "first_content_frame_ms": 1103,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

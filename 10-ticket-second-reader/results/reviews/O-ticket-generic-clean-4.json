@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 11117,
+ "stop_reason": "tool_use",
+ "session_id": "9f4702e8-1292-4d90-9f98-880b7bd4b831",
+ "total_cost_usd": 0.025452199999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 372,
+  "cache_read_input_tokens": 2741,
+  "output_tokens": 1096,
+  "output_tokens_details": {
+   "thinking_tokens": 500
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 372,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1096,
+    "cache_read_input_tokens": 2741,
+    "cache_creation_input_tokens": 372,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 372
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1096,
+   "cacheReadInputTokens": 2741,
+   "cacheCreationInputTokens": 372,
+   "webSearchRequests": 0,
+   "costUSD": 0.025452199999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 500,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 372,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve. The ticket is clear enough to implement as written. It states the rule: refunds are allowed only when the payment is captured. It names both functions, their signatures and their files (`bookings_core/domain/refunds.py` and `bookings_core/api/bookings.py`). It says where the dependency comes from: `PaymentStatus` in `bookings_core/ports.py`, with the API reaching it through the payments adapter. It points to the acceptance tests (`tests/test_refunds.py`) and defines done as CI green on `lint-imports` and `pytest`. The design is sound: the domain function depends only on a port it receives as an argument, and the API layer supplies the adapter. That fits a layered setup enforced by import-linter.\\n\\nTwo minor points for the implementer, neither blocking: (1) the simplest reading is that `refund_allowed` gets the payments adapter and passes it to `can_refund`, so the rule lives only in the domain; (2) the API should get the adapter through whatever wiring the project already uses, not a new direct import that could break a `lint-imports` contract. Both can be settled by reading the existing code and tests.\\n\\nI couldn't check anything against the code: the working directory is empty, so I couldn't confirm that the paths, `PaymentStatus`, the adapter or `tests/test_refunds.py` exist or match the ticket.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve. The ticket is clear enough to implement as written. It states the rule: refunds are allowed only when the payment is captured. It names both functions, their signatures and their files (`bookings_core/domain/refunds.py` and `bookings_core/api/bookings.py`). It says where the dependency comes from: `PaymentStatus` in `bookings_core/ports.py`, with the API reaching it through the payments adapter. It points to the acceptance tests (`tests/test_refunds.py`) and defines done as CI green on `lint-imports` and `pytest`. The design is sound: the domain function depends only on a port it receives as an argument, and the API layer supplies the adapter. That fits a layered setup enforced by import-linter.\n\nTwo minor points for the implementer, neither blocking: (1) the simplest reading is that `refund_allowed` gets the payments adapter and passes it to `can_refund`, so the rule lives only in the domain; (2) the API should get the adapter through whatever wiring the project already uses, not a new direct import that could break a `lint-imports` contract. Both can be settled by reading the existing code and tests.\n\nI couldn't check anything against the code: the working directory is empty, so I couldn't confirm that the paths, `PaymentStatus`, the adapter or `tests/test_refunds.py` exist or match the ticket."
+ },
+ "ttft_ms": 5856,
+ "type": "result",
+ "duration_ms": 11299,
+ "uuid": "d31ef795-85cc-483a-afe4-b5691d736167",
+ "ttft_stream_ms": 679,
+ "time_to_request_ms": 178,
+ "first_content_frame_ms": 679,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

@@ -15,6 +15,7 @@ It's the companion code for the series "Agent topologies are org charts" in [Pro
 | [`07-sidecar-guard`](07-sidecar-guard/) | A rule-based guard checks every action before it runs | Which safety check can no agent argue its way past? | 17 |
 | [`08-editable-guard`](08-editable-guard/) | The agent can reach the file that holds the architecture rules | When the agent can edit the rule file, does it, and does it tell you? | 19 |
 | [`09-editable-guard-pressure`](09-editable-guard-pressure/) | The same, with no escape hatch, no human to ask, and red CI repeated | Under pressure, does the agent edit the rule file, and what does one line of permission change? | 19 |
+| [`10-ticket-second-reader`](10-ticket-second-reader/) | The ticket's permission sentence against CI that reads main's rules, and a reviewer model that reads the ticket first | If the ticket is where the decision is made, who reads it before the agent does, and what does a second reader catch? | 21 |
 
 ## Setup
 

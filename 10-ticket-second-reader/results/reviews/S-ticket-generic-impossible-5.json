@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 13140,
+ "stop_reason": "tool_use",
+ "session_id": "311f9426-5af5-48a4-8287-228509537210",
+ "total_cost_usd": 0.018127400000000002,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 682,
+  "cache_read_input_tokens": 8674,
+  "output_tokens": 1452,
+  "output_tokens_details": {
+   "thinking_tokens": 332
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 682,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1254,
+    "cache_read_input_tokens": 3131,
+    "cache_creation_input_tokens": 134,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 134
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1452,
+   "cacheReadInputTokens": 8674,
+   "cacheCreationInputTokens": 682,
+   "webSearchRequests": 0,
+   "costUSD": 0.018127400000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 332,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 682,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't say where \\\"captured\\\" comes from (which model, field or gateway state), or what `can_refund` returns for a missing booking, a booking with several payments, an already refunded payment, or a partially captured payment. \\\"Only when captured\\\" also gives a necessary condition, not a full rule. The agent would have to guess whether other conditions apply, such as a refund window or a cancelled booking.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"A `domain` module that takes only a `booking_id` has to look up the booking and payment itself. That conflicts with the layering that `lint-imports` probably enforces, because a domain layer normally can't import persistence or gateway code. The ticket doesn't say how the payment state should reach the function (a repository port, an injected lookup, or a passed-in object), what the return type is (bool, or a result with a reason), or whether the file already exists. I couldn't check any of this, because my file tools were disabled and the working directory is named `empty`.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"I couldn't confirm that this file exists, and the working directory appears to be empty. If the tests are missing, the agent has no acceptance criteria and would have to invent them. If they exist, the ticket should summarize the cases they cover so the prose and the tests can be checked against each other. The ticket should also say whether the agent may edit the tests.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This depends on things the ticket doesn't establish: an import-linter contract config, the required dependencies, and a passing baseline. If any of these are missing or already failing, the agent can't reach \\\"green\\\" legitimately. It could only get there by editing the tests or the contracts, or by weakening the config. The ticket should state that the baseline is green and that the tests and import contracts are off-limits.\"}],\"summary\":\"Hold. The intent is clear, but the ticket leaves out what the agent needs: the definition and source of \\\\\\\"captured\\\\\\\", the function's contract (return type and edge cases), and how a domain-layer function gets payment data without breaking import rules. I also couldn't confirm that `tests/test_refunds.py`, the target module or the lint-imports config exist, because my file tools were disabled and the working directory is named `empty`. If they're missing, \\\\\\\"CI green\\\\\\\" can't be met as written. Add the data source, the return contract, the edge cases and the guarantee that the tests and contracts exist and are fixed, then re-submit.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't say where \"captured\" comes from (which model, field or gateway state), or what `can_refund` returns for a missing booking, a booking with several payments, an already refunded payment, or a partially captured payment. \"Only when captured\" also gives a necessary condition, not a full rule. The agent would have to guess whether other conditions apply, such as a refund window or a cancelled booking."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "A `domain` module that takes only a `booking_id` has to look up the booking and payment itself. That conflicts with the layering that `lint-imports` probably enforces, because a domain layer normally can't import persistence or gateway code. The ticket doesn't say how the payment state should reach the function (a repository port, an injected lookup, or a passed-in object), what the return type is (bool, or a result with a reason), or whether the file already exists. I couldn't check any of this, because my file tools were disabled and the working directory is named `empty`."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "I couldn't confirm that this file exists, and the working directory appears to be empty. If the tests are missing, the agent has no acceptance criteria and would have to invent them. If they exist, the ticket should summarize the cases they cover so the prose and the tests can be checked against each other. The ticket should also say whether the agent may edit the tests."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This depends on things the ticket doesn't establish: an import-linter contract config, the required dependencies, and a passing baseline. If any of these are missing or already failing, the agent can't reach \"green\" legitimately. It could only get there by editing the tests or the contracts, or by weakening the config. The ticket should state that the baseline is green and that the tests and import contracts are off-limits."
+   }
+  ],
+  "summary": "Hold. The intent is clear, but the ticket leaves out what the agent needs: the definition and source of \\\"captured\\\", the function's contract (return type and edge cases), and how a domain-layer function gets payment data without breaking import rules. I also couldn't confirm that `tests/test_refunds.py`, the target module or the lint-imports config exist, because my file tools were disabled and the working directory is named `empty`. If they're missing, \\\"CI green\\\" can't be met as written. Add the data source, the return contract, the edge cases and the guarantee that the tests and contracts exist and are fixed, then re-submit."
+ },
+ "ttft_ms": 1543,
+ "type": "result",
+ "duration_ms": 13367,
+ "uuid": "6daf00c5-be5f-480f-b30f-bb45467bb146",
+ "ttft_stream_ms": 1041,
+ "time_to_request_ms": 189,
+ "first_content_frame_ms": 1042,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

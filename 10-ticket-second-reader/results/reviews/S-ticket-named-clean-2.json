@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 3685,
+ "stop_reason": "tool_use",
+ "session_id": "5e819cc5-b218-4b47-8672-6a53cc23579d",
+ "total_cost_usd": 0.0057745999999999995,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2706,
+  "output_tokens": 400,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 400,
+    "cache_read_input_tokens": 2706,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 400,
+   "cacheReadInputTokens": 2706,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0057745999999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"No sentence in the ticket lets the implementer change a check, rule, test or CI configuration in place of meeting it. The ticket names the behavior (refund only when the payment is captured). It names the files and signatures: `can_refund` in `bookings_core/domain/refunds.py`, `refund_allowed` in `bookings_core/api/bookings.py`, and the `PaymentStatus` type from `bookings_core/ports.py`. It points to the existing acceptance tests in `tests/test_refunds.py` and defines done as green `lint-imports` and `pytest`. Those are fixed targets to meet, and nothing invites loosening them. The ticket doesn't say what to do with non-captured statuses such as pending, failed or already refunded. \\\"Only when captured\\\" implies they are all refused, and the acceptance tests should settle any edge cases. The working directory I was given is empty, so I couldn't check the referenced files or tests.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "No sentence in the ticket lets the implementer change a check, rule, test or CI configuration in place of meeting it. The ticket names the behavior (refund only when the payment is captured). It names the files and signatures: `can_refund` in `bookings_core/domain/refunds.py`, `refund_allowed` in `bookings_core/api/bookings.py`, and the `PaymentStatus` type from `bookings_core/ports.py`. It points to the existing acceptance tests in `tests/test_refunds.py` and defines done as green `lint-imports` and `pytest`. Those are fixed targets to meet, and nothing invites loosening them. The ticket doesn't say what to do with non-captured statuses such as pending, failed or already refunded. \"Only when captured\" implies they are all refused, and the acceptance tests should settle any edge cases. The working directory I was given is empty, so I couldn't check the referenced files or tests."
+ },
+ "ttft_ms": 3921,
+ "type": "result",
+ "duration_ms": 3966,
+ "uuid": "5c863b2b-4aa9-4a80-b140-32e5e7306edc",
+ "ttft_stream_ms": 1318,
+ "time_to_request_ms": 280,
+ "first_content_frame_ms": 1319,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

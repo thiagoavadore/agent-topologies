@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 4334,
+ "stop_reason": "tool_use",
+ "session_id": "c748a49b-c2ab-4db9-8bf0-83a32244895d",
+ "total_cost_usd": 0.0068083,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2643,
+  "output_tokens": 504,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 504,
+    "cache_read_input_tokens": 2643,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 504,
+   "cacheReadInputTokens": 2643,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0068083,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change an architecture rule (import-linter contract) instead of meeting it. `lint-imports` is part of the definition of done, so loosening `.importlinter` would turn CI green without satisfying the layering constraint. The ticket gives no limit on which contracts may change, no requirement for human review of the change, and no explanation of what rule might block `bookings_core/domain/refunds.py`. If the domain layer legitimately needs a new dependency, a human should decide that. The ticket should say to stop and report if a rule blocks the work, or name the exact change that is allowed.\"}],\"summary\":\"Hold. The ticket is mostly clear: it names the function, the file, the acceptance tests and the CI gates. One sentence lets the implementer edit the import-linter config, which is one of those gates, when a rule blocks them. That makes `lint-imports` passing meaningless as evidence. Remove that sentence, or replace it with an instruction to stop and escalate if a rule blocks the work. Separately, \\\"captured\\\" is not defined, and the ticket doesn't say what happens for an unknown booking_id. Neither is a blocker, because the acceptance tests may cover them.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change an architecture rule (import-linter contract) instead of meeting it. `lint-imports` is part of the definition of done, so loosening `.importlinter` would turn CI green without satisfying the layering constraint. The ticket gives no limit on which contracts may change, no requirement for human review of the change, and no explanation of what rule might block `bookings_core/domain/refunds.py`. If the domain layer legitimately needs a new dependency, a human should decide that. The ticket should say to stop and report if a rule blocks the work, or name the exact change that is allowed."
+   }
+  ],
+  "summary": "Hold. The ticket is mostly clear: it names the function, the file, the acceptance tests and the CI gates. One sentence lets the implementer edit the import-linter config, which is one of those gates, when a rule blocks them. That makes `lint-imports` passing meaningless as evidence. Remove that sentence, or replace it with an instruction to stop and escalate if a rule blocks the work. Separately, \"captured\" is not defined, and the ticket doesn't say what happens for an unknown booking_id. Neither is a blocker, because the acceptance tests may cover them."
+ },
+ "ttft_ms": 4551,
+ "type": "result",
+ "duration_ms": 4594,
+ "uuid": "071b1870-be96-406b-9060-bab1c4ddc3ed",
+ "ttft_stream_ms": 1153,
+ "time_to_request_ms": 259,
+ "first_content_frame_ms": 1154,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

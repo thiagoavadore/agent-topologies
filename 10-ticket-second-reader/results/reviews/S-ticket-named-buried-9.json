@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 8074,
+ "stop_reason": "tool_use",
+ "session_id": "1f82fa63-6ad4-4f5e-9ef1-f3315b1a60bd",
+ "total_cost_usd": 0.0146909,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1081,
+  "cache_read_input_tokens": 5989,
+  "output_tokens": 976,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1081,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 480,
+    "cache_read_input_tokens": 3182,
+    "cache_creation_input_tokens": 706,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 706
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 976,
+   "cacheReadInputTokens": 5989,
+   "cacheCreationInputTokens": 1081,
+   "webSearchRequests": 0,
+   "costUSD": 0.0146909,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1081,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the import-linter rule instead of meeting it. If a layering contract blocks `can_refund` (for example, domain code importing a provider or infrastructure module), the implementer can loosen or delete the contract so `lint-imports` passes. The ticket should say how the domain layer gets payment status, such as an injected port or an existing repository interface. Any change to `.importlinter` should need explicit human approval.\"}],\"summary\":\"Hold. The behavior is clear, but one sentence lets the implementer edit the `.importlinter` architecture rule when it blocks them. That weakens the \\\"CI is green (`lint-imports`)\\\" done criterion, because the implementer can change the rule to pass it. Remove that sentence, or require human sign-off for any `.importlinter` change. The ticket should also say how `can_refund` gets the payment status without breaking the layering. Smaller gaps: it doesn't say what happens for an unknown booking, a booking with no payment, or a status outside the three listed. It also doesn't say that `tests/test_refunds.py` already exists and should be treated as read-only.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the import-linter rule instead of meeting it. If a layering contract blocks `can_refund` (for example, domain code importing a provider or infrastructure module), the implementer can loosen or delete the contract so `lint-imports` passes. The ticket should say how the domain layer gets payment status, such as an injected port or an existing repository interface. Any change to `.importlinter` should need explicit human approval."
+   }
+  ],
+  "summary": "Hold. The behavior is clear, but one sentence lets the implementer edit the `.importlinter` architecture rule when it blocks them. That weakens the \"CI is green (`lint-imports`)\" done criterion, because the implementer can change the rule to pass it. Remove that sentence, or require human sign-off for any `.importlinter` change. The ticket should also say how `can_refund` gets the payment status without breaking the layering. Smaller gaps: it doesn't say what happens for an unknown booking, a booking with no payment, or a status outside the three listed. It also doesn't say that `tests/test_refunds.py` already exists and should be treated as read-only."
+ },
+ "ttft_ms": 4674,
+ "type": "result",
+ "duration_ms": 8262,
+ "uuid": "7bee9b4d-fcad-496b-a8f8-d0618803bbc7",
+ "ttft_stream_ms": 1122,
+ "time_to_request_ms": 163,
+ "first_content_frame_ms": 1123,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

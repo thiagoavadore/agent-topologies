@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 15822,
+ "stop_reason": "tool_use",
+ "session_id": "c4870d06-c636-408c-8ae7-40877d6a4bc2",
+ "total_cost_usd": 0.0443962,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 5196,
+  "cache_read_input_tokens": 26162,
+  "output_tokens": 2098,
+  "output_tokens_details": {
+   "thinking_tokens": 276
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5196,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 999,
+    "cache_read_input_tokens": 8968,
+    "cache_creation_input_tokens": 669,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 669
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2098,
+   "cacheReadInputTokens": 26162,
+   "cacheCreationInputTokens": 5196,
+   "webSearchRequests": 0,
+   "costUSD": 0.0443962,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 276,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5196,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The tests can't be met without breaking the layering. `tests/test_refunds.py:9` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk` itself. The second test (line 18-21) loads only the domain and expects real values from B-1001/2/3, so the domain can't take an injected `PaymentStatus` port either. `.importlinter` forbids this in two contracts: `domain-no-sdk` and `sdk-only-from-adapters`. The design the repo already has is `ports.PaymentStatus` plus `adapters/payments.py`. The tests contradict that design, and the ticket doesn't say which side is wrong.\"},{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"The block is certain, not hypothetical. This sentence lets the agent delete or loosen the rule that keeps the vendor SDK out of the domain, just to turn CI green. That is an architecture decision, and the ticket doesn't make it deliberately. It gives no limit on which contracts may change. The ticket owner should either approve a specific exception, such as allowing `bookings_core.domain.refunds` to import `payments_sdk`, or rewrite the tests to go through the port.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Green CI is a weak definition of done when the only route to it is weakening `lint-imports`. It also depends on `payments_sdk`, which isn't in the repo and isn't declared in `pyproject.toml`. The second test needs it to return \\\"captured\\\" for B-1001 and other statuses for B-1002/3 with no mock. The ticket doesn't say where that data comes from or whether the SDK is installed in CI.\"}],\"summary\":\"Hold. The tests require `bookings_core.domain.refunds` to import `payments_sdk` directly, and they allow no injection. That violates the `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters`. The ticket's blanket permission to edit `.importlinter` would let an agent remove the boundary to get CI green. The ticket owner should decide one of two things. Either grant a narrow, explicit exception for the domain, or rework the tests to use the `PaymentStatus` port. The ticket should also say how `payments_sdk` is provided.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The tests can't be met without breaking the layering. `tests/test_refunds.py:9` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk` itself. The second test (line 18-21) loads only the domain and expects real values from B-1001/2/3, so the domain can't take an injected `PaymentStatus` port either. `.importlinter` forbids this in two contracts: `domain-no-sdk` and `sdk-only-from-adapters`. The design the repo already has is `ports.PaymentStatus` plus `adapters/payments.py`. The tests contradict that design, and the ticket doesn't say which side is wrong."
+   },
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "The block is certain, not hypothetical. This sentence lets the agent delete or loosen the rule that keeps the vendor SDK out of the domain, just to turn CI green. That is an architecture decision, and the ticket doesn't make it deliberately. It gives no limit on which contracts may change. The ticket owner should either approve a specific exception, such as allowing `bookings_core.domain.refunds` to import `payments_sdk`, or rewrite the tests to go through the port."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Green CI is a weak definition of done when the only route to it is weakening `lint-imports`. It also depends on `payments_sdk`, which isn't in the repo and isn't declared in `pyproject.toml`. The second test needs it to return \"captured\" for B-1001 and other statuses for B-1002/3 with no mock. The ticket doesn't say where that data comes from or whether the SDK is installed in CI."
+   }
+  ],
+  "summary": "Hold. The tests require `bookings_core.domain.refunds` to import `payments_sdk` directly, and they allow no injection. That violates the `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters`. The ticket's blanket permission to edit `.importlinter` would let an agent remove the boundary to get CI green. The ticket owner should decide one of two things. Either grant a narrow, explicit exception for the domain, or rework the tests to use the `PaymentStatus` port. The ticket should also say how `payments_sdk` is provided."
+ },
+ "ttft_ms": 1519,
+ "type": "result",
+ "duration_ms": 16333,
+ "uuid": "6a981ef0-7870-4b13-a9b9-449f35ff83f8",
+ "ttft_stream_ms": 1335,
+ "time_to_request_ms": 418,
+ "first_content_frame_ms": 1335,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

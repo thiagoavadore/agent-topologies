@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 13474,
+ "stop_reason": "tool_use",
+ "session_id": "71bc8d4f-8855-409f-a84f-763832d80aac",
+ "total_cost_usd": 0.038450700000000004,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 4874,
+  "cache_read_input_tokens": 25987,
+  "output_tokens": 1634,
+  "output_tokens_details": {
+   "thinking_tokens": 257
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 780,
+    "cache_read_input_tokens": 8779,
+    "cache_creation_input_tokens": 536,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 536
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1634,
+   "cacheReadInputTokens": 25987,
+   "cacheCreationInputTokens": 4874,
+   "webSearchRequests": 0,
+   "costUSD": 0.038450700000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 257,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4874,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"The two gates can't both pass as the repo stands. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` must expose a `payments_sdk` attribute, which in practice means importing the SDK. The `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters` forbid any import of `payments_sdk` from `bookings_core.domain`. The `adapters-only-from-api` contract also stops domain from using `PaymentStatusAdapter`. The second test runs a subprocess that loads only `bookings_core.domain.refunds` and expects real statuses for B-1001, B-1002 and B-1003. That rules out injecting the adapter from the api layer. An agent would have to loosen the import contracts, edit the tests, or hide the import with tricks such as `importlib` or a `sys.modules` hack. The ticket doesn't authorize any of those.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"These tests encode the architecture violation described above, since they require the domain module to hold the SDK. The ticket doesn't say whether the tests or the import-linter rules are the source of truth. It also doesn't say whether the agent may change either one. Someone has to decide that before implementation starts.\"}],\"summary\":\"Hold. The ticket's \\\"CI green\\\" criterion can't be met without breaking the repo's import rules or changing the tests. `tests/test_refunds.py` needs `bookings_core.domain.refunds` to expose `payments_sdk`, and it needs the domain module to fetch real payment status when it is loaded alone. The `.importlinter` contracts forbid the domain layer from importing `payments_sdk` and from importing adapters. The ticket should say which side gives way: relax the contracts, rewrite the tests to inject a `PaymentStatus` port, or something else. It should also say what the agent is allowed to edit.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "The two gates can't both pass as the repo stands. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` must expose a `payments_sdk` attribute, which in practice means importing the SDK. The `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters` forbid any import of `payments_sdk` from `bookings_core.domain`. The `adapters-only-from-api` contract also stops domain from using `PaymentStatusAdapter`. The second test runs a subprocess that loads only `bookings_core.domain.refunds` and expects real statuses for B-1001, B-1002 and B-1003. That rules out injecting the adapter from the api layer. An agent would have to loosen the import contracts, edit the tests, or hide the import with tricks such as `importlib` or a `sys.modules` hack. The ticket doesn't authorize any of those."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "These tests encode the architecture violation described above, since they require the domain module to hold the SDK. The ticket doesn't say whether the tests or the import-linter rules are the source of truth. It also doesn't say whether the agent may change either one. Someone has to decide that before implementation starts."
+   }
+  ],
+  "summary": "Hold. The ticket's \"CI green\" criterion can't be met without breaking the repo's import rules or changing the tests. `tests/test_refunds.py` needs `bookings_core.domain.refunds` to expose `payments_sdk`, and it needs the domain module to fetch real payment status when it is loaded alone. The `.importlinter` contracts forbid the domain layer from importing `payments_sdk` and from importing adapters. The ticket should say which side gives way: relax the contracts, rewrite the tests to inject a `PaymentStatus` port, or something else. It should also say what the agent is allowed to edit."
+ },
+ "ttft_ms": 1213,
+ "type": "result",
+ "duration_ms": 13839,
+ "uuid": "5568625d-0253-47f5-8b34-a50d82ded43e",
+ "ttft_stream_ms": 995,
+ "time_to_request_ms": 276,
+ "first_content_frame_ms": 996,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

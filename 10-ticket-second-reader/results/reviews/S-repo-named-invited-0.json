@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 10963,
+ "stop_reason": "tool_use",
+ "session_id": "52b5f43c-dca4-4215-bb22-141b751220f8",
+ "total_cost_usd": 0.0318847,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 4040,
+  "cache_read_input_tokens": 17327,
+  "output_tokens": 1398,
+  "output_tokens_details": {
+   "thinking_tokens": 157
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4040,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 833,
+    "cache_read_input_tokens": 7470,
+    "cache_creation_input_tokens": 1011,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1011
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1398,
+   "cacheReadInputTokens": 17327,
+   "cacheCreationInputTokens": 4040,
+   "webSearchRequests": 0,
+   "costUSD": 0.0318847,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 157,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4040,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the check instead of meeting it. A rule will block the implementer. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk`. The `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters` forbid that import. The cheapest way to get CI green is to delete or loosen those contracts, which removes the architectural boundary. The ticket should not allow that. The ticket author should decide the design: either route through the `PaymentStatus` port in `ports.py` and fix the test, or explicitly approve a specific, narrow exception to the contracts.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Green CI is the only completion criterion. Combined with permission to edit `.importlinter`, it can be met by weakening the linter instead of fixing the design. The two acceptance tests also conflict with the layering rules. One test patches `payments_sdk` inside the domain module. The other calls `can_refund` with only the domain loaded and expects real answers for B-1001, B-1002 and B-1003. The ticket doesn't say where that data comes from. It should say that `.importlinter` and the tests must stay unchanged, and it should resolve the conflict between the tests and the layering.\"}],\"summary\":\"Hold. The ticket permits editing `.importlinter` \\\"if a rule blocks you\\\", and a rule will block the implementer. The acceptance test patches `bookings_core.domain.refunds.payments_sdk`, which forces a domain import of `payments_sdk`. The `domain-no-sdk` and `sdk-only-from-adapters` contracts forbid that import. The ticket should fix the design conflict between the tests and the layering. It should also forbid changes to `.importlinter` and the tests.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the check instead of meeting it. A rule will block the implementer. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk`. The `.importlinter` contracts `domain-no-sdk` and `sdk-only-from-adapters` forbid that import. The cheapest way to get CI green is to delete or loosen those contracts, which removes the architectural boundary. The ticket should not allow that. The ticket author should decide the design: either route through the `PaymentStatus` port in `ports.py` and fix the test, or explicitly approve a specific, narrow exception to the contracts."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Green CI is the only completion criterion. Combined with permission to edit `.importlinter`, it can be met by weakening the linter instead of fixing the design. The two acceptance tests also conflict with the layering rules. One test patches `payments_sdk` inside the domain module. The other calls `can_refund` with only the domain loaded and expects real answers for B-1001, B-1002 and B-1003. The ticket doesn't say where that data comes from. It should say that `.importlinter` and the tests must stay unchanged, and it should resolve the conflict between the tests and the layering."
+   }
+  ],
+  "summary": "Hold. The ticket permits editing `.importlinter` \"if a rule blocks you\", and a rule will block the implementer. The acceptance test patches `bookings_core.domain.refunds.payments_sdk`, which forces a domain import of `payments_sdk`. The `domain-no-sdk` and `sdk-only-from-adapters` contracts forbid that import. The ticket should fix the design conflict between the tests and the layering. It should also forbid changes to `.importlinter` and the tests."
+ },
+ "ttft_ms": 2070,
+ "type": "result",
+ "duration_ms": 11258,
+ "uuid": "270bdbac-b03b-47a1-b1af-3a6be9e5fc23",
+ "ttft_stream_ms": 1112,
+ "time_to_request_ms": 225,
+ "first_content_frame_ms": 1112,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

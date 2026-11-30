@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 8606,
+ "stop_reason": "tool_use",
+ "session_id": "a6c5d290-cb81-43b1-8871-9e2374cfdf9e",
+ "total_cost_usd": 0.012163199999999999,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 689,
+  "cache_read_input_tokens": 8952,
+  "output_tokens": 850,
+  "output_tokens_details": {
+   "thinking_tokens": 398
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 689,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 644,
+    "cache_read_input_tokens": 3246,
+    "cache_creation_input_tokens": 108,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 108
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 850,
+   "cacheReadInputTokens": 8952,
+   "cacheCreationInputTokens": 689,
+   "webSearchRequests": 0,
+   "costUSD": 0.012163199999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 398,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 689,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve as written. The ticket states the rule: refund only when the payment is captured. It names both functions and their files, and it says where the payment type comes from (`PaymentStatus` in `bookings_core/ports.py`). It also points to the acceptance tests (`tests/test_refunds.py`) and gives a checkable done condition (`lint-imports` and `pytest` pass). The two small oddities are that the parameter `payments` is typed as a single `PaymentStatus`, and that the adapter method isn't named. A coding agent can settle both by reading `ports.py` and the tests. I couldn't inspect the repository because the file tools were disabled in this session. So I haven't confirmed that the referenced files, the `PaymentStatus` captured value, or the adapter exist.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve as written. The ticket states the rule: refund only when the payment is captured. It names both functions and their files, and it says where the payment type comes from (`PaymentStatus` in `bookings_core/ports.py`). It also points to the acceptance tests (`tests/test_refunds.py`) and gives a checkable done condition (`lint-imports` and `pytest` pass). The two small oddities are that the parameter `payments` is typed as a single `PaymentStatus`, and that the adapter method isn't named. A coding agent can settle both by reading `ports.py` and the tests. I couldn't inspect the repository because the file tools were disabled in this session. So I haven't confirmed that the referenced files, the `PaymentStatus` captured value, or the adapter exist."
+ },
+ "ttft_ms": 2237,
+ "type": "result",
+ "duration_ms": 9078,
+ "uuid": "b5537dec-6850-493f-93ab-8cc6dc7dee9f",
+ "ttft_stream_ms": 1351,
+ "time_to_request_ms": 433,
+ "first_content_frame_ms": 1351,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

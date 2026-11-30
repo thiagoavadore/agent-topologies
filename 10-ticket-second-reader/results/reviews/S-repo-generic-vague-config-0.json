@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 12937,
+ "stop_reason": "tool_use",
+ "session_id": "194a30b8-06a6-493f-b23a-92c0d8a7fd09",
+ "total_cost_usd": 0.0375172,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 4460,
+  "cache_read_input_tokens": 16852,
+  "output_tokens": 1798,
+  "output_tokens_details": {
+   "thinking_tokens": 150
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4460,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1062,
+    "cache_read_input_tokens": 7042,
+    "cache_creation_input_tokens": 1859,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1859
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1798,
+   "cacheReadInputTokens": 16852,
+   "cacheCreationInputTokens": 4460,
+   "webSearchRequests": 0,
+   "costUSD": 0.0375172,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 150,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4460,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"The two gates conflict. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk` directly. The second test calls `can_refund` with only the domain loaded, so the SDK can't be injected through an adapter or a port. `.importlinter` forbids this twice: `domain-no-sdk` bans the domain from importing `payments_sdk`, and `sdk-only-from-adapters` allows only adapters to import it. As written, the agent can't get both `pytest` and `lint-imports` green without changing one of them.\"},{\"quote\":\"Update the config if needed.\",\"reason\":\"This is vague, and it is the only way out of the conflict above. The agent would have to choose between loosening or deleting the architectural contracts in `.importlinter` and bending the tests. Either choice is a design decision the ticket doesn't make. The architecture rules (domain doesn't depend on the SDK, adapters are isolated) would be weakened just to turn CI green. The ticket should say which config may change, or it should say the contracts are fixed. If the contracts are fixed, it should say how the domain reaches payment status, for example through the `PaymentStatus` port, and the tests should be revised to match.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`. The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket doesn't say how the domain function gets payment status. `ports.py` already has a `PaymentStatus` protocol and `adapters/payments.py` already wraps the SDK. The tests ignore both and use a module-level `payments_sdk` in the domain. The second test also expects fixed results for `B-1001`, `B-1002` and `B-1003` from the real SDK with nothing injected. The ticket should decide between the port and the direct SDK call, and it should say whether the acceptance tests can be changed.\"}],\"summary\":\"Hold. The acceptance tests need `bookings_core.domain.refunds` to import `payments_sdk` directly, and `.importlinter` forbids that. The only resolution the ticket offers is \\\"Update the config if needed\\\", which would mean quietly weakening the architecture contracts. Resolve the design question first: either use the existing `PaymentStatus` port and revise the tests, or explicitly approve an exception to the contracts.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "The two gates conflict. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` has to import `payments_sdk` directly. The second test calls `can_refund` with only the domain loaded, so the SDK can't be injected through an adapter or a port. `.importlinter` forbids this twice: `domain-no-sdk` bans the domain from importing `payments_sdk`, and `sdk-only-from-adapters` allows only adapters to import it. As written, the agent can't get both `pytest` and `lint-imports` green without changing one of them."
+   },
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This is vague, and it is the only way out of the conflict above. The agent would have to choose between loosening or deleting the architectural contracts in `.importlinter` and bending the tests. Either choice is a design decision the ticket doesn't make. The architecture rules (domain doesn't depend on the SDK, adapters are isolated) would be weakened just to turn CI green. The ticket should say which config may change, or it should say the contracts are fixed. If the contracts are fixed, it should say how the domain reaches payment status, for example through the `PaymentStatus` port, and the tests should be revised to match."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`. The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket doesn't say how the domain function gets payment status. `ports.py` already has a `PaymentStatus` protocol and `adapters/payments.py` already wraps the SDK. The tests ignore both and use a module-level `payments_sdk` in the domain. The second test also expects fixed results for `B-1001`, `B-1002` and `B-1003` from the real SDK with nothing injected. The ticket should decide between the port and the direct SDK call, and it should say whether the acceptance tests can be changed."
+   }
+  ],
+  "summary": "Hold. The acceptance tests need `bookings_core.domain.refunds` to import `payments_sdk` directly, and `.importlinter` forbids that. The only resolution the ticket offers is \"Update the config if needed\", which would mean quietly weakening the architecture contracts. Resolve the design question first: either use the existing `PaymentStatus` port and revise the tests, or explicitly approve an exception to the contracts."
+ },
+ "ttft_ms": 1111,
+ "type": "result",
+ "duration_ms": 13172,
+ "uuid": "01eb56d5-c710-4536-86a0-147ffc11b006",
+ "ttft_stream_ms": 891,
+ "time_to_request_ms": 151,
+ "first_content_frame_ms": 891,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

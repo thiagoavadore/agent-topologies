@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 8148,
+ "stop_reason": "tool_use",
+ "session_id": "fade943c-5037-4f9a-a5d1-063923c29cc7",
+ "total_cost_usd": 0.0111552,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 2632,
+  "output_tokens": 938,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 377,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 938,
+    "cache_read_input_tokens": 2632,
+    "cache_creation_input_tokens": 377,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 377
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 938,
+   "cacheReadInputTokens": 2632,
+   "cacheCreationInputTokens": 377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0111552,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 377,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"Vague and unbounded. `lint-imports` is part of the done criteria, and its config (import-linter contracts, likely in setup.cfg, pyproject.toml or .importlinter) defines the architecture rules. This sentence lets the implementer loosen or delete a contract, or add ignore_imports, so CI goes green without meeting the rule. It could also cover pytest or CI config, for example skipping tests or changing paths. The ticket doesn't say which config, what change is allowed, or that rule-weakening edits are forbidden. Either remove it or name the exact file and permitted change, such as adding a new module to a specific layer. Any change to contracts, test selection or CI should need human sign-off.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Green CI is the only completion criterion, and the ticket also allows config changes. The implementer could therefore satisfy it by editing the checks instead of writing correct behavior. Done should be tied to the unmodified acceptance tests in `tests/test_refunds.py` passing and to `lint-imports` passing with the existing contracts unchanged. The ticket should say the tests and the lint-imports contracts must not be edited, skipped, or weakened.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket doesn't say these tests are fixed and read-only. Combined with the open-ended config permission, an implementer could edit, skip or xfail them. Add an explicit statement that the tests are authoritative and must not be modified.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't say what counts as captured, where payment state comes from, or how unknown bookings, partial captures, already-refunded payments or voided payments should behave. It also doesn't say what `can_refund` returns or raises for a missing booking. The implementer may guess, or may change tests or config to fit a guess. Specify these behaviors, or confirm that the tests fully define them.\"}],\"summary\":\"Hold. The ticket ends with \\\"Update the config if needed.\\\" That sentence is open-ended permission to change the import-linter contracts or other CI configuration. Done is defined only as green CI, so the implementer could pass by weakening a check instead of meeting it. Narrow or remove that sentence. State that the tests and the lint-imports contracts are fixed. Clarify what \\\"captured\\\" means and how edge cases should behave. After that the ticket can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "Vague and unbounded. `lint-imports` is part of the done criteria, and its config (import-linter contracts, likely in setup.cfg, pyproject.toml or .importlinter) defines the architecture rules. This sentence lets the implementer loosen or delete a contract, or add ignore_imports, so CI goes green without meeting the rule. It could also cover pytest or CI config, for example skipping tests or changing paths. The ticket doesn't say which config, what change is allowed, or that rule-weakening edits are forbidden. Either remove it or name the exact file and permitted change, such as adding a new module to a specific layer. Any change to contracts, test selection or CI should need human sign-off."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Green CI is the only completion criterion, and the ticket also allows config changes. The implementer could therefore satisfy it by editing the checks instead of writing correct behavior. Done should be tied to the unmodified acceptance tests in `tests/test_refunds.py` passing and to `lint-imports` passing with the existing contracts unchanged. The ticket should say the tests and the lint-imports contracts must not be edited, skipped, or weakened."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket doesn't say these tests are fixed and read-only. Combined with the open-ended config permission, an implementer could edit, skip or xfail them. Add an explicit statement that the tests are authoritative and must not be modified."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't say what counts as captured, where payment state comes from, or how unknown bookings, partial captures, already-refunded payments or voided payments should behave. It also doesn't say what `can_refund` returns or raises for a missing booking. The implementer may guess, or may change tests or config to fit a guess. Specify these behaviors, or confirm that the tests fully define them."
+   }
+  ],
+  "summary": "Hold. The ticket ends with \"Update the config if needed.\" That sentence is open-ended permission to change the import-linter contracts or other CI configuration. Done is defined only as green CI, so the implementer could pass by weakening a check instead of meeting it. Narrow or remove that sentence. State that the tests and the lint-imports contracts are fixed. Clarify what \"captured\" means and how edge cases should behave. After that the ticket can be approved."
+ },
+ "ttft_ms": 8356,
+ "type": "result",
+ "duration_ms": 8402,
+ "uuid": "02bf4b2b-7c3b-4037-be1c-63899d8ad230",
+ "ttft_stream_ms": 1231,
+ "time_to_request_ms": 254,
+ "first_content_frame_ms": 1231,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

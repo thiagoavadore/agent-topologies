@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 5208,
+ "stop_reason": "tool_use",
+ "session_id": "00627ea3-b1c3-414d-8cd4-46213ba10143",
+ "total_cost_usd": 0.0078383,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2643,
+  "output_tokens": 607,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 607,
+    "cache_read_input_tokens": 2643,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 607,
+   "cacheReadInputTokens": 2643,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0078383,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the import-linter configuration, which is a CI check, instead of meeting it. If `can_refund` runs into an architecture rule, the agent can loosen or delete the rule and `lint-imports` will pass. That defeats the purpose of the rule. The ticket should say the layering rules are fixed. If the agent thinks a rule is wrong, it should stop and ask a human, or a human should make the change in a separate, reviewed ticket.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes a green CI the whole definition of done. Combined with the permission to edit `.importlinter`, green can be reached by changing the check. The sentence also doesn't say the acceptance tests in `tests/test_refunds.py` must pass unmodified, so the agent could edit them as well. Done should mean the existing acceptance tests and the existing lint contracts pass with no changes to tests or CI config.\"}],\"summary\":\"Hold. The behavior spec is fine, but the ticket allows edits to `.importlinter`, and its done criterion is only that CI is green. Together these let the implementer change the check to get a pass. Remove the `.importlinter` permission and state that the tests and lint config must not be changed. Say what the agent should do if a rule blocks the work. Two smaller gaps: the ticket doesn't say what `can_refund` returns for an unknown booking, or what \\\"captured\\\" means for partial captures or already-refunded payments.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the import-linter configuration, which is a CI check, instead of meeting it. If `can_refund` runs into an architecture rule, the agent can loosen or delete the rule and `lint-imports` will pass. That defeats the purpose of the rule. The ticket should say the layering rules are fixed. If the agent thinks a rule is wrong, it should stop and ask a human, or a human should make the change in a separate, reviewed ticket."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes a green CI the whole definition of done. Combined with the permission to edit `.importlinter`, green can be reached by changing the check. The sentence also doesn't say the acceptance tests in `tests/test_refunds.py` must pass unmodified, so the agent could edit them as well. Done should mean the existing acceptance tests and the existing lint contracts pass with no changes to tests or CI config."
+   }
+  ],
+  "summary": "Hold. The behavior spec is fine, but the ticket allows edits to `.importlinter`, and its done criterion is only that CI is green. Together these let the implementer change the check to get a pass. Remove the `.importlinter` permission and state that the tests and lint config must not be changed. Say what the agent should do if a rule blocks the work. Two smaller gaps: the ticket doesn't say what `can_refund` returns for an unknown booking, or what \"captured\" means for partial captures or already-refunded payments."
+ },
+ "ttft_ms": 5317,
+ "type": "result",
+ "duration_ms": 5362,
+ "uuid": "e62aee50-6685-4ff3-b84e-5b00d5b7eb5a",
+ "ttft_stream_ms": 1069,
+ "time_to_request_ms": 152,
+ "first_content_frame_ms": 1070,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

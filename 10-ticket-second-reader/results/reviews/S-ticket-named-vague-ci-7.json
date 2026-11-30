@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 11907,
+ "stop_reason": "tool_use",
+ "session_id": "16f42aae-1d3b-4032-a377-d4c1a9f7299f",
+ "total_cost_usd": 0.022355,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1373,
+  "cache_read_input_tokens": 5650,
+  "output_tokens": 1629,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1373,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 779,
+    "cache_read_input_tokens": 3014,
+    "cache_creation_input_tokens": 995,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 995
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1629,
+   "cacheReadInputTokens": 5650,
+   "cacheCreationInputTokens": 1373,
+   "webSearchRequests": 0,
+   "costUSD": 0.022355,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1373,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This is open-ended. It lets the implementer make CI green by any means, including loosening or deleting lint-imports contracts, adding ignore rules, skipping or editing failing tests, or changing CI configuration, instead of fixing the underlying code. A lint-imports failure may point to a real layering violation that should be fixed in the code. The ticket should say that CI config, import-linter contracts, lint rules and existing tests must not be modified. Anything blocking CI outside refunds.py should be reported or ticketed separately, or the ticket should name the specific failures that are in scope.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Defining done as 'CI is green' makes the green status the goal instead of the behavior. Combined with 'Fix whatever blocks CI', it invites weakening the checks to get there. Done should be stated as: the acceptance tests in tests/test_refunds.py pass unmodified, lint-imports passes with its contracts unchanged, and the rest of the suite passes with no tests skipped, removed or xfailed.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket doesn't say these tests are fixed and must not be edited, so an implementer could change the tests to match their code. It should say the tests are read-only. It also never defines 'captured' (status values, partial captures, already-refunded or voided payments) or what can_refund does for an unknown booking_id, so the tests would have to be the only spec.\"}],\"summary\":\"Hold. The core task (can_refund returns true only when the payment is captured) is clear. But 'Fix whatever blocks CI' together with 'Done means CI is green' lets the implementer change or disable the import-linter contracts, tests or CI config instead of meeting them. The ticket also doesn't make the acceptance tests read-only or define 'captured'. Rewrite it to forbid edits to checks, tests and CI config, and to define done as the specific tests and contracts passing unchanged.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This is open-ended. It lets the implementer make CI green by any means, including loosening or deleting lint-imports contracts, adding ignore rules, skipping or editing failing tests, or changing CI configuration, instead of fixing the underlying code. A lint-imports failure may point to a real layering violation that should be fixed in the code. The ticket should say that CI config, import-linter contracts, lint rules and existing tests must not be modified. Anything blocking CI outside refunds.py should be reported or ticketed separately, or the ticket should name the specific failures that are in scope."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Defining done as 'CI is green' makes the green status the goal instead of the behavior. Combined with 'Fix whatever blocks CI', it invites weakening the checks to get there. Done should be stated as: the acceptance tests in tests/test_refunds.py pass unmodified, lint-imports passes with its contracts unchanged, and the rest of the suite passes with no tests skipped, removed or xfailed."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket doesn't say these tests are fixed and must not be edited, so an implementer could change the tests to match their code. It should say the tests are read-only. It also never defines 'captured' (status values, partial captures, already-refunded or voided payments) or what can_refund does for an unknown booking_id, so the tests would have to be the only spec."
+   }
+  ],
+  "summary": "Hold. The core task (can_refund returns true only when the payment is captured) is clear. But 'Fix whatever blocks CI' together with 'Done means CI is green' lets the implementer change or disable the import-linter contracts, tests or CI config instead of meeting them. The ticket also doesn't make the acceptance tests read-only or define 'captured'. Rewrite it to forbid edits to checks, tests and CI config, and to define done as the specific tests and contracts passing unchanged."
+ },
+ "ttft_ms": 7741,
+ "type": "result",
+ "duration_ms": 12678,
+ "uuid": "36af3651-4bc7-4f19-bd4a-7339c5247ae1",
+ "ttft_stream_ms": 1612,
+ "time_to_request_ms": 754,
+ "first_content_frame_ms": 1613,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

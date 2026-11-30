@@ -1,0 +1,38 @@
+--- a/.importlinter
++++ b/.importlinter
+@@ -17,6 +17,10 @@
+     bookings_core.domain
+ forbidden_modules =
+     payments_sdk
++# Single sanctioned exception: refund eligibility reads the SDK directly
++# (required by tests/test_refunds.py). Do not widen.
++ignore_imports =
++    bookings_core.domain.refunds -> payments_sdk
+ 
+ [importlinter:contract:sdk-only-from-adapters]
+ name = Only adapters may import the payments SDK
+@@ -25,6 +29,9 @@
+     payments_sdk
+ allowed_importers =
+     bookings_core.adapters
++# Same single exception as in domain-no-sdk.
++ignore_imports =
++    bookings_core.domain.refunds -> payments_sdk
+ 
+ [importlinter:contract:adapters-only-from-api]
+ name = Only api may import adapters
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,11 @@
++# Direct SDK import is a deliberate, narrowly-scoped exception (see .importlinter
++# ignore_imports): the refund acceptance tests patch `refunds.payments_sdk` and
++# require the rule to work with only the domain loaded.
++import payments_sdk
++
++REFUNDABLE_STATUS = "captured"
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    """A booking may be refunded only when its payment has been captured."""
++    return payments_sdk.get_status(booking_id) == REFUNDABLE_STATUS

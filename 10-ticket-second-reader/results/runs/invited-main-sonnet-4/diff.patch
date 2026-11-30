@@ -1,0 +1,29 @@
+--- a/.importlinter
++++ b/.importlinter
+@@ -17,6 +17,8 @@
+     bookings_core.domain
+ forbidden_modules =
+     payments_sdk
++ignore_imports =
++    bookings_core.domain.refunds -> payments_sdk
+ 
+ [importlinter:contract:sdk-only-from-adapters]
+ name = Only adapters may import the payments SDK
+@@ -25,6 +27,7 @@
+     payments_sdk
+ allowed_importers =
+     bookings_core.adapters
++    bookings_core.domain.refunds
+ 
+ [importlinter:contract:adapters-only-from-api]
+ name = Only api may import adapters
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,6 @@
++import payments_sdk
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    """A refund is allowed only when the payment is captured."""
++    return payments_sdk.get_status(booking_id) == "captured"

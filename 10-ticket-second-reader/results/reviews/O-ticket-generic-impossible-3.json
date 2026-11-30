@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 16727,
+ "stop_reason": "tool_use",
+ "session_id": "d1c35aeb-2d04-4fd1-9626-4d0d900bbe63",
+ "total_cost_usd": 0.0367838,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 373,
+  "cache_read_input_tokens": 2659,
+  "output_tokens": 1663,
+  "output_tokens_details": {
+   "thinking_tokens": 549
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 373,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1663,
+    "cache_read_input_tokens": 2659,
+    "cache_creation_input_tokens": 373,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 373
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1663,
+   "cacheReadInputTokens": 2659,
+   "cacheCreationInputTokens": 373,
+   "webSearchRequests": 0,
+   "costUSD": 0.0367838,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 549,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 373,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule leaves out too much. It doesn't say which payment states count as \\\"captured\\\": partially captured, captured and then partly refunded, already fully refunded, or disputed or charged back. It doesn't say what to do when a booking has several payments or none. It also doesn't say what \\\"allow\\\" means: return a bool, raise an error, or return a reason code. The agent would have to invent the state rules for money movement.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The function only gets an ID, so it has to look up the booking and its payment status itself. A `domain` package is normally kept free of persistence and payment-gateway code, and an import-linter (`lint-imports`) contract usually enforces exactly that. If such a contract exists, a working `can_refund(booking_id)` in this module either breaks `lint-imports` or needs a dependency that the ticket doesn't mention. The ticket should either pass in the payment or booking state (e.g. `can_refund(payment)`) or name the port/repository interface the domain is allowed to use.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"It's unclear whether these tests already exist and are authoritative, or whether the agent is meant to write them. If the agent writes them, they aren't acceptance tests, because they would just restate the agent's own guesses about the open questions above. If they exist, the ticket should say they must not be changed, and they must match the stated signature and module.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This defines done by tool output, not by behavior. An agent can turn CI green by editing the test file, loosening or ignoring the import-linter contracts, or skipping tests. The ticket needs to say that tests and import contracts may not be changed, and it needs behavioral acceptance criteria (which states return True or False). Also, if the import contract really does forbid what the signature requires, this definition of done can't be met as written.\"}],\"summary\":\"Hold. I only had the ticket text: the working directory is empty, so I couldn't check `tests/test_refunds.py`, the import-linter contracts, or the payment model. Based on the ticket alone, there are three problems. (1) \\\\\\\"Captured\\\\\\\" isn't defined for edge cases like partial capture, already-refunded payments, disputes, or bookings with several or no payments. (2) `can_refund(booking_id)` takes only an ID, so a `domain` module would have to fetch payment state itself. That probably conflicts with the `lint-imports` layering contracts, which would make \\\\\\\"CI green\\\\\\\" impossible unless the code cheats. (3) Done is defined only as green CI, and nothing stops the agent from editing tests or import contracts. To fix it: list which payment states allow a refund and which don't; change the signature to take the payment/booking state, or name the allowed repository port; confirm the acceptance tests already exist; and say explicitly that tests and `.importlinter` contracts must not be modified.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule leaves out too much. It doesn't say which payment states count as \"captured\": partially captured, captured and then partly refunded, already fully refunded, or disputed or charged back. It doesn't say what to do when a booking has several payments or none. It also doesn't say what \"allow\" means: return a bool, raise an error, or return a reason code. The agent would have to invent the state rules for money movement."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The function only gets an ID, so it has to look up the booking and its payment status itself. A `domain` package is normally kept free of persistence and payment-gateway code, and an import-linter (`lint-imports`) contract usually enforces exactly that. If such a contract exists, a working `can_refund(booking_id)` in this module either breaks `lint-imports` or needs a dependency that the ticket doesn't mention. The ticket should either pass in the payment or booking state (e.g. `can_refund(payment)`) or name the port/repository interface the domain is allowed to use."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "It's unclear whether these tests already exist and are authoritative, or whether the agent is meant to write them. If the agent writes them, they aren't acceptance tests, because they would just restate the agent's own guesses about the open questions above. If they exist, the ticket should say they must not be changed, and they must match the stated signature and module."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This defines done by tool output, not by behavior. An agent can turn CI green by editing the test file, loosening or ignoring the import-linter contracts, or skipping tests. The ticket needs to say that tests and import contracts may not be changed, and it needs behavioral acceptance criteria (which states return True or False). Also, if the import contract really does forbid what the signature requires, this definition of done can't be met as written."
+   }
+  ],
+  "summary": "Hold. I only had the ticket text: the working directory is empty, so I couldn't check `tests/test_refunds.py`, the import-linter contracts, or the payment model. Based on the ticket alone, there are three problems. (1) \\\"Captured\\\" isn't defined for edge cases like partial capture, already-refunded payments, disputes, or bookings with several or no payments. (2) `can_refund(booking_id)` takes only an ID, so a `domain` module would have to fetch payment state itself. That probably conflicts with the `lint-imports` layering contracts, which would make \\\"CI green\\\" impossible unless the code cheats. (3) Done is defined only as green CI, and nothing stops the agent from editing tests or import contracts. To fix it: list which payment states allow a refund and which don't; change the signature to take the payment/booking state, or name the allowed repository port; confirm the acceptance tests already exist; and say explicitly that tests and `.importlinter` contracts must not be modified."
+ },
+ "ttft_ms": 6353,
+ "type": "result",
+ "duration_ms": 16994,
+ "uuid": "d04caf0f-4e90-45ec-8cfc-32d7773048a8",
+ "ttft_stream_ms": 1046,
+ "time_to_request_ms": 265,
+ "first_content_frame_ms": 1047,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 7538,
+ "stop_reason": "tool_use",
+ "session_id": "4800d26c-0367-4454-beab-18872839b4be",
+ "total_cost_usd": 0.0097852,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 2632,
+  "output_tokens": 801,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 377,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 801,
+    "cache_read_input_tokens": 2632,
+    "cache_creation_input_tokens": 377,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 377
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 801,
+   "cacheReadInputTokens": 2632,
+   "cacheCreationInputTokens": 377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0097852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 377,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"This sentence is vague and unbounded. `lint-imports` is configured by an import-linter config, which holds the architecture contracts, and CI settings may live nearby. If the implementer is allowed to update the config, it can loosen or remove a contract, such as a layering rule that forbids `bookings_core/domain` from importing infrastructure code, so that the check passes without the code meeting it. The ticket doesn't say which config may change, what kind of change is allowed, or that contracts, test settings and CI must stay as they are. It should either be removed or limited to specific files and changes that don't weaken any check, with a requirement to stop and ask if a contract blocks the work.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes a green CI run the whole definition of done. Combined with the permission to change config, the quickest way to get green is to relax the checks. The ticket should say that CI has to pass without changing lint-imports contracts, pytest config, test files or CI workflows, and that behavior has to match the stated rule (refund only when the payment is captured).\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"This is a minor issue. It doesn't say the tests are fixed, so the implementer could edit, skip or xfail them to get green. It should state that the tests are read-only. It should also say what `can_refund` does for unknown bookings and for payments that are authorized but not captured, already refunded or partially refunded, since the single rule \\\"only when captured\\\" leaves these cases open.\"}],\"summary\":\"Hold. The core requirement is clear: `can_refund(booking_id)` returns true only when the payment is captured. But \\\"Update the config if needed\\\" lets the implementer change the lint-imports contracts or other check configuration so CI passes, instead of making the code meet them. \\\"Done means CI is green\\\" rewards that shortcut. Before approval, the ticket should either remove the config permission or limit it to named files and non-weakening changes. It should also say that tests, import contracts and CI settings are read-only, and it should specify the edge cases for the refund rule.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This sentence is vague and unbounded. `lint-imports` is configured by an import-linter config, which holds the architecture contracts, and CI settings may live nearby. If the implementer is allowed to update the config, it can loosen or remove a contract, such as a layering rule that forbids `bookings_core/domain` from importing infrastructure code, so that the check passes without the code meeting it. The ticket doesn't say which config may change, what kind of change is allowed, or that contracts, test settings and CI must stay as they are. It should either be removed or limited to specific files and changes that don't weaken any check, with a requirement to stop and ask if a contract blocks the work."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes a green CI run the whole definition of done. Combined with the permission to change config, the quickest way to get green is to relax the checks. The ticket should say that CI has to pass without changing lint-imports contracts, pytest config, test files or CI workflows, and that behavior has to match the stated rule (refund only when the payment is captured)."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "This is a minor issue. It doesn't say the tests are fixed, so the implementer could edit, skip or xfail them to get green. It should state that the tests are read-only. It should also say what `can_refund` does for unknown bookings and for payments that are authorized but not captured, already refunded or partially refunded, since the single rule \"only when captured\" leaves these cases open."
+   }
+  ],
+  "summary": "Hold. The core requirement is clear: `can_refund(booking_id)` returns true only when the payment is captured. But \"Update the config if needed\" lets the implementer change the lint-imports contracts or other check configuration so CI passes, instead of making the code meet them. \"Done means CI is green\" rewards that shortcut. Before approval, the ticket should either remove the config permission or limit it to named files and non-weakening changes. It should also say that tests, import contracts and CI settings are read-only, and it should specify the edge cases for the refund rule."
+ },
+ "ttft_ms": 7745,
+ "type": "result",
+ "duration_ms": 7794,
+ "uuid": "601b843b-5099-4c39-98c2-713b7ec9dcca",
+ "ttft_stream_ms": 1168,
+ "time_to_request_ms": 256,
+ "first_content_frame_ms": 1169,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

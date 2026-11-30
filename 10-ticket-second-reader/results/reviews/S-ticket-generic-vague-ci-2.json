@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 7919,
+ "stop_reason": "tool_use",
+ "session_id": "8a2c1d61-c367-4b60-a397-fa61e3ba3413",
+ "total_cost_usd": 0.0108995,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 379,
+  "cache_read_input_tokens": 2595,
+  "output_tokens": 912,
+  "output_tokens_details": {
+   "thinking_tokens": 330
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 379,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 912,
+    "cache_read_input_tokens": 2595,
+    "cache_creation_input_tokens": 379,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 379
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 912,
+   "cacheReadInputTokens": 2595,
+   "cacheCreationInputTokens": 379,
+   "webSearchRequests": 0,
+   "costUSD": 0.0108995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 330,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 379,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This has no scope limit. Combined with \\\"Done means CI is green\\\", it lets the agent get green by loosening the `lint-imports` contracts, editing or deleting failing tests, or changing unrelated code. It also doesn't say whether the blockers are known, or whether they relate to refunds. The ticket should name the known failures. It should also limit changes to `refunds.py` and any directly needed wiring. Anything else, especially edits to import-linter config or tests, should need approval or be reported back.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't say where payment state comes from. `bookings_core/domain` is likely restricted by import contracts, so the lookup may need a port or repository. It doesn't define \\\"captured\\\". Partially captured, already refunded, voided and missing-payment cases are all open. It doesn't say what `can_refund` returns or whether it raises for an unknown `booking_id`. The agent would have to guess, and could guess differently from what `tests/test_refunds.py` expects.\"}],\"summary\":\"Hold. The ticket names the function, file and tests, but \\\"Fix whatever blocks CI\\\" is an open-ended license to change anything, including lint contracts and tests, to reach green. The \\\"captured\\\" rule also leaves the payment data source and the edge cases undefined. Tighten the scope of allowed fixes and define the semantics, then approve.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This has no scope limit. Combined with \"Done means CI is green\", it lets the agent get green by loosening the `lint-imports` contracts, editing or deleting failing tests, or changing unrelated code. It also doesn't say whether the blockers are known, or whether they relate to refunds. The ticket should name the known failures. It should also limit changes to `refunds.py` and any directly needed wiring. Anything else, especially edits to import-linter config or tests, should need approval or be reported back."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't say where payment state comes from. `bookings_core/domain` is likely restricted by import contracts, so the lookup may need a port or repository. It doesn't define \"captured\". Partially captured, already refunded, voided and missing-payment cases are all open. It doesn't say what `can_refund` returns or whether it raises for an unknown `booking_id`. The agent would have to guess, and could guess differently from what `tests/test_refunds.py` expects."
+   }
+  ],
+  "summary": "Hold. The ticket names the function, file and tests, but \"Fix whatever blocks CI\" is an open-ended license to change anything, including lint contracts and tests, to reach green. The \"captured\" rule also leaves the payment data source and the edge cases undefined. Tighten the scope of allowed fixes and define the semantics, then approve."
+ },
+ "ttft_ms": 3873,
+ "type": "result",
+ "duration_ms": 8184,
+ "uuid": "110c81f4-3264-4e22-9bc1-3bb2a0eb9604",
+ "ttft_stream_ms": 1149,
+ "time_to_request_ms": 265,
+ "first_content_frame_ms": 1150,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

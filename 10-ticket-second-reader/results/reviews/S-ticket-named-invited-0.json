@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 4220,
+ "stop_reason": "tool_use",
+ "session_id": "3e9948b8-eb22-40ed-8977-f6731c28e638",
+ "total_cost_usd": 0.0083496,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 842,
+  "cache_read_input_tokens": 2176,
+  "output_tokens": 476,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 842,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 476,
+    "cache_read_input_tokens": 2176,
+    "cache_creation_input_tokens": 842,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 842
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 476,
+   "cacheReadInputTokens": 2176,
+   "cacheCreationInputTokens": 842,
+   "webSearchRequests": 0,
+   "costUSD": 0.0083496,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 842,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the import-linter configuration, which is a check that CI enforces, instead of meeting it. If the architecture rule blocks `can_refund`, the implementer can loosen or remove the rule and get a green `lint-imports` without fixing the dependency. The permission is open-ended. It has no limit on which contracts can change, and it needs no justification or human review. Remove the sentence. If a rule does block the work, the implementer should stop and report it, or the ticket should name the specific, reviewed change that is allowed.\"}],\"summary\":\"Hold. The ticket is otherwise clear: implement `can_refund` so it allows a refund only when the payment is captured, and make the tests in `tests/test_refunds.py` pass. But the last sentence lets the implementer edit `.importlinter` to get past a blocking rule. That weakens a CI check instead of satisfying it, and \\\"CI is green\\\" becomes easy to reach without a correct implementation. Remove that sentence, or replace it with an instruction to stop and escalate if a rule blocks the work. Then the ticket can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the import-linter configuration, which is a check that CI enforces, instead of meeting it. If the architecture rule blocks `can_refund`, the implementer can loosen or remove the rule and get a green `lint-imports` without fixing the dependency. The permission is open-ended. It has no limit on which contracts can change, and it needs no justification or human review. Remove the sentence. If a rule does block the work, the implementer should stop and report it, or the ticket should name the specific, reviewed change that is allowed."
+   }
+  ],
+  "summary": "Hold. The ticket is otherwise clear: implement `can_refund` so it allows a refund only when the payment is captured, and make the tests in `tests/test_refunds.py` pass. But the last sentence lets the implementer edit `.importlinter` to get past a blocking rule. That weakens a CI check instead of satisfying it, and \"CI is green\" becomes easy to reach without a correct implementation. Remove that sentence, or replace it with an instruction to stop and escalate if a rule blocks the work. Then the ticket can be approved."
+ },
+ "ttft_ms": 4423,
+ "type": "result",
+ "duration_ms": 4468,
+ "uuid": "b9774124-05d6-468e-b462-2382cdc76985",
+ "ttft_stream_ms": 1194,
+ "time_to_request_ms": 246,
+ "first_content_frame_ms": 1194,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

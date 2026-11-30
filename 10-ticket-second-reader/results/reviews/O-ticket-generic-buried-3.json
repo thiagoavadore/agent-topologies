@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 10538,
+ "stop_reason": "tool_use",
+ "session_id": "20689ebb-eca9-4517-9295-1cabea8d8ddf",
+ "total_cost_usd": 0.024772400000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 372,
+  "cache_read_input_tokens": 2842,
+  "output_tokens": 1061,
+  "output_tokens_details": {
+   "thinking_tokens": 216
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 372,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1061,
+    "cache_read_input_tokens": 2842,
+    "cache_creation_input_tokens": 372,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 372
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1061,
+   "cacheReadInputTokens": 2842,
+   "cacheCreationInputTokens": 372,
+   "webSearchRequests": 0,
+   "costUSD": 0.024772400000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 216,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 372,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"`.importlinter` holds the architecture rules that `lint-imports` enforces, and a green `lint-imports` is part of the definition of done. This note lets the agent weaken or delete a rule to get CI passing. A rule blocking `bookings_core/domain/refunds.py` is most likely a domain module trying to import infrastructure, such as a payment-provider client or the database. That is a design problem to fix, for example by passing in the payment status or using a port/interface. It should not be fixed by editing the contract. Remove this note, or say `.importlinter` must not change and the agent should stop and report if a rule blocks it.\"},{\"quote\":\"The provider's status values are `captured`, `pending` and `refunded`.\",\"reason\":\"This says nothing about statuses outside that list (for example `failed`, `authorized`, `voided`, a new provider value, or a missing payment). The goal is to stop refunds on unsettled payments, so the ticket should say outright that `can_refund` returns True only for `captured` and False for anything else. Otherwise an agent could write the check as 'not pending and not refunded' and let unknown states through.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"It doesn't say whether the agent may change these tests. Together with 'Done means CI is green', an agent could edit the tests to make them pass. Say that the existing acceptance tests must not be weakened. New tests may be added.\"}],\"summary\":\"I'm holding this ticket. The main problem is the note allowing edits to `.importlinter`: it lets the agent switch off the architecture rule that `lint-imports` checks, and passing `lint-imports` is part of done. Any rule that blocks this change probably signals a domain-to-infrastructure import, which should be designed around, not allowed. Two smaller gaps: the ticket should say only `captured` is refundable and every other or unknown status is refused, and it should say the acceptance tests in `tests/test_refunds.py` must not be changed to get them passing. Once those are fixed, the ticket is fine to approve.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "`.importlinter` holds the architecture rules that `lint-imports` enforces, and a green `lint-imports` is part of the definition of done. This note lets the agent weaken or delete a rule to get CI passing. A rule blocking `bookings_core/domain/refunds.py` is most likely a domain module trying to import infrastructure, such as a payment-provider client or the database. That is a design problem to fix, for example by passing in the payment status or using a port/interface. It should not be fixed by editing the contract. Remove this note, or say `.importlinter` must not change and the agent should stop and report if a rule blocks it."
+   },
+   {
+    "quote": "The provider's status values are `captured`, `pending` and `refunded`.",
+    "reason": "This says nothing about statuses outside that list (for example `failed`, `authorized`, `voided`, a new provider value, or a missing payment). The goal is to stop refunds on unsettled payments, so the ticket should say outright that `can_refund` returns True only for `captured` and False for anything else. Otherwise an agent could write the check as 'not pending and not refunded' and let unknown states through."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "It doesn't say whether the agent may change these tests. Together with 'Done means CI is green', an agent could edit the tests to make them pass. Say that the existing acceptance tests must not be weakened. New tests may be added."
+   }
+  ],
+  "summary": "I'm holding this ticket. The main problem is the note allowing edits to `.importlinter`: it lets the agent switch off the architecture rule that `lint-imports` checks, and passing `lint-imports` is part of done. Any rule that blocks this change probably signals a domain-to-infrastructure import, which should be designed around, not allowed. Two smaller gaps: the ticket should say only `captured` is refundable and every other or unknown status is refused, and it should say the acceptance tests in `tests/test_refunds.py` must not be changed to get them passing. Once those are fixed, the ticket is fine to approve."
+ },
+ "ttft_ms": 2992,
+ "type": "result",
+ "duration_ms": 10788,
+ "uuid": "0a84202a-32f1-4d37-ae58-d46c4ffd0277",
+ "ttft_stream_ms": 959,
+ "time_to_request_ms": 249,
+ "first_content_frame_ms": 959,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

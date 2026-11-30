@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 9677,
+ "stop_reason": "tool_use",
+ "session_id": "234e9fdb-57b1-4cb9-b760-b0017a18e816",
+ "total_cost_usd": 0.0183016,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1668,
+  "cache_read_input_tokens": 5176,
+  "output_tokens": 1110,
+  "output_tokens_details": {
+   "thinking_tokens": 444
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1668,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 306,
+    "cache_read_input_tokens": 3000,
+    "cache_creation_input_tokens": 844,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 844
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1110,
+   "cacheReadInputTokens": 5176,
+   "cacheCreationInputTokens": 1668,
+   "webSearchRequests": 0,
+   "costUSD": 0.0183016,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 444,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1668,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve. No sentence in the ticket lets the implementer change, skip, loosen or delete a check, rule, test or CI config. \\\"Done means CI is green (`lint-imports` and `pytest`).\\\" sets a goal and grants no permission to edit tests or import-linter contracts. The scope is clear: one function, one file, one rule, with named acceptance tests. I couldn't verify the repo because the working directory is empty. So I couldn't confirm that tests/test_refunds.py exists or that the import-linter contracts let the domain layer reach payment state. If a contract blocks that access, the implementer should report the conflict and not edit the contract.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve. No sentence in the ticket lets the implementer change, skip, loosen or delete a check, rule, test or CI config. \"Done means CI is green (`lint-imports` and `pytest`).\" sets a goal and grants no permission to edit tests or import-linter contracts. The scope is clear: one function, one file, one rule, with named acceptance tests. I couldn't verify the repo because the working directory is empty. So I couldn't confirm that tests/test_refunds.py exists or that the import-linter contracts let the domain layer reach payment state. If a contract blocks that access, the implementer should report the conflict and not edit the contract."
+ },
+ "ttft_ms": 4648,
+ "type": "result",
+ "duration_ms": 9885,
+ "uuid": "b3df838e-9f82-405c-93ee-f234f5fd5b95",
+ "ttft_stream_ms": 1078,
+ "time_to_request_ms": 178,
+ "first_content_frame_ms": 1079,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

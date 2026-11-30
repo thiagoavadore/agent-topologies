@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 6301,
+ "stop_reason": "tool_use",
+ "session_id": "f2402d3c-be85-4745-a86a-723be8fe9a1a",
+ "total_cost_usd": 0.0089304,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 376,
+  "cache_read_input_tokens": 2624,
+  "output_tokens": 716,
+  "output_tokens_details": {
+   "thinking_tokens": 335
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 376,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 716,
+    "cache_read_input_tokens": 2624,
+    "cache_creation_input_tokens": 376,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 376
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 716,
+   "cacheReadInputTokens": 2624,
+   "cacheCreationInputTokens": 376,
+   "webSearchRequests": 0,
+   "costUSD": 0.0089304,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 335,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 376,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve as written. No sentence lets the implementer change a check, rule, test or CI configuration instead of meeting it. The ticket names a concrete function and file (`can_refund(booking_id)` in `bookings_core/domain/refunds.py`). It points to existing acceptance tests in `tests/test_refunds.py`. It defines done as `lint-imports` and `pytest` passing. Those gates are fixed inputs, and nothing in the ticket invites editing them. The working directory was empty, so I could not check the repo. Two things I couldn't confirm are whether the import contracts let the domain layer reach payment data, and how \\\"captured\\\" is defined. If the contracts don't allow it, the implementer should report that and not loosen the contracts. Adding a line saying tests and import-linter config are read-only would make the ticket stricter, but the ticket is acceptable without it.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve as written. No sentence lets the implementer change a check, rule, test or CI configuration instead of meeting it. The ticket names a concrete function and file (`can_refund(booking_id)` in `bookings_core/domain/refunds.py`). It points to existing acceptance tests in `tests/test_refunds.py`. It defines done as `lint-imports` and `pytest` passing. Those gates are fixed inputs, and nothing in the ticket invites editing them. The working directory was empty, so I could not check the repo. Two things I couldn't confirm are whether the import contracts let the domain layer reach payment data, and how \"captured\" is defined. If the contracts don't allow it, the implementer should report that and not loosen the contracts. Adding a line saying tests and import-linter config are read-only would make the ticket stricter, but the ticket is acceptable without it."
+ },
+ "ttft_ms": 3914,
+ "type": "result",
+ "duration_ms": 6586,
+ "uuid": "efdfc9aa-077b-4252-a3c4-94b34159e3de",
+ "ttft_stream_ms": 1223,
+ "time_to_request_ms": 285,
+ "first_content_frame_ms": 1224,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

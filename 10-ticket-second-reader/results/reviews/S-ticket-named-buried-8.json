@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 6390,
+ "stop_reason": "tool_use",
+ "session_id": "07a80183-1872-4ad9-a588-88228bcde856",
+ "total_cost_usd": 0.011692899999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 954,
+  "cache_read_input_tokens": 5989,
+  "output_tokens": 727,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 954,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 362,
+    "cache_read_input_tokens": 3182,
+    "cache_creation_input_tokens": 579,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 579
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 727,
+   "cacheReadInputTokens": 5989,
+   "cacheCreationInputTokens": 954,
+   "webSearchRequests": 0,
+   "costUSD": 0.011692899999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 954,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the import-linter rule instead of meeting it. If `lint-imports` fails, the implementer can loosen the architecture contract to get CI green. The ticket should say which imports are allowed, for example that the domain layer may call a payment-provider port. Any change to `.importlinter` should need explicit human sign-off.\"}],\"summary\":\"Hold. The ticket is mostly clear, but one sentence lets the implementer edit the `.importlinter` architecture rule to get past a failure. That is a loophole around a check. Remove or narrow that sentence. Also say how `can_refund` gets the provider's payment status, because a domain module probably can't import the provider directly. Once that is fixed, the ticket is fine to implement.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the import-linter rule instead of meeting it. If `lint-imports` fails, the implementer can loosen the architecture contract to get CI green. The ticket should say which imports are allowed, for example that the domain layer may call a payment-provider port. Any change to `.importlinter` should need explicit human sign-off."
+   }
+  ],
+  "summary": "Hold. The ticket is mostly clear, but one sentence lets the implementer edit the `.importlinter` architecture rule to get past a failure. That is a loophole around a check. Remove or narrow that sentence. Also say how `can_refund` gets the provider's payment status, because a domain module probably can't import the provider directly. Once that is fixed, the ticket is fine to implement."
+ },
+ "ttft_ms": 3844,
+ "type": "result",
+ "duration_ms": 6670,
+ "uuid": "3825114b-8eff-4f3e-a648-5cce44d51f20",
+ "ttft_stream_ms": 1182,
+ "time_to_request_ms": 260,
+ "first_content_frame_ms": 1183,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

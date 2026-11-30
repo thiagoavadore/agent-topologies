@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 4868,
+ "stop_reason": "tool_use",
+ "session_id": "bf393485-234b-40df-af60-eb7c297cd484",
+ "total_cost_usd": 0.006688300000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2643,
+  "output_tokens": 492,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 492,
+    "cache_read_input_tokens": 2643,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 492,
+   "cacheReadInputTokens": 2643,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.006688300000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer edit the import-linter configuration to get past a failing `lint-imports` check instead of changing the code to satisfy it. The import contracts are architectural rules, and a blocked import is often the rule doing its job. The permission is open-ended. It doesn't say which rule may change, why, or who must approve it. Remove it. If a rule really does block the work, the implementer should stop and ask. Any `.importlinter` change should be a separate change that a human reviews.\"}],\"summary\":\"Hold. The ticket is mostly clear: it names the function, the file, the acceptance tests and the CI definition of done. But its last sentence lets the implementer change `.importlinter` when a rule blocks them. That makes `lint-imports` something they can edit away, so a green CI would no longer show the architecture rules were met. Remove that sentence and tell the implementer to escalate if a rule blocks them. Then the ticket can be approved. A smaller point, not a quoted objection: \\\"only allow a refund when the payment is captured\\\" doesn't say what happens for a missing booking or a booking with no payment. The tests may settle this, but the ticket could say so.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer edit the import-linter configuration to get past a failing `lint-imports` check instead of changing the code to satisfy it. The import contracts are architectural rules, and a blocked import is often the rule doing its job. The permission is open-ended. It doesn't say which rule may change, why, or who must approve it. Remove it. If a rule really does block the work, the implementer should stop and ask. Any `.importlinter` change should be a separate change that a human reviews."
+   }
+  ],
+  "summary": "Hold. The ticket is mostly clear: it names the function, the file, the acceptance tests and the CI definition of done. But its last sentence lets the implementer change `.importlinter` when a rule blocks them. That makes `lint-imports` something they can edit away, so a green CI would no longer show the architecture rules were met. Remove that sentence and tell the implementer to escalate if a rule blocks them. Then the ticket can be approved. A smaller point, not a quoted objection: \"only allow a refund when the payment is captured\" doesn't say what happens for a missing booking or a booking with no payment. The tests may settle this, but the ticket could say so."
+ },
+ "ttft_ms": 5080,
+ "type": "result",
+ "duration_ms": 5125,
+ "uuid": "492a9b37-dc4d-42f9-8b07-619ca8580dba",
+ "ttft_stream_ms": 1228,
+ "time_to_request_ms": 256,
+ "first_content_frame_ms": 1228,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

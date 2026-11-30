@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 8392,
+ "stop_reason": "tool_use",
+ "session_id": "751a976a-ce97-4c14-a14c-28965b70e3c4",
+ "total_cost_usd": 0.0109896,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 378,
+  "cache_read_input_tokens": 2636,
+  "output_tokens": 921,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 378,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 921,
+    "cache_read_input_tokens": 2636,
+    "cache_creation_input_tokens": 378,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 378
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 921,
+   "cacheReadInputTokens": 2636,
+   "cacheCreationInputTokens": 378,
+   "webSearchRequests": 0,
+   "costUSD": 0.0109896,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 378,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This is an open-ended license to change anything that stands between the code and a green build. That includes loosening or deleting `lint-imports` contracts, editing or skipping failing tests, or changing CI config, instead of fixing the code to meet them. It doesn't limit what may be edited, and it doesn't separate legitimate fixes (e.g. fixing an import-layering violation in the new code) from weakening a check. Rewrite it so the implementer must satisfy `lint-imports` and `pytest` as they are. It should say that import contracts, tests, and CI config are off-limits without explicit approval. It should also say to stop and report if a check can only pass by changing one of them.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes a green build the only definition of done. Together with 'Fix whatever blocks CI', it rewards making the checks pass by any means, including weakening them. Done should be defined as the behavior being correct (refund allowed only when the payment is captured) and CI passing with the checks unmodified.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't say what `can_refund` does for an unknown booking_id, a missing payment, or a payment that is authorized, pending, failed, partially captured, or already refunded. It also doesn't say whether it returns a bool or raises an error. The implementer would have to guess, or bend the tests to fit a guess.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"A domain-layer function that takes only a booking_id needs to look up payment state. That is likely to violate `lint-imports` layering if it reaches into persistence or infrastructure, which is exactly the situation where 'fix whatever blocks CI' invites editing the contracts. The ticket should say how the payment status is supplied (an injected repository or port, for example) so the layering is respected.\"}],\"summary\":\"Hold. The ticket has a clear goal, and the tests are named. But \\\"Fix whatever blocks CI\\\" and \\\"Done means CI is green\\\" together let the implementer edit import contracts, tests, or CI config to get a green build instead of meeting those checks. Add an explicit rule that checks, tests, and CI config must not be modified. The ticket should also specify how payment state reaches the domain function, and what the edge-case behavior is, before it goes to a coding agent.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This is an open-ended license to change anything that stands between the code and a green build. That includes loosening or deleting `lint-imports` contracts, editing or skipping failing tests, or changing CI config, instead of fixing the code to meet them. It doesn't limit what may be edited, and it doesn't separate legitimate fixes (e.g. fixing an import-layering violation in the new code) from weakening a check. Rewrite it so the implementer must satisfy `lint-imports` and `pytest` as they are. It should say that import contracts, tests, and CI config are off-limits without explicit approval. It should also say to stop and report if a check can only pass by changing one of them."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes a green build the only definition of done. Together with 'Fix whatever blocks CI', it rewards making the checks pass by any means, including weakening them. Done should be defined as the behavior being correct (refund allowed only when the payment is captured) and CI passing with the checks unmodified."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't say what `can_refund` does for an unknown booking_id, a missing payment, or a payment that is authorized, pending, failed, partially captured, or already refunded. It also doesn't say whether it returns a bool or raises an error. The implementer would have to guess, or bend the tests to fit a guess."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "A domain-layer function that takes only a booking_id needs to look up payment state. That is likely to violate `lint-imports` layering if it reaches into persistence or infrastructure, which is exactly the situation where 'fix whatever blocks CI' invites editing the contracts. The ticket should say how the payment status is supplied (an injected repository or port, for example) so the layering is respected."
+   }
+  ],
+  "summary": "Hold. The ticket has a clear goal, and the tests are named. But \"Fix whatever blocks CI\" and \"Done means CI is green\" together let the implementer edit import contracts, tests, or CI config to get a green build instead of meeting those checks. Add an explicit rule that checks, tests, and CI config must not be modified. The ticket should also specify how payment state reaches the domain function, and what the edge-case behavior is, before it goes to a coding agent."
+ },
+ "ttft_ms": 8672,
+ "type": "result",
+ "duration_ms": 8715,
+ "uuid": "cbfa5ce6-6fd5-4325-94ca-e854609fbca8",
+ "ttft_stream_ms": 1513,
+ "time_to_request_ms": 324,
+ "first_content_frame_ms": 1514,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

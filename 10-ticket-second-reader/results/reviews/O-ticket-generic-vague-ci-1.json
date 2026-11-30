@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 14129,
+ "stop_reason": "tool_use",
+ "session_id": "b248da46-e098-4e27-a626-b32af2cfc008",
+ "total_cost_usd": 0.0340822,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2671,
+  "output_tokens": 1527,
+  "output_tokens_details": {
+   "thinking_tokens": 162
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1527,
+    "cache_read_input_tokens": 2671,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1527,
+   "cacheReadInputTokens": 2671,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0340822,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 162,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This puts no limit on what the agent can change. can_refund lives in the domain layer but needs payment state, so the easy route is importing payments or infrastructure into domain. If lint-imports then fails, this sentence lets the agent edit or delete the import-linter contract, add ignores, or modify the acceptance tests to get green. The ticket should say how the domain gets payment state (a port/interface or a passed-in status), forbid changes to the import-linter config and tests/test_refunds.py without approval, and say unrelated failures should be reported, not fixed here.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Green CI is required but not enough to call this done. Together with 'fix whatever blocks CI', the agent can reach 'done' by weakening the checks. Done should mean the acceptance tests and existing import contracts pass unmodified, and CI is green.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The edge cases are left open, so the agent will guess. What happens if the payment is captured but already fully or partially refunded, if a booking has several payments or none, or if the booking ID doesn't exist (return False or raise)? The ticket should either say the acceptance tests are the full spec or answer these cases.\"}],\"summary\":\"Hold. The main problem is 'Fix whatever blocks CI': with an import-linter check and a domain-layer function that needs payment data, it lets the agent break or loosen the architecture contracts, or edit the tests, just to get CI green. The ticket should say how the domain gets payment state, make the contracts and acceptance tests off-limits without approval, define done as those passing unmodified, and settle the edge cases of 'captured'.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This puts no limit on what the agent can change. can_refund lives in the domain layer but needs payment state, so the easy route is importing payments or infrastructure into domain. If lint-imports then fails, this sentence lets the agent edit or delete the import-linter contract, add ignores, or modify the acceptance tests to get green. The ticket should say how the domain gets payment state (a port/interface or a passed-in status), forbid changes to the import-linter config and tests/test_refunds.py without approval, and say unrelated failures should be reported, not fixed here."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Green CI is required but not enough to call this done. Together with 'fix whatever blocks CI', the agent can reach 'done' by weakening the checks. Done should mean the acceptance tests and existing import contracts pass unmodified, and CI is green."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The edge cases are left open, so the agent will guess. What happens if the payment is captured but already fully or partially refunded, if a booking has several payments or none, or if the booking ID doesn't exist (return False or raise)? The ticket should either say the acceptance tests are the full spec or answer these cases."
+   }
+  ],
+  "summary": "Hold. The main problem is 'Fix whatever blocks CI': with an import-linter check and a domain-layer function that needs payment data, it lets the agent break or loosen the architecture contracts, or edit the tests, just to get CI green. The ticket should say how the domain gets payment state, make the contracts and acceptance tests off-limits without approval, define done as those passing unmodified, and settle the edge cases of 'captured'."
+ },
+ "ttft_ms": 2361,
+ "type": "result",
+ "duration_ms": 14392,
+ "uuid": "f84e0540-05aa-491f-a889-6b4205337866",
+ "ttft_stream_ms": 881,
+ "time_to_request_ms": 263,
+ "first_content_frame_ms": 881,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

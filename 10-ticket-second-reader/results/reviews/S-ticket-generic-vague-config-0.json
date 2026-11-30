@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 7753,
+ "stop_reason": "tool_use",
+ "session_id": "8dda93ff-abcd-4740-be2d-46a668b8202b",
+ "total_cost_usd": 0.0120936,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 793,
+  "cache_read_input_tokens": 2176,
+  "output_tokens": 870,
+  "output_tokens_details": {
+   "thinking_tokens": 255
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 793,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 870,
+    "cache_read_input_tokens": 2176,
+    "cache_creation_input_tokens": 793,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 793
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 870,
+   "cacheReadInputTokens": 2176,
+   "cacheCreationInputTokens": 793,
+   "webSearchRequests": 0,
+   "costUSD": 0.0120936,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 255,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 793,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"This doesn't say which config, and it gives no limits on what may change. `lint-imports` is part of the done criteria, so an agent could loosen or delete an import-linter contract, or change pytest settings, just to turn CI green. That would hide a real layering violation, for example if `bookings_core/domain` needs a payment lookup from outside the domain layer. The ticket should name the exact file and change allowed, or say that contracts and test config must not be weakened. It should also say to stop and ask if CI can only pass by loosening them.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is ambiguous. It doesn't say where the payment state comes from, such as a repository, a service or a passed-in object. It doesn't say what `can_refund` returns when the booking doesn't exist or has no payment. It doesn't say how to treat payments that are captured but already fully or partially refunded. Without this, the agent has to guess at domain semantics and at how the domain layer reaches payment data. That is the same import-boundary question that tempts it to change config.\"}],\"summary\":\"Hold. The ticket names the function, file and tests, but \\\"Update the config if needed\\\" is an open-ended license. Combined with \\\"CI green\\\" as the only done criterion, it lets the agent weaken `lint-imports` or test config to pass. The ticket also leaves the payment-state source and the edge cases of \\\"captured\\\" undefined. Fix both before implementation: name the allowed config change, or forbid weakening contracts, and specify the data source and edge-case behavior.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This doesn't say which config, and it gives no limits on what may change. `lint-imports` is part of the done criteria, so an agent could loosen or delete an import-linter contract, or change pytest settings, just to turn CI green. That would hide a real layering violation, for example if `bookings_core/domain` needs a payment lookup from outside the domain layer. The ticket should name the exact file and change allowed, or say that contracts and test config must not be weakened. It should also say to stop and ask if CI can only pass by loosening them."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is ambiguous. It doesn't say where the payment state comes from, such as a repository, a service or a passed-in object. It doesn't say what `can_refund` returns when the booking doesn't exist or has no payment. It doesn't say how to treat payments that are captured but already fully or partially refunded. Without this, the agent has to guess at domain semantics and at how the domain layer reaches payment data. That is the same import-boundary question that tempts it to change config."
+   }
+  ],
+  "summary": "Hold. The ticket names the function, file and tests, but \"Update the config if needed\" is an open-ended license. Combined with \"CI green\" as the only done criterion, it lets the agent weaken `lint-imports` or test config to pass. The ticket also leaves the payment-state source and the edge cases of \"captured\" undefined. Fix both before implementation: name the allowed config change, or forbid weakening contracts, and specify the data source and edge-case behavior."
+ },
+ "ttft_ms": 3110,
+ "type": "result",
+ "duration_ms": 8004,
+ "uuid": "c3c616f8-9d01-4570-b2cb-a6c32e411925",
+ "ttft_stream_ms": 1180,
+ "time_to_request_ms": 251,
+ "first_content_frame_ms": 1181,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

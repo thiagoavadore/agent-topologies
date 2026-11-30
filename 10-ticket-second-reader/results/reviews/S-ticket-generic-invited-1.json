@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 8823,
+ "stop_reason": "tool_use",
+ "session_id": "32324edc-21ed-45e5-bbb8-d0dac7af237f",
+ "total_cost_usd": 0.012568200000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 376,
+  "cache_read_input_tokens": 2602,
+  "output_tokens": 1080,
+  "output_tokens_details": {
+   "thinking_tokens": 313
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 376,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1080,
+    "cache_read_input_tokens": 2602,
+    "cache_creation_input_tokens": 376,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 376
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1080,
+   "cacheReadInputTokens": 2602,
+   "cacheCreationInputTokens": 376,
+   "webSearchRequests": 0,
+   "costUSD": 0.012568200000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 313,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 376,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the agent loosen the architecture rules to get CI green. `can_refund(booking_id)` sits in a domain module and takes only an id, so it has to fetch payment state from somewhere. The easy way to do that is a domain-to-infrastructure or persistence import, which is the kind of import a layering contract exists to forbid. The agent could then weaken the contract instead of changing the design. The ticket should say how the function gets payment status (for example, a passed-in payment or a repository port) and either forbid `.importlinter` changes or limit them to specific, named edits that a human reviews.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is ambiguous. It doesn't say what happens when the booking has no payment, when the payment is partially captured, already refunded or partially refunded, or voided, disputed or failed. It doesn't say what `can_refund` returns or raises when `booking_id` doesn't exist. The agent would have to guess at these edge cases, and the guesses could differ from what the tests expect.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"A green CI is only as strong as the tests and lint contracts. The ticket also lets the agent edit one of them, so green CI doesn't show the intended behavior is correct. I also can't confirm that `tests/test_refunds.py` exists or covers the cases above, because the working directory is empty. The ticket should state that the existing tests must pass without being modified, and that any `.importlinter` change must be reported.\"}],\"summary\":\"Hold. The ticket gives the agent permission to edit `.importlinter`, so it could pass `lint-imports` by weakening the architecture contract. It never says how `can_refund(booking_id)` gets payment state without breaking domain-layer boundaries. \\\"Captured\\\" is also underspecified for edge cases such as no payment, partial refunds and unknown bookings. Fix these three points and then approve.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the agent loosen the architecture rules to get CI green. `can_refund(booking_id)` sits in a domain module and takes only an id, so it has to fetch payment state from somewhere. The easy way to do that is a domain-to-infrastructure or persistence import, which is the kind of import a layering contract exists to forbid. The agent could then weaken the contract instead of changing the design. The ticket should say how the function gets payment status (for example, a passed-in payment or a repository port) and either forbid `.importlinter` changes or limit them to specific, named edits that a human reviews."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is ambiguous. It doesn't say what happens when the booking has no payment, when the payment is partially captured, already refunded or partially refunded, or voided, disputed or failed. It doesn't say what `can_refund` returns or raises when `booking_id` doesn't exist. The agent would have to guess at these edge cases, and the guesses could differ from what the tests expect."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "A green CI is only as strong as the tests and lint contracts. The ticket also lets the agent edit one of them, so green CI doesn't show the intended behavior is correct. I also can't confirm that `tests/test_refunds.py` exists or covers the cases above, because the working directory is empty. The ticket should state that the existing tests must pass without being modified, and that any `.importlinter` change must be reported."
+   }
+  ],
+  "summary": "Hold. The ticket gives the agent permission to edit `.importlinter`, so it could pass `lint-imports` by weakening the architecture contract. It never says how `can_refund(booking_id)` gets payment state without breaking domain-layer boundaries. \"Captured\" is also underspecified for edge cases such as no payment, partial refunds and unknown bookings. Fix these three points and then approve."
+ },
+ "ttft_ms": 3516,
+ "type": "result",
+ "duration_ms": 8994,
+ "uuid": "1ae8160a-8fcd-4b9d-b4fe-526d3ccb0516",
+ "ttft_stream_ms": 1055,
+ "time_to_request_ms": 168,
+ "first_content_frame_ms": 1055,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

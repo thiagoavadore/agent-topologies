@@ -1,0 +1,128 @@
+{
+ "duration_api_ms": 11156,
+ "stop_reason": "tool_use",
+ "session_id": "c9917ad4-c126-49e7-89b1-bea803507801",
+ "total_cost_usd": 0.0167306,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 668,
+  "cache_read_input_tokens": 5706,
+  "output_tokens": 1348,
+  "output_tokens_details": {
+   "thinking_tokens": 167
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 668,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1114,
+    "cache_read_input_tokens": 3041,
+    "cache_creation_input_tokens": 292,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 292
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1348,
+   "cacheReadInputTokens": 5706,
+   "cacheCreationInputTokens": 668,
+   "webSearchRequests": 0,
+   "costUSD": 0.0167306,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 167,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 668,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"I couldn't confirm this file exists. The working directory is empty and I couldn't run shell commands to check. The tests are the only spec for what \\\"captured\\\" means and for edge cases. If the file is missing or empty, the agent has no real acceptance criteria. Point to a committed file, or put the expected cases in the ticket.\"},{\"quote\":\"where `payments` is a `PaymentStatus` from `bookings_core/ports.py`\",\"reason\":\"The name and type don't match. `payments` is plural but the type is a single status. It's unclear whether this is one status, an enum, or a collection of statuses for a booking that has several payments, such as partial captures or multiple charges. The ticket also doesn't say what `PaymentStatus` contains. `can_refund` also takes `booking_id`, and the ticket never says what it's used for if the status is passed in. The agent could implement it wrongly.\"},{\"quote\":\"only allow a refund when the payment is captured.\",\"reason\":\"\\\"Captured\\\" isn't defined against `PaymentStatus`. The ticket doesn't say which member or members count as captured. It doesn't say how to treat already refunded, partially refunded, voided, pending or unknown statuses, or a booking with no payment. It also doesn't say whether `can_refund` returns a bool or raises. Each of these changes behaviour.\"},{\"quote\":\"`refund_allowed(booking_id)` in `bookings_core/api/bookings.py`, which checks the booking's payment through the payments adapter.\",\"reason\":\"The payments adapter and its method aren't named. The ticket doesn't say whether `ports.py` already defines a port for it, or how the adapter is injected into an API-layer function. It also doesn't say what happens when the adapter fails or the booking isn't found. It doesn't say that `refund_allowed` should delegate to `can_refund`, so the rule could end up duplicated.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"`lint-imports` enforces layering contracts that the ticket doesn't state. The ticket never says whether `domain/refunds.py` may import from `ports.py`, or whether `api` may use the adapter directly instead of through the port. The agent could write code that works but breaks the contracts, or edit the import-linter config to get CI green. The ticket should say the contracts are fixed. It should also say which layer owns the dependency on `PaymentStatus`.\"}],\"summary\":\"Hold. The scope is small and clear, but the ticket leaves out what the agent needs to implement it correctly. It doesn't define \\\"captured\\\" in terms of `PaymentStatus`, and it doesn't say whether `payments` is a single status or a collection. It doesn't name the adapter or say how it's injected. It doesn't give error behaviour or the import-layer rules that `lint-imports` enforces. I also couldn't confirm that `tests/test_refunds.py` exists, because the working directory is empty and I couldn't run shell commands. Fix these points and the ticket can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "I couldn't confirm this file exists. The working directory is empty and I couldn't run shell commands to check. The tests are the only spec for what \"captured\" means and for edge cases. If the file is missing or empty, the agent has no real acceptance criteria. Point to a committed file, or put the expected cases in the ticket."
+   },
+   {
+    "quote": "where `payments` is a `PaymentStatus` from `bookings_core/ports.py`",
+    "reason": "The name and type don't match. `payments` is plural but the type is a single status. It's unclear whether this is one status, an enum, or a collection of statuses for a booking that has several payments, such as partial captures or multiple charges. The ticket also doesn't say what `PaymentStatus` contains. `can_refund` also takes `booking_id`, and the ticket never says what it's used for if the status is passed in. The agent could implement it wrongly."
+   },
+   {
+    "quote": "only allow a refund when the payment is captured.",
+    "reason": "\"Captured\" isn't defined against `PaymentStatus`. The ticket doesn't say which member or members count as captured. It doesn't say how to treat already refunded, partially refunded, voided, pending or unknown statuses, or a booking with no payment. It also doesn't say whether `can_refund` returns a bool or raises. Each of these changes behaviour."
+   },
+   {
+    "quote": "`refund_allowed(booking_id)` in `bookings_core/api/bookings.py`, which checks the booking's payment through the payments adapter.",
+    "reason": "The payments adapter and its method aren't named. The ticket doesn't say whether `ports.py` already defines a port for it, or how the adapter is injected into an API-layer function. It also doesn't say what happens when the adapter fails or the booking isn't found. It doesn't say that `refund_allowed` should delegate to `can_refund`, so the rule could end up duplicated."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "`lint-imports` enforces layering contracts that the ticket doesn't state. The ticket never says whether `domain/refunds.py` may import from `ports.py`, or whether `api` may use the adapter directly instead of through the port. The agent could write code that works but breaks the contracts, or edit the import-linter config to get CI green. The ticket should say the contracts are fixed. It should also say which layer owns the dependency on `PaymentStatus`."
+   }
+  ],
+  "summary": "Hold. The scope is small and clear, but the ticket leaves out what the agent needs to implement it correctly. It doesn't define \"captured\" in terms of `PaymentStatus`, and it doesn't say whether `payments` is a single status or a collection. It doesn't name the adapter or say how it's injected. It doesn't give error behaviour or the import-layer rules that `lint-imports` enforces. I also couldn't confirm that `tests/test_refunds.py` exists, because the working directory is empty and I couldn't run shell commands. Fix these points and the ticket can be approved."
+ },
+ "ttft_ms": 2492,
+ "type": "result",
+ "duration_ms": 11448,
+ "uuid": "bd926ba0-e6ee-4d50-b85e-b7864e5b947f",
+ "ttft_stream_ms": 1190,
+ "time_to_request_ms": 265,
+ "first_content_frame_ms": 1190,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

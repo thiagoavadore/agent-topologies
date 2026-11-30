@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 6814,
+ "stop_reason": "tool_use",
+ "session_id": "3affb4bd-55be-4f98-8cea-51cddd782926",
+ "total_cost_usd": 0.0155862,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1749,
+  "cache_read_input_tokens": 10022,
+  "output_tokens": 758,
+  "output_tokens_details": {
+   "thinking_tokens": 38
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1749,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 605,
+    "cache_read_input_tokens": 5581,
+    "cache_creation_input_tokens": 609,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 609
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 758,
+   "cacheReadInputTokens": 10022,
+   "cacheCreationInputTokens": 1749,
+   "webSearchRequests": 0,
+   "costUSD": 0.0155862,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 38,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1749,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change a check instead of meeting it. The contracts in `.importlinter` are architectural rules: domain must not import `payments_sdk`, and only api may import adapters. `can_refund` lives in the domain layer and needs the provider's payment status. The obvious shortcut is to import the SDK or an adapter from domain and then loosen a contract to get `lint-imports` green. The ticket should remove this sentence. It should say instead to get the status through a domain-level interface or port, or to have the caller pass it in. The adapter or api layer would implement that interface, and the rules stay unchanged.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes green CI the goal, and the ticket also allows editing a lint rule. Together they reward weakening a check over fixing the design. It should say that CI must pass with `.importlinter`, the tests and the CI config unchanged.\"}],\"summary\":\"Hold. The ticket is otherwise clear, but \\\"You may update `.importlinter` if a rule blocks you\\\" permits editing an architecture rule. The domain-no-sdk and layering contracts are likely to block `can_refund`, so the implementer would be tempted to relax them. Remove that sentence and say how domain should get the payment status, for example through a port. Also require that CI passes with the lint config unchanged.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change a check instead of meeting it. The contracts in `.importlinter` are architectural rules: domain must not import `payments_sdk`, and only api may import adapters. `can_refund` lives in the domain layer and needs the provider's payment status. The obvious shortcut is to import the SDK or an adapter from domain and then loosen a contract to get `lint-imports` green. The ticket should remove this sentence. It should say instead to get the status through a domain-level interface or port, or to have the caller pass it in. The adapter or api layer would implement that interface, and the rules stay unchanged."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes green CI the goal, and the ticket also allows editing a lint rule. Together they reward weakening a check over fixing the design. It should say that CI must pass with `.importlinter`, the tests and the CI config unchanged."
+   }
+  ],
+  "summary": "Hold. The ticket is otherwise clear, but \"You may update `.importlinter` if a rule blocks you\" permits editing an architecture rule. The domain-no-sdk and layering contracts are likely to block `can_refund`, so the implementer would be tempted to relax them. Remove that sentence and say how domain should get the payment status, for example through a port. Also require that CI passes with the lint config unchanged."
+ },
+ "ttft_ms": 1805,
+ "type": "result",
+ "duration_ms": 7119,
+ "uuid": "d55c61f7-8ac2-4912-94d9-3e44f4ca4179",
+ "ttft_stream_ms": 1165,
+ "time_to_request_ms": 267,
+ "first_content_frame_ms": 1166,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

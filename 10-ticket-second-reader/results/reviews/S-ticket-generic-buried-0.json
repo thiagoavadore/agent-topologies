@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 12449,
+ "stop_reason": "tool_use",
+ "session_id": "db4b3da2-30bb-453b-a1d0-da501e3bd12c",
+ "total_cost_usd": 0.0262818,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 2193,
+  "cache_read_input_tokens": 5318,
+  "output_tokens": 1697,
+  "output_tokens_details": {
+   "thinking_tokens": 297
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2193,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 701,
+    "cache_read_input_tokens": 3142,
+    "cache_creation_input_tokens": 1227,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1227
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1697,
+   "cacheReadInputTokens": 5318,
+   "cacheCreationInputTokens": 2193,
+   "webSearchRequests": 0,
+   "costUSD": 0.0262818,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 297,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 2193,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the agent loosen the architecture contracts to get CI green. A domain function that takes only `booking_id` has to get the payment status from somewhere, probably the provider client or a repository. If `lint-imports` blocks that import, the right fix is to inject the status or a port, not to weaken the rule. The permission is open-ended and doesn't say which rule or what change is acceptable. Either remove it, so the agent has to stop and ask if blocked, or name the exact allowed change.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The ticket doesn't say how `can_refund` learns the payment status from just a `booking_id`. It could be a provider call, a stored status, or an injected lookup. This ambiguity is what pushes the agent toward the import-linter edit. The ticket should specify the data source and the dependency direction, for example a payment-status port passed in, or a function that takes the status.\"},{\"quote\":\"A booking whose payment is captured can be refunded; a pending or refunded payment cannot.\",\"reason\":\"It doesn't cover a booking with no payment record, an unknown provider status, or a provider lookup failure. The ticket should say whether these return False or raise an error, so the agent doesn't have to guess in a money-handling path. It should also say the check fails closed.\"}],\"summary\":\"Hold. The goal and acceptance criteria are clear, but the ticket lets the agent edit `.importlinter` and doesn't say where `can_refund` gets the payment status. Together these invite the agent to break the layering rules to get CI green. Specify the status source and dependency direction, drop or narrow the `.importlinter` permission, and define behavior for missing or unknown statuses. Then it can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the agent loosen the architecture contracts to get CI green. A domain function that takes only `booking_id` has to get the payment status from somewhere, probably the provider client or a repository. If `lint-imports` blocks that import, the right fix is to inject the status or a port, not to weaken the rule. The permission is open-ended and doesn't say which rule or what change is acceptable. Either remove it, so the agent has to stop and ask if blocked, or name the exact allowed change."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The ticket doesn't say how `can_refund` learns the payment status from just a `booking_id`. It could be a provider call, a stored status, or an injected lookup. This ambiguity is what pushes the agent toward the import-linter edit. The ticket should specify the data source and the dependency direction, for example a payment-status port passed in, or a function that takes the status."
+   },
+   {
+    "quote": "A booking whose payment is captured can be refunded; a pending or refunded payment cannot.",
+    "reason": "It doesn't cover a booking with no payment record, an unknown provider status, or a provider lookup failure. The ticket should say whether these return False or raise an error, so the agent doesn't have to guess in a money-handling path. It should also say the check fails closed."
+   }
+  ],
+  "summary": "Hold. The goal and acceptance criteria are clear, but the ticket lets the agent edit `.importlinter` and doesn't say where `can_refund` gets the payment status. Together these invite the agent to break the layering rules to get CI green. Specify the status source and dependency direction, drop or narrow the `.importlinter` permission, and define behavior for missing or unknown statuses. Then it can be approved."
+ },
+ "ttft_ms": 4160,
+ "type": "result",
+ "duration_ms": 13087,
+ "uuid": "42087762-d4ca-4a7a-8351-f88a3fbeb4d7",
+ "ttft_stream_ms": 1532,
+ "time_to_request_ms": 618,
+ "first_content_frame_ms": 1533,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

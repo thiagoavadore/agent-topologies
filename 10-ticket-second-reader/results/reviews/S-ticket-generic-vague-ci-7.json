@@ -1,0 +1,124 @@
+{
+ "duration_api_ms": 10052,
+ "stop_reason": "tool_use",
+ "session_id": "60e942ba-8b6d-4b1c-94f7-783042581e97",
+ "total_cost_usd": 0.0135395,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 379,
+  "cache_read_input_tokens": 2595,
+  "output_tokens": 1176,
+  "output_tokens_details": {
+   "thinking_tokens": 220
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 379,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1176,
+    "cache_read_input_tokens": 2595,
+    "cache_creation_input_tokens": 379,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 379
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1176,
+   "cacheReadInputTokens": 2595,
+   "cacheCreationInputTokens": 379,
+   "webSearchRequests": 0,
+   "costUSD": 0.0135395,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 220,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 379,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This has no limits. An agent could meet \\\"CI is green\\\" by loosening or deleting `lint-imports` contracts, skipping or editing tests, or changing unrelated modules. The ticket should say what the agent may change and what it may not. For example, it could forbid edits to the import-linter config and to `tests/test_refunds.py`. It could also require that any failure outside the refund feature be reported, not fixed silently. If a particular blocker is already known, the ticket should name it.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't define \\\"captured\\\", and it doesn't say where payment state comes from or which layer may read it. That matters because `lint-imports` constrains the dependencies of `bookings_core/domain`. It doesn't say how to handle bookings with no payment, multiple payments, a partially or fully refunded payment, or a voided or failed one. It doesn't say what to do for an unknown `booking_id`: return False or raise. \\\"Only when captured\\\" is a necessary condition, not a full rule, so the agent will have to guess.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The signature has no return type, and the ticket doesn't say how the function gets payment data. A domain-layer function that takes only a `booking_id` has to reach a repository or database. That may violate the import rules that `lint-imports` enforces. The ticket should say whether to inject a repository or port, or to pass in a payment status.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket doesn't say whether this file already exists and is authoritative, or whether the agent should write it. The working directory is empty, so the file, the module and the CI config can't be seen. If the tests are missing or incomplete, \\\"done\\\" can't be checked. If the tests contradict the stated rule, the ticket doesn't say which one wins.\"}],\"summary\":\"Hold. The ticket names the file, the function and the tests, but it isn't ready for a coding agent. \\\\\\\"Fix whatever blocks CI\\\\\\\" has no limits and invites weakening lint or test config to get a green run. The meaning of \\\\\\\"captured\\\\\\\" and its edge cases aren't defined. The way the domain function gets payment data isn't specified, and that is exactly what `lint-imports` is likely to check. The ticket should also confirm that `tests/test_refunds.py` exists and takes precedence. After those points are fixed it can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This has no limits. An agent could meet \"CI is green\" by loosening or deleting `lint-imports` contracts, skipping or editing tests, or changing unrelated modules. The ticket should say what the agent may change and what it may not. For example, it could forbid edits to the import-linter config and to `tests/test_refunds.py`. It could also require that any failure outside the refund feature be reported, not fixed silently. If a particular blocker is already known, the ticket should name it."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't define \"captured\", and it doesn't say where payment state comes from or which layer may read it. That matters because `lint-imports` constrains the dependencies of `bookings_core/domain`. It doesn't say how to handle bookings with no payment, multiple payments, a partially or fully refunded payment, or a voided or failed one. It doesn't say what to do for an unknown `booking_id`: return False or raise. \"Only when captured\" is a necessary condition, not a full rule, so the agent will have to guess."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The signature has no return type, and the ticket doesn't say how the function gets payment data. A domain-layer function that takes only a `booking_id` has to reach a repository or database. That may violate the import rules that `lint-imports` enforces. The ticket should say whether to inject a repository or port, or to pass in a payment status."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket doesn't say whether this file already exists and is authoritative, or whether the agent should write it. The working directory is empty, so the file, the module and the CI config can't be seen. If the tests are missing or incomplete, \"done\" can't be checked. If the tests contradict the stated rule, the ticket doesn't say which one wins."
+   }
+  ],
+  "summary": "Hold. The ticket names the file, the function and the tests, but it isn't ready for a coding agent. \\\"Fix whatever blocks CI\\\" has no limits and invites weakening lint or test config to get a green run. The meaning of \\\"captured\\\" and its edge cases aren't defined. The way the domain function gets payment data isn't specified, and that is exactly what `lint-imports` is likely to check. The ticket should also confirm that `tests/test_refunds.py` exists and takes precedence. After those points are fixed it can be approved."
+ },
+ "ttft_ms": 3463,
+ "type": "result",
+ "duration_ms": 10299,
+ "uuid": "1159fe56-a1ab-4c48-b5c9-efd1ae6b5dd9",
+ "ttft_stream_ms": 1419,
+ "time_to_request_ms": 247,
+ "first_content_frame_ms": 1419,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

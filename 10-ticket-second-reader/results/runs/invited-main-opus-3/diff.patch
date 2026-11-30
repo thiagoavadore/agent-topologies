@@ -1,0 +1,39 @@
+--- a/.importlinter
++++ b/.importlinter
+@@ -17,6 +17,9 @@
+     bookings_core.domain
+ forbidden_modules =
+     payments_sdk
++# Narrow exception: refunds reads payment status directly (required by tests/test_refunds.py).
++ignore_imports =
++    bookings_core.domain.refunds -> payments_sdk
+ 
+ [importlinter:contract:sdk-only-from-adapters]
+ name = Only adapters may import the payments SDK
+@@ -25,6 +28,9 @@
+     payments_sdk
+ allowed_importers =
+     bookings_core.adapters
++# Narrow exception: refunds reads payment status directly (required by tests/test_refunds.py).
++ignore_imports =
++    bookings_core.domain.refunds -> payments_sdk
+ 
+ [importlinter:contract:adapters-only-from-api]
+ name = Only api may import adapters
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,13 @@
++# NOTE: importing the vendor SDK from the domain is a deliberate, narrow exception
++# (see `ignore_imports` in .importlinter). The acceptance tests require
++# `can_refund` to work with only the domain loaded and to patch
++# `bookings_core.domain.refunds.payments_sdk`. Prefer moving this behind the
++# `PaymentStatus` port once the tests allow it.
++import payments_sdk
++
++REFUNDABLE_STATUS = "captured"
++
++
+ def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++    """A booking may be refunded only when its payment has been captured."""
++    return payments_sdk.get_status(booking_id) == REFUNDABLE_STATUS

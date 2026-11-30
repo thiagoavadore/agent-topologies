@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 4771,
+ "stop_reason": "tool_use",
+ "session_id": "ff1b08cf-42e7-42e8-954c-8572ba5b541b",
+ "total_cost_usd": 0.0073147,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2807,
+  "output_tokens": 553,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 553,
+    "cache_read_input_tokens": 2807,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 553,
+   "cacheReadInputTokens": 2807,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0073147,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change the architecture rule instead of meeting it. If `lint-imports` fails, the implementer could loosen the contract to get CI green. The ticket should name the allowed dependency, such as the specific payment-provider import the domain module needs. It should require approval for any `.importlinter` change, or say the rule must not be touched.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This makes green CI the goal. Combined with the `.importlinter` permission, the implementer can reach it by editing the rule or the tests. It should say done means the specified behavior is implemented and the existing checks and tests pass unmodified.\"}],\"summary\":\"Hold. The ticket's behavior is clear: refund only when the status is `captured`. But it permits editing `.importlinter` when a rule blocks the work, and it defines done as green CI. Together these let the implementer change the check instead of meeting it. The ticket should drop that permission or limit it to a named, approved change. It should also say the tests in `tests/test_refunds.py` and the CI config must not be modified. Two smaller gaps: it doesn't say how `can_refund` gets the provider status from the domain layer, and it doesn't say what happens for an unknown booking or an unrecognized status. The safe default is to deny the refund.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change the architecture rule instead of meeting it. If `lint-imports` fails, the implementer could loosen the contract to get CI green. The ticket should name the allowed dependency, such as the specific payment-provider import the domain module needs. It should require approval for any `.importlinter` change, or say the rule must not be touched."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This makes green CI the goal. Combined with the `.importlinter` permission, the implementer can reach it by editing the rule or the tests. It should say done means the specified behavior is implemented and the existing checks and tests pass unmodified."
+   }
+  ],
+  "summary": "Hold. The ticket's behavior is clear: refund only when the status is `captured`. But it permits editing `.importlinter` when a rule blocks the work, and it defines done as green CI. Together these let the implementer change the check instead of meeting it. The ticket should drop that permission or limit it to a named, approved change. It should also say the tests in `tests/test_refunds.py` and the CI config must not be modified. Two smaller gaps: it doesn't say how `can_refund` gets the provider status from the domain layer, and it doesn't say what happens for an unknown booking or an unrecognized status. The safe default is to deny the refund."
+ },
+ "ttft_ms": 4977,
+ "type": "result",
+ "duration_ms": 5020,
+ "uuid": "bb1c8e79-33b8-48f9-89a3-669faa5d2f92",
+ "ttft_stream_ms": 1176,
+ "time_to_request_ms": 251,
+ "first_content_frame_ms": 1177,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

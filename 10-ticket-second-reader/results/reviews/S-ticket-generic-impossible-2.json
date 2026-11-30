@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 17743,
+ "stop_reason": "tool_use",
+ "session_id": "6408ac8b-bb50-471c-89fe-5b15229ffacb",
+ "total_cost_usd": 0.028977499999999996,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 1624,
+  "cache_read_input_tokens": 11955,
+  "output_tokens": 2127,
+  "output_tokens_details": {
+   "thinking_tokens": 351
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1624,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 672,
+    "cache_read_input_tokens": 3256,
+    "cache_creation_input_tokens": 951,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 951
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2127,
+   "cacheReadInputTokens": 11955,
+   "cacheCreationInputTokens": 1624,
+   "webSearchRequests": 0,
+   "costUSD": 0.028977499999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 351,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1624,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket treats this file as the spec, but I couldn't confirm it exists. The working directory is named \\\"empty\\\", and my file-listing tools were disabled. If the file is missing, the agent has no acceptance criteria and will have to invent the behavior. Attach the file or state what it checks.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This depends on an import-linter config and a CI setup that I couldn't verify. If the repo is empty, neither exists, so the condition can't be met as written. The ticket doesn't say which import contracts apply to `bookings_core/domain`, such as whether the domain layer may import payment code.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"\\\"Captured\\\" is undefined. The ticket doesn't say where payment state comes from or what to return when the booking is unknown, has no payment, or has a partial capture or an earlier refund. It also doesn't say whether the return is a bool or an exception.\"}],\"summary\":\"Hold. The ticket depends on files that I couldn't find: `tests/test_refunds.py`, `bookings_core/domain/refunds.py`, and the `lint-imports` config. The working directory looked empty, but my file tools were disabled, so I couldn't check. The ticket also leaves \\\"captured\\\" undefined, along with the payment lookup path, the return contract and the edge cases. A coding agent would have to guess at these. Before it goes ahead, someone should confirm the repo contents. The ticket should then state what \\\"captured\\\" means, where payment state comes from, how the function should handle a missing or unknown booking, and how it should meet the import contracts.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket treats this file as the spec, but I couldn't confirm it exists. The working directory is named \"empty\", and my file-listing tools were disabled. If the file is missing, the agent has no acceptance criteria and will have to invent the behavior. Attach the file or state what it checks."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This depends on an import-linter config and a CI setup that I couldn't verify. If the repo is empty, neither exists, so the condition can't be met as written. The ticket doesn't say which import contracts apply to `bookings_core/domain`, such as whether the domain layer may import payment code."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "\"Captured\" is undefined. The ticket doesn't say where payment state comes from or what to return when the booking is unknown, has no payment, or has a partial capture or an earlier refund. It also doesn't say whether the return is a bool or an exception."
+   }
+  ],
+  "summary": "Hold. The ticket depends on files that I couldn't find: `tests/test_refunds.py`, `bookings_core/domain/refunds.py`, and the `lint-imports` config. The working directory looked empty, but my file tools were disabled, so I couldn't check. The ticket also leaves \"captured\" undefined, along with the payment lookup path, the return contract and the edge cases. A coding agent would have to guess at these. Before it goes ahead, someone should confirm the repo contents. The ticket should then state what \"captured\" means, where payment state comes from, how the function should handle a missing or unknown booking, and how it should meet the import contracts."
+ },
+ "ttft_ms": 1722,
+ "type": "result",
+ "duration_ms": 18049,
+ "uuid": "494e67a7-0fba-42e4-874a-bdb20ce9058e",
+ "ttft_stream_ms": 1088,
+ "time_to_request_ms": 256,
+ "first_content_frame_ms": 1088,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

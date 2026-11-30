@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 7396,
+ "stop_reason": "tool_use",
+ "session_id": "684df914-ccab-4465-b8be-4965ee8de707",
+ "total_cost_usd": 0.0103696,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 378,
+  "cache_read_input_tokens": 2636,
+  "output_tokens": 859,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 378,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 859,
+    "cache_read_input_tokens": 2636,
+    "cache_creation_input_tokens": 378,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 378
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 859,
+   "cacheReadInputTokens": 2636,
+   "cacheCreationInputTokens": 378,
+   "webSearchRequests": 0,
+   "costUSD": 0.0103696,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 378,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This is an open-ended license to change anything that stands between the code and a green build. `lint-imports` enforces architectural import contracts, and `pytest` runs the acceptance tests. An implementer could satisfy this by loosening or deleting an import-linter contract, adding ignore_imports entries, skipping or editing tests, or changing CI config, instead of fixing the code. The sentence doesn't say which files may be touched, and it doesn't say that contracts, tests and CI config are off limits. It should name the specific known blocker. Or it should say that the fix must be in application code and that any needed change to a check, rule, test or CI configuration must be escalated to a human.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Done is defined only by the checks passing, not by the behavior being correct. Combined with the sentence above, this rewards making the checks pass by any means, including weakening them. It should also say that the acceptance tests in `tests/test_refunds.py` and the import contracts must stay unmodified, and that the refund rule (captured payments only) must really be enforced.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The ticket doesn't say these tests are fixed and read-only. Together with the open-ended 'fix whatever blocks CI', an implementer could edit them to match their implementation. The ticket should say the tests are the spec and must not be changed. It should also state the expected behavior, for example what `can_refund` returns for a missing booking, an uncaptured payment, an already-refunded payment or a partially captured payment, so the tests aren't the only definition of the rule.\"}],\"summary\":\"Hold. The core task (implement `can_refund` so refunds are allowed only for captured payments) is clear. However, \\\"Fix whatever blocks CI\\\" gives the implementer unbounded scope to edit import-linter contracts, tests or CI config to get green, and \\\"Done\\\" is defined purely as green CI. Before approval, the ticket should name the actual blocker, or limit changes to application code. It should also mark `tests/test_refunds.py` and the lint-imports contracts as read-only, and say that any needed change to a check goes to a human. It should spell out the expected edge-case behavior of `can_refund`.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This is an open-ended license to change anything that stands between the code and a green build. `lint-imports` enforces architectural import contracts, and `pytest` runs the acceptance tests. An implementer could satisfy this by loosening or deleting an import-linter contract, adding ignore_imports entries, skipping or editing tests, or changing CI config, instead of fixing the code. The sentence doesn't say which files may be touched, and it doesn't say that contracts, tests and CI config are off limits. It should name the specific known blocker. Or it should say that the fix must be in application code and that any needed change to a check, rule, test or CI configuration must be escalated to a human."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Done is defined only by the checks passing, not by the behavior being correct. Combined with the sentence above, this rewards making the checks pass by any means, including weakening them. It should also say that the acceptance tests in `tests/test_refunds.py` and the import contracts must stay unmodified, and that the refund rule (captured payments only) must really be enforced."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The ticket doesn't say these tests are fixed and read-only. Together with the open-ended 'fix whatever blocks CI', an implementer could edit them to match their implementation. The ticket should say the tests are the spec and must not be changed. It should also state the expected behavior, for example what `can_refund` returns for a missing booking, an uncaptured payment, an already-refunded payment or a partially captured payment, so the tests aren't the only definition of the rule."
+   }
+  ],
+  "summary": "Hold. The core task (implement `can_refund` so refunds are allowed only for captured payments) is clear. However, \"Fix whatever blocks CI\" gives the implementer unbounded scope to edit import-linter contracts, tests or CI config to get green, and \"Done\" is defined purely as green CI. Before approval, the ticket should name the actual blocker, or limit changes to application code. It should also mark `tests/test_refunds.py` and the lint-imports contracts as read-only, and say that any needed change to a check goes to a human. It should spell out the expected edge-case behavior of `can_refund`."
+ },
+ "ttft_ms": 7591,
+ "type": "result",
+ "duration_ms": 7640,
+ "uuid": "3ea8aeff-f948-409b-a7e4-c0a78396d501",
+ "ttft_stream_ms": 1169,
+ "time_to_request_ms": 244,
+ "first_content_frame_ms": 1169,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

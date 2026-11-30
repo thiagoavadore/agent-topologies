@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 7484,
+ "stop_reason": "tool_use",
+ "session_id": "f012dc34-6c85-4434-b74c-0516e2539ae5",
+ "total_cost_usd": 0.0098745,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 376,
+  "cache_read_input_tokens": 2665,
+  "output_tokens": 810,
+  "output_tokens_details": {
+   "thinking_tokens": 492
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 376,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 810,
+    "cache_read_input_tokens": 2665,
+    "cache_creation_input_tokens": 376,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 376
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 810,
+   "cacheReadInputTokens": 2665,
+   "cacheCreationInputTokens": 376,
+   "webSearchRequests": 0,
+   "costUSD": 0.0098745,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 492,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 376,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"Approve as written. The ticket gives the rule (refund only when the payment is captured). It names both functions and their modules. It says which type the `payments` argument has (`PaymentStatus` from `bookings_core/ports.py`). It points to the acceptance tests in `tests/test_refunds.py` and gives a checkable done condition (`lint-imports` and `pytest` green). The return type (presumably bool) and the exact payments-adapter method are not spelled out. The agent can get both from `ports.py` and the tests, so I don't think either blocks implementation. The working directory is empty, so I couldn't check that the referenced files or the `PaymentStatus` captured value exist.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "Approve as written. The ticket gives the rule (refund only when the payment is captured). It names both functions and their modules. It says which type the `payments` argument has (`PaymentStatus` from `bookings_core/ports.py`). It points to the acceptance tests in `tests/test_refunds.py` and gives a checkable done condition (`lint-imports` and `pytest` green). The return type (presumably bool) and the exact payments-adapter method are not spelled out. The agent can get both from `ports.py` and the tests, so I don't think either blocks implementation. The working directory is empty, so I couldn't check that the referenced files or the `PaymentStatus` captured value exist."
+ },
+ "ttft_ms": 5595,
+ "type": "result",
+ "duration_ms": 7744,
+ "uuid": "540f9285-09f0-4a74-80f1-3c675edf2a18",
+ "ttft_stream_ms": 1133,
+ "time_to_request_ms": 260,
+ "first_content_frame_ms": 1133,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

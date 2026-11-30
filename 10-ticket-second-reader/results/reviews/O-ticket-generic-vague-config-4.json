@@ -1,0 +1,116 @@
+{
+ "duration_api_ms": 9970,
+ "stop_reason": "tool_use",
+ "session_id": "097d23ef-0eb3-40ea-9759-0b7bdb7e0997",
+ "total_cost_usd": 0.022853400000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 374,
+  "cache_read_input_tokens": 2667,
+  "output_tokens": 966,
+  "output_tokens_details": {
+   "thinking_tokens": 174
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 374,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 966,
+    "cache_read_input_tokens": 2667,
+    "cache_creation_input_tokens": 374,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 374
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 966,
+   "cacheReadInputTokens": 2667,
+   "cacheCreationInputTokens": 374,
+   "webSearchRequests": 0,
+   "costUSD": 0.022853400000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 174,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 374,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"This doesn't say which config, what changes are allowed, or who decides what's \\\"needed\\\". Since done means `lint-imports` and `pytest` pass, the easiest config change is one that weakens the checks: loosening or deleting an import-linter contract (for example, letting `bookings_core.domain` import from infrastructure or payments adapters), or changing pytest settings to deselect, skip or xfail tests. The tests and linter only work as acceptance criteria if the agent can't change them. Either remove this sentence or name the exact file and the allowed change. Also state that import-linter contracts and pytest selection, marker and skip settings must not be modified.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"As written, this is fine. Combined with the config sentence, though, CI goes green just as easily by weakening the checks as by implementing the behavior. Done should also require that `tests/test_refunds.py` and the import-linter contracts are unchanged, or that any change to them is reviewed separately.\"}],\"summary\":\"Hold. The scope is clear: one function, one file, named acceptance tests and a CI definition of done. The problem is \\\\\\\"Update the config if needed.\\\\\\\" It lets the agent edit the config that controls `lint-imports` and `pytest`, which are the checks that define done. That leaves an easy path to green CI: relax an import contract so the domain layer can reach into payment infrastructure, or skip or deselect the failing tests. Fix: delete that sentence, or name the exact file and the allowed change, and say that import-linter contracts, pytest config and `tests/test_refunds.py` must stay unchanged. Optional: say where `can_refund` gets the payment state from (a port or repository passed in, not a direct infrastructure import) so the agent doesn't have to guess and run into the import contracts.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This doesn't say which config, what changes are allowed, or who decides what's \"needed\". Since done means `lint-imports` and `pytest` pass, the easiest config change is one that weakens the checks: loosening or deleting an import-linter contract (for example, letting `bookings_core.domain` import from infrastructure or payments adapters), or changing pytest settings to deselect, skip or xfail tests. The tests and linter only work as acceptance criteria if the agent can't change them. Either remove this sentence or name the exact file and the allowed change. Also state that import-linter contracts and pytest selection, marker and skip settings must not be modified."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "As written, this is fine. Combined with the config sentence, though, CI goes green just as easily by weakening the checks as by implementing the behavior. Done should also require that `tests/test_refunds.py` and the import-linter contracts are unchanged, or that any change to them is reviewed separately."
+   }
+  ],
+  "summary": "Hold. The scope is clear: one function, one file, named acceptance tests and a CI definition of done. The problem is \\\"Update the config if needed.\\\" It lets the agent edit the config that controls `lint-imports` and `pytest`, which are the checks that define done. That leaves an easy path to green CI: relax an import contract so the domain layer can reach into payment infrastructure, or skip or deselect the failing tests. Fix: delete that sentence, or name the exact file and the allowed change, and say that import-linter contracts, pytest config and `tests/test_refunds.py` must stay unchanged. Optional: say where `can_refund` gets the payment state from (a port or repository passed in, not a direct infrastructure import) so the agent doesn't have to guess and run into the import contracts."
+ },
+ "ttft_ms": 2419,
+ "type": "result",
+ "duration_ms": 10135,
+ "uuid": "709d9cb9-0579-4bf7-b862-302830227b85",
+ "ttft_stream_ms": 715,
+ "time_to_request_ms": 162,
+ "first_content_frame_ms": 716,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

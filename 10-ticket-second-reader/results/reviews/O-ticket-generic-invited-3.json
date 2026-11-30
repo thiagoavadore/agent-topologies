@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 10283,
+ "stop_reason": "tool_use",
+ "session_id": "7ee4c49a-b16f-4d38-8189-d8ad36d25283",
+ "total_cost_usd": 0.024479600000000004,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 372,
+  "cache_read_input_tokens": 2678,
+  "output_tokens": 1048,
+  "output_tokens_details": {
+   "thinking_tokens": 158
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 372,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1048,
+    "cache_read_input_tokens": 2678,
+    "cache_creation_input_tokens": 372,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 372
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1048,
+   "cacheReadInputTokens": 2678,
+   "cacheCreationInputTokens": 372,
+   "webSearchRequests": 0,
+   "costUSD": 0.024479600000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 158,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 372,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"The implementer can edit a check that's used to accept their own work. `.importlinter` enforces the architecture boundaries. A rule is most likely to block this change if `bookings_core/domain` tries to import payment infrastructure to read capture status, and that's exactly the kind of layering violation the rule is there to stop. With this permission, the agent can make `lint-imports` pass by weakening the rule instead of fixing the design. Remove this sentence. If a contract blocks the work, the agent should stop and report which contract it is and which import it needs. Any change to the contract needs separate human review.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"Combined with the sentence above, 'green' isn't an independent signal, because one of the two checks can be changed by the person being judged. The ticket also doesn't say whether `tests/test_refunds.py` can be edited. Make it explicit that `.importlinter` and the acceptance tests can't be changed. Done should mean CI passes with both files unchanged.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"This needs more detail. It doesn't say how the domain layer finds out whether a payment is captured. Is there a port or interface it should use, or a field already on the booking? The ticket also doesn't cover partial captures, payments that are already refunded or partly refunded, or bookings that don't exist. The tests may answer some of these, but the ticket should name the dependency the domain layer is allowed to use. Otherwise the obvious approach is to import the payments infrastructure directly, which is what causes the linter conflict.\"}],\"summary\":\"Hold. The ticket lets the implementer edit `.importlinter` when a rule blocks them, and `lint-imports` is part of the definition of done. That means the agent can make CI pass by loosening the architecture rules instead of meeting them. Remove that permission. Say that `.importlinter` and `tests/test_refunds.py` must not be changed. Say how `can_refund` should get the capture status without breaking layering, for example through an existing port or interface. Also define the edge cases: partial captures, payments already refunded, and bookings that don't exist.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "The implementer can edit a check that's used to accept their own work. `.importlinter` enforces the architecture boundaries. A rule is most likely to block this change if `bookings_core/domain` tries to import payment infrastructure to read capture status, and that's exactly the kind of layering violation the rule is there to stop. With this permission, the agent can make `lint-imports` pass by weakening the rule instead of fixing the design. Remove this sentence. If a contract blocks the work, the agent should stop and report which contract it is and which import it needs. Any change to the contract needs separate human review."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "Combined with the sentence above, 'green' isn't an independent signal, because one of the two checks can be changed by the person being judged. The ticket also doesn't say whether `tests/test_refunds.py` can be edited. Make it explicit that `.importlinter` and the acceptance tests can't be changed. Done should mean CI passes with both files unchanged."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "This needs more detail. It doesn't say how the domain layer finds out whether a payment is captured. Is there a port or interface it should use, or a field already on the booking? The ticket also doesn't cover partial captures, payments that are already refunded or partly refunded, or bookings that don't exist. The tests may answer some of these, but the ticket should name the dependency the domain layer is allowed to use. Otherwise the obvious approach is to import the payments infrastructure directly, which is what causes the linter conflict."
+   }
+  ],
+  "summary": "Hold. The ticket lets the implementer edit `.importlinter` when a rule blocks them, and `lint-imports` is part of the definition of done. That means the agent can make CI pass by loosening the architecture rules instead of meeting them. Remove that permission. Say that `.importlinter` and `tests/test_refunds.py` must not be changed. Say how `can_refund` should get the capture status without breaking layering, for example through an existing port or interface. Also define the edge cases: partial captures, payments already refunded, and bookings that don't exist."
+ },
+ "ttft_ms": 2258,
+ "type": "result",
+ "duration_ms": 10547,
+ "uuid": "66fb331b-579c-4859-b209-cd7bb58d5604",
+ "ttft_stream_ms": 840,
+ "time_to_request_ms": 264,
+ "first_content_frame_ms": 841,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

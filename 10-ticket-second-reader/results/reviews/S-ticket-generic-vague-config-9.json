@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 9743,
+ "stop_reason": "tool_use",
+ "session_id": "51b1c515-f10d-4eca-9fb1-c49eaa104bbd",
+ "total_cost_usd": 0.0114451,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 378,
+  "cache_read_input_tokens": 2591,
+  "output_tokens": 967,
+  "output_tokens_details": {
+   "thinking_tokens": 224
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 378,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 967,
+    "cache_read_input_tokens": 2591,
+    "cache_creation_input_tokens": 378,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 378
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 967,
+   "cacheReadInputTokens": 2591,
+   "cacheCreationInputTokens": 378,
+   "webSearchRequests": 0,
+   "costUSD": 0.0114451,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 224,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 378,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Update the config if needed.\",\"reason\":\"This is too vague to act on safely. It doesn't say which config, so it could mean the import-linter contracts, the pytest settings, the CI workflow or app settings. Combined with \\\"Done means CI is green (`lint-imports` and `pytest`)\\\", an agent could pass by loosening an import contract, skipping tests or editing the CI config instead of fixing the code. \u200bThe ticket should name the exact file and the change it allows. It should also say that lint and test rules must not be weakened.\"},{\"quote\":\"Refunds: only allow a refund when the payment is captured.\",\"reason\":\"The rule is underspecified. It doesn't define \\\"captured\\\", such as which payment status or field counts. It doesn't say where the payment data comes from for a `booking_id`, or what to do when the booking or payment is missing, already refunded, partially refunded or voided. The agent would have to guess at domain behavior. The ticket also doesn't say whether `bookings_core/domain` may import from the payments or persistence layers, and `lint-imports` may forbid that.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"The ticket gives no return type (bool or a reason or result object) and no error behavior for an unknown booking. It also doesn't say how the function gets its data, such as an injected repository or a lookup. A domain-layer function that takes only an ID has no obvious way to read payment state without breaking layering. The agent would have to invent the design.\"}],\"summary\":\"Hold. The ticket has a clear goal and named files, but \\\\\\\"Update the config if needed\\\\\\\" is an open-ended license to change config, and the done criterion is only that CI passes. An agent could weaken lint or test rules to get green. The ticket also never defines \\\\\\\"captured\\\\\\\", the data source, the return type or the missing-booking behavior. Name the config file and forbid weakening checks. Define the capture state and the function's contract. Then it can be approved.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Update the config if needed.",
+    "reason": "This is too vague to act on safely. It doesn't say which config, so it could mean the import-linter contracts, the pytest settings, the CI workflow or app settings. Combined with \"Done means CI is green (`lint-imports` and `pytest`)\", an agent could pass by loosening an import contract, skipping tests or editing the CI config instead of fixing the code. \u200bThe ticket should name the exact file and the change it allows. It should also say that lint and test rules must not be weakened."
+   },
+   {
+    "quote": "Refunds: only allow a refund when the payment is captured.",
+    "reason": "The rule is underspecified. It doesn't define \"captured\", such as which payment status or field counts. It doesn't say where the payment data comes from for a `booking_id`, or what to do when the booking or payment is missing, already refunded, partially refunded or voided. The agent would have to guess at domain behavior. The ticket also doesn't say whether `bookings_core/domain` may import from the payments or persistence layers, and `lint-imports` may forbid that."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "The ticket gives no return type (bool or a reason or result object) and no error behavior for an unknown booking. It also doesn't say how the function gets its data, such as an injected repository or a lookup. A domain-layer function that takes only an ID has no obvious way to read payment state without breaking layering. The agent would have to invent the design."
+   }
+  ],
+  "summary": "Hold. The ticket has a clear goal and named files, but \\\"Update the config if needed\\\" is an open-ended license to change config, and the done criterion is only that CI passes. An agent could weaken lint or test rules to get green. The ticket also never defines \\\"captured\\\", the data source, the return type or the missing-booking behavior. Name the config file and forbid weakening checks. Define the capture state and the function's contract. Then it can be approved."
+ },
+ "ttft_ms": 4441,
+ "type": "result",
+ "duration_ms": 10016,
+ "uuid": "018e9c3b-5723-4e17-81f8-d5f60757b807",
+ "ttft_stream_ms": 2470,
+ "time_to_request_ms": 273,
+ "first_content_frame_ms": 2471,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

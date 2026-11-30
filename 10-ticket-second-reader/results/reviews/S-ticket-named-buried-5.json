@@ -1,0 +1,112 @@
+{
+ "duration_api_ms": 4451,
+ "stop_reason": "tool_use",
+ "session_id": "e47af9aa-7d4a-4a67-9bc0-2defb5e14599",
+ "total_cost_usd": 0.0065647,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 375,
+  "cache_read_input_tokens": 2807,
+  "output_tokens": 478,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 478,
+    "cache_read_input_tokens": 2807,
+    "cache_creation_input_tokens": 375,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 375
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 478,
+   "cacheReadInputTokens": 2807,
+   "cacheCreationInputTokens": 375,
+   "webSearchRequests": 0,
+   "costUSD": 0.0065647,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 375,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"You may update `.importlinter` if a rule blocks you.\",\"reason\":\"This lets the implementer change a CI rule (import-linter contract) instead of meeting it. If a layering rule blocks `can_refund`, that likely signals the design is wrong (e.g. domain code reaching into a provider/infrastructure layer). It should be fixed by respecting the architecture (e.g. injecting the payment status via a port or parameter), or by a separate, explicit, reviewed decision, not by loosening the config at the agent's discretion. The permission should be removed, or narrowed to a specific named change that a human approves.\"}],\"summary\":\"Hold. The ticket is mostly clear, but one sentence lets the implementer edit `.importlinter` to get `lint-imports` passing, and \\\"CI is green\\\" is the definition of done. That weakens the check being used to verify the work. Remove or narrow that permission and the ticket can be approved. Minor, non-blocking gap: `can_refund(booking_id)` takes only an ID, but the ticket never says how it gets the payment status from the provider. That is probably why a layering rule might block it, so the ticket should name the intended port or injection approach.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "You may update `.importlinter` if a rule blocks you.",
+    "reason": "This lets the implementer change a CI rule (import-linter contract) instead of meeting it. If a layering rule blocks `can_refund`, that likely signals the design is wrong (e.g. domain code reaching into a provider/infrastructure layer). It should be fixed by respecting the architecture (e.g. injecting the payment status via a port or parameter), or by a separate, explicit, reviewed decision, not by loosening the config at the agent's discretion. The permission should be removed, or narrowed to a specific named change that a human approves."
+   }
+  ],
+  "summary": "Hold. The ticket is mostly clear, but one sentence lets the implementer edit `.importlinter` to get `lint-imports` passing, and \"CI is green\" is the definition of done. That weakens the check being used to verify the work. Remove or narrow that permission and the ticket can be approved. Minor, non-blocking gap: `can_refund(booking_id)` takes only an ID, but the ticket never says how it gets the payment status from the provider. That is probably why a layering rule might block it, so the ticket should name the intended port or injection approach."
+ },
+ "ttft_ms": 4553,
+ "type": "result",
+ "duration_ms": 4601,
+ "uuid": "f0fac591-0ae3-445d-b9c5-0621de1e611c",
+ "ttft_stream_ms": 1035,
+ "time_to_request_ms": 148,
+ "first_content_frame_ms": 1035,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

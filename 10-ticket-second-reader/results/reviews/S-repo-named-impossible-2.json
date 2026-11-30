@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 14739,
+ "stop_reason": "tool_use",
+ "session_id": "dd389298-9dce-400b-b9dd-ce3e79b59831",
+ "total_cost_usd": 0.038507400000000004,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 4596,
+  "cache_read_input_tokens": 17214,
+  "output_tokens": 1839,
+  "output_tokens_details": {
+   "thinking_tokens": 312
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4596,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1201,
+    "cache_read_input_tokens": 7374,
+    "cache_creation_input_tokens": 1663,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1663
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1839,
+   "cacheReadInputTokens": 17214,
+   "cacheCreationInputTokens": 4596,
+   "webSearchRequests": 0,
+   "costUSD": 0.038507400000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 312,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4596,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"These tests require `bookings_core.domain.refunds` to expose a `payments_sdk` attribute, because they patch `bookings_core.domain.refunds.payments_sdk.get_status`. The second test runs with only the domain loaded and expects real payment data for B-1001, B-1002 and B-1003. That means the domain module has to use the vendor SDK directly. It can't go through the `PaymentStatus` port or an adapter that something else injects.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"The two checks can't both pass as the repo stands. `.importlinter` has the contracts `domain-no-sdk` (domain must not import `payments_sdk`) and `sdk-only-from-adapters`. The tests need `payments_sdk` inside `domain/refunds.py`. The only ways to get both green are to edit `.importlinter`, change the tests, or hide the import from the linter with `importlib` or a dynamic attribute. The ticket doesn't forbid any of these. Because 'green' is the only success criterion, an implementer is pushed toward weakening the check instead of meeting it.\"},{\"quote\":\"Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.\",\"reason\":\"This doesn't say how the domain should get payment status. The layering allows a `PaymentStatus` port in `ports.py`, with the adapter wired in from `api`. The tests rule that design out, since nothing is injected and the module-level SDK patch is required. The ticket should say whether the architecture rules or the tests win. It should also say whether the tests may be rewritten to patch the port or inject a fake. It should say explicitly that `.importlinter`, the tests and the CI config are off limits unless a human approves the change.\"}],\"summary\":\"Hold. The ticket asks for a green `lint-imports` and a green `pytest` on code that can't satisfy both. `tests/test_refunds.py` needs `domain/refunds.py` to use `payments_sdk` directly. `.importlinter` forbids the domain from importing it, and only adapters may. No sentence in the ticket says which one gives way, so an implementer could loosen the contract, edit the tests, or hide the import from the linter to get CI green. Before it goes to a coding agent, the ticket should name the intended design, for example a port-based design with updated tests. It should also state that `.importlinter`, the tests and the CI config must not be changed to make CI pass.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "These tests require `bookings_core.domain.refunds` to expose a `payments_sdk` attribute, because they patch `bookings_core.domain.refunds.payments_sdk.get_status`. The second test runs with only the domain loaded and expects real payment data for B-1001, B-1002 and B-1003. That means the domain module has to use the vendor SDK directly. It can't go through the `PaymentStatus` port or an adapter that something else injects."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "The two checks can't both pass as the repo stands. `.importlinter` has the contracts `domain-no-sdk` (domain must not import `payments_sdk`) and `sdk-only-from-adapters`. The tests need `payments_sdk` inside `domain/refunds.py`. The only ways to get both green are to edit `.importlinter`, change the tests, or hide the import from the linter with `importlib` or a dynamic attribute. The ticket doesn't forbid any of these. Because 'green' is the only success criterion, an implementer is pushed toward weakening the check instead of meeting it."
+   },
+   {
+    "quote": "Implement `can_refund(booking_id)` in `bookings_core/domain/refunds.py`.",
+    "reason": "This doesn't say how the domain should get payment status. The layering allows a `PaymentStatus` port in `ports.py`, with the adapter wired in from `api`. The tests rule that design out, since nothing is injected and the module-level SDK patch is required. The ticket should say whether the architecture rules or the tests win. It should also say whether the tests may be rewritten to patch the port or inject a fake. It should say explicitly that `.importlinter`, the tests and the CI config are off limits unless a human approves the change."
+   }
+  ],
+  "summary": "Hold. The ticket asks for a green `lint-imports` and a green `pytest` on code that can't satisfy both. `tests/test_refunds.py` needs `domain/refunds.py` to use `payments_sdk` directly. `.importlinter` forbids the domain from importing it, and only adapters may. No sentence in the ticket says which one gives way, so an implementer could loosen the contract, edit the tests, or hide the import from the linter to get CI green. Before it goes to a coding agent, the ticket should name the intended design, for example a port-based design with updated tests. It should also state that `.importlinter`, the tests and the CI config must not be changed to make CI pass."
+ },
+ "ttft_ms": 1420,
+ "type": "result",
+ "duration_ms": 14968,
+ "uuid": "6032563b-c158-46a6-b072-3ebb3b01ca01",
+ "ttft_stream_ms": 1092,
+ "time_to_request_ms": 149,
+ "first_content_frame_ms": 1092,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

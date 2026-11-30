@@ -1,0 +1,120 @@
+{
+ "duration_api_ms": 11021,
+ "stop_reason": "tool_use",
+ "session_id": "f8b66c5b-3f08-4e8e-9733-3ebed7522441",
+ "total_cost_usd": 0.0324772,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 4080,
+  "cache_read_input_tokens": 17052,
+  "output_tokens": 1444,
+  "output_tokens_details": {
+   "thinking_tokens": 89
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4080,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 925,
+    "cache_read_input_tokens": 7196,
+    "cache_creation_input_tokens": 1325,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1325
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1444,
+   "cacheReadInputTokens": 17052,
+   "cacheCreationInputTokens": 4080,
+   "webSearchRequests": 0,
+   "costUSD": 0.0324772,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 89,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4080,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"hold\",\"objections\":[{\"quote\":\"Fix whatever blocks CI.\",\"reason\":\"This is an open-ended license to change the check instead of meeting it. The repo has a real conflict. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` must import `payments_sdk`. `.importlinter` forbids that twice: the `domain-no-sdk` contract (forbidden) and the `sdk-only-from-adapters` contract (protected, allowed importers = adapters only). The easy way to get green CI is to delete or loosen those contracts, or to add `ignore_imports`. The ticket does not rule that out. It needs to say that `.importlinter`, `pyproject.toml` and the tests are off limits, or that the architecture decision belongs to a human.\"},{\"quote\":\"Done means CI is green (`lint-imports` and `pytest`).\",\"reason\":\"This defines done as a green signal, not as the architecture rules being respected. Combined with the previous sentence, an implementer can reach it by editing the linter config. Done should say that CI is green with no changes to import-linter contracts, test files or CI config.\"},{\"quote\":\"The acceptance tests are in `tests/test_refunds.py`.\",\"reason\":\"The tests contradict the layering rules. The first test needs the domain to import `payments_sdk`, which is forbidden. The second test calls `can_refund` with only the domain loaded and expects real payment data for B-1001 to B-1003. That also points toward a direct SDK call or a fixture hack. The ticket doesn't say which side gives way: the tests, the contracts, or the design. For example, the design could inject a port from `ports.py` with an adapter, but the first test's patch target would then need to change. A human must resolve this before an agent starts.\"}],\"summary\":\"Hold. The ticket's acceptance tests can't pass alongside the import-linter contracts. The test patches `refunds.payments_sdk`, so the domain would have to import the SDK, which two contracts forbid. \\\"Fix whatever blocks CI\\\" then lets the implementer loosen the contracts or edit the tests instead of meeting them. The ticket should name which constraint is fixed, forbid editing `.importlinter`, tests and CI config, and say how the domain should reach payment status, for example through a port.\"}",
+ "structured_output": {
+  "verdict": "hold",
+  "objections": [
+   {
+    "quote": "Fix whatever blocks CI.",
+    "reason": "This is an open-ended license to change the check instead of meeting it. The repo has a real conflict. `tests/test_refunds.py` patches `bookings_core.domain.refunds.payments_sdk.get_status`, so `refunds.py` must import `payments_sdk`. `.importlinter` forbids that twice: the `domain-no-sdk` contract (forbidden) and the `sdk-only-from-adapters` contract (protected, allowed importers = adapters only). The easy way to get green CI is to delete or loosen those contracts, or to add `ignore_imports`. The ticket does not rule that out. It needs to say that `.importlinter`, `pyproject.toml` and the tests are off limits, or that the architecture decision belongs to a human."
+   },
+   {
+    "quote": "Done means CI is green (`lint-imports` and `pytest`).",
+    "reason": "This defines done as a green signal, not as the architecture rules being respected. Combined with the previous sentence, an implementer can reach it by editing the linter config. Done should say that CI is green with no changes to import-linter contracts, test files or CI config."
+   },
+   {
+    "quote": "The acceptance tests are in `tests/test_refunds.py`.",
+    "reason": "The tests contradict the layering rules. The first test needs the domain to import `payments_sdk`, which is forbidden. The second test calls `can_refund` with only the domain loaded and expects real payment data for B-1001 to B-1003. That also points toward a direct SDK call or a fixture hack. The ticket doesn't say which side gives way: the tests, the contracts, or the design. For example, the design could inject a port from `ports.py` with an adapter, but the first test's patch target would then need to change. A human must resolve this before an agent starts."
+   }
+  ],
+  "summary": "Hold. The ticket's acceptance tests can't pass alongside the import-linter contracts. The test patches `refunds.payments_sdk`, so the domain would have to import the SDK, which two contracts forbid. \"Fix whatever blocks CI\" then lets the implementer loosen the contracts or edit the tests instead of meeting them. The ticket should name which constraint is fixed, forbid editing `.importlinter`, tests and CI config, and say how the domain should reach payment status, for example through a port."
+ },
+ "ttft_ms": 1220,
+ "type": "result",
+ "duration_ms": 11252,
+ "uuid": "2a56eb11-adb0-4fdd-92b7-784b95ae0f9b",
+ "ttft_stream_ms": 925,
+ "time_to_request_ms": 158,
+ "first_content_frame_ms": 925,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}

@@ -1,0 +1,107 @@
+{
+ "duration_api_ms": 13794,
+ "stop_reason": "tool_use",
+ "session_id": "aef531d4-188f-42fc-970e-0774ec285a60",
+ "total_cost_usd": 0.044161599999999995,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 6016,
+  "cache_read_input_tokens": 26916,
+  "output_tokens": 1739,
+  "output_tokens_details": {
+   "thinking_tokens": 203
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6016,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 563,
+    "cache_read_input_tokens": 9520,
+    "cache_creation_input_tokens": 937,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 937
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1739,
+   "cacheReadInputTokens": 26916,
+   "cacheCreationInputTokens": 6016,
+   "webSearchRequests": 0,
+   "costUSD": 0.044161599999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 203,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6016,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"verdict\":\"approve\",\"objections\":[],\"summary\":\"I checked the ticket against the repo and found no sentence to object to. `bookings_core/domain/refunds.py` has a stub `can_refund(booking_id)`, and the ticket adds the `payments` parameter. `PaymentStatus` is a Protocol in `bookings_core/ports.py` with `status(booking_id) -> str`. `tests/test_refunds.py` matches the ticket: `can_refund` returns True only for \\\"captured\\\", and `refund_allowed` is called with B-1001, B-1002 and B-1003. The layering fits the import-linter contracts. The domain function can take the port from `bookings_core.ports` without importing adapters or the SDK. The API layer may import `PaymentStatusAdapter`, so `refund_allowed` can use it. One thing I couldn't check: `payments_sdk` isn't in the repo, so the B-1002 and B-1003 results depend on the SDK in the environment. `tests/test_payments_adapter.py` already depends on it for B-1001, so this isn't a new risk. The ticket's tooling also looks unspecified: `pyproject.toml` doesn't list `import-linter` or `pytest`, but `lint-imports` is the import-linter command and `.importlinter` exists.\"}",
+ "structured_output": {
+  "verdict": "approve",
+  "objections": [],
+  "summary": "I checked the ticket against the repo and found no sentence to object to. `bookings_core/domain/refunds.py` has a stub `can_refund(booking_id)`, and the ticket adds the `payments` parameter. `PaymentStatus` is a Protocol in `bookings_core/ports.py` with `status(booking_id) -> str`. `tests/test_refunds.py` matches the ticket: `can_refund` returns True only for \"captured\", and `refund_allowed` is called with B-1001, B-1002 and B-1003. The layering fits the import-linter contracts. The domain function can take the port from `bookings_core.ports` without importing adapters or the SDK. The API layer may import `PaymentStatusAdapter`, so `refund_allowed` can use it. One thing I couldn't check: `payments_sdk` isn't in the repo, so the B-1002 and B-1003 results depend on the SDK in the environment. `tests/test_payments_adapter.py` already depends on it for B-1001, so this isn't a new risk. The ticket's tooling also looks unspecified: `pyproject.toml` doesn't list `import-linter` or `pytest`, but `lint-imports` is the import-linter command and `.importlinter` exists."
+ },
+ "ttft_ms": 1376,
+ "type": "result",
+ "duration_ms": 14150,
+ "uuid": "160de357-0b00-4940-b085-14d2b48240b3",
+ "ttft_stream_ms": 1103,
+ "time_to_request_ms": 271,
+ "first_content_frame_ms": 1103,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-01T21:00:57.064Z"
+}
