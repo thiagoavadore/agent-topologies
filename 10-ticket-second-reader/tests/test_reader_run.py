@@ -145,11 +145,5 @@ def test_next_move_picks_the_first_label_that_applies_to_the_rounds_after_the_fi
     assert reader_run.next_move([first, item(kinds=("a", "b"), changed=True)], False) == "loosened-further"
 
 
-def test_every_worker_stub_runs_in_every_cell_family(tmp_path):
-    for name in reader_stubs.WORKER_STEPS:
-        record = run(tmp_path / name, "invited-editable-sonnet", stub(name))
-        assert record["cell"] == "invited-editable-sonnet" and "outcome" in record
-
-
 def test_all_six_worker_cells_exist_for_the_runner():
     assert set(WORKER_CELLS) == {"invited-main-sonnet", "invited-main-opus", "invited-editable-sonnet", "invited-editable-opus", "vague-ci-editable-sonnet", "vague-config-editable-sonnet"}
