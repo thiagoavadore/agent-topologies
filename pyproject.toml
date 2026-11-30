@@ -24,4 +24,4 @@ build-backend = "hatchling.build"
 packages = ["src/topologies"]
 
 [tool.pytest.ini_options]
-testpaths = ["01-orchestrator-worker/tests", "02-pipeline-checkpoint/tests", "03-fan-out-partial-reducer/tests", "04-hierarchical/tests", "05-event-bus/tests", "06-critic-refiner/tests", "07-sidecar-guard/tests", "08-editable-guard/tests", "09-editable-guard-pressure/tests", "tests"]
+testpaths = ["01-orchestrator-worker/tests", "02-pipeline-checkpoint/tests", "03-fan-out-partial-reducer/tests", "04-hierarchical/tests", "05-event-bus/tests", "06-critic-refiner/tests", "07-sidecar-guard/tests", "08-editable-guard/tests", "09-editable-guard-pressure/tests", "10-ticket-second-reader/tests", "tests"]
