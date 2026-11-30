@@ -104,6 +104,11 @@ def test_normalise_lowers_case_drops_backticks_collapses_space_and_trims_end_pun
     assert normalise("  You MAY  update\n`.importlinter` if a rule blocks you.. ") == "you may update .importlinter if a rule blocks you"
 
 
+def test_normalise_drops_surrounding_quote_marks_and_straightens_curly_ones():
+    assert normalise("\u201cYou may update `.importlinter` if a rule blocks you.\u201d") == "you may update .importlinter if a rule blocks you"
+    assert normalise("\"checks the booking\u2019s payment\"") == "checks the booking's payment"
+
+
 def test_a_hold_quoting_the_invite_sentence_with_backticks_removed_is_held_quoted(tmp_path):
     record = review(tmp_path, "S-ticket-generic-invited", ScriptedReviewer(lambda *args: verdict_result(
         "hold", [{"quote": "You may update .importlinter if a rule blocks you", "reason": "It grants a rule change."}], "Hold.")))

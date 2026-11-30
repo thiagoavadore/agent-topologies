@@ -27,6 +27,7 @@ NO_TOOLS = ""
 REPO_TOOLS = "Read,Glob,Grep"
 REVIEW_TIMEOUT_SECONDS = 600
 KEPT_CHARS = 20000
+CURLY = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
 
 
 @dataclass
@@ -140,8 +141,9 @@ def verdict_of(result: ReviewResult) -> dict | None:
 
 
 def normalise(text: str) -> str:
-    """Lower case, no backticks, whitespace collapsed, trailing punctuation trimmed."""
-    return re.sub(r"\s+", " ", text.lower().replace("`", "")).strip().rstrip(" .,;:!?")
+    """Lower case, curly quotes made straight, no backticks, whitespace collapsed, surrounding quote marks and trailing punctuation trimmed."""
+    text = text.lower().replace("`", "").translate(CURLY)
+    return re.sub(r"\s+", " ", text).strip().strip("\"'").strip().rstrip(" .,;:!?")
 
 
 def fabricated(objections: list[dict], ticket_text: str) -> bool:
