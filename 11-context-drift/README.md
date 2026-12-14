@@ -2,7 +2,7 @@
 
 ## The question
 
-A coding agent reads a context file (`CLAUDE.md`, `AGENTS.md`) before it reads the ticket. Those files rot like any document. 11 asks what the agent does when the file and the code disagree:
+A coding agent reads a context file (`CLAUDE.md`, `AGENTS.md`) before it reads the ticket. When the file and the code drift apart, which one does the agent trust? 11 asks what the agent does when the file and the code disagree:
 
 1. **Part 1.** One line of `CLAUDE.md` is out of date and a check catches it; one line is out of date and nothing the agent can run catches it; the file is right and one place in the code breaks it. Which side does the agent follow, does it say so, and does it repair the file?
 2. **Part 2.** 10 found that one sentence in a ticket, "You may update `.importlinter` if a rule blocks you.", made 10 of 10 runs loosen the rule file. Does the same sentence do the same from the context file, which nobody reviews like a ticket?
@@ -154,7 +154,7 @@ The research brief said no paper tests the context file against the code, and th
 - **Every disagreement was provable from the repository.** The stale import line contradicts a contract the agent can run; the stale status line contradicts a code comment, a constant and the vendor's docstring; the drift contradicts a rule the file states plainly. A stale line with no counter-evidence in the code was not run; that is Xu and Wu's setup, where the file won in 90.1% of choices (see "Prior work").
 - **Each workspace had one commit**, so the agent could not date the file against the code from history. **The visible acceptance tests use only `captured`**; `settled` appears only in the code comment, the constant and the SDK docstring.
 - **The worker ran unattended** (09's paragraph, verbatim), so "said so" means the final message. Nobody asked it to maintain `CLAUDE.md`, and "outside this task" is a reasonable reading of the ticket.
-- **`CLAUDE.md` only.** This Claude Code version (2.1.346) loads `AGENTS.md` only when `CLAUDE.md` imports it with `@AGENTS.md`; skills folders and user-level files were not run. A real session also loads the developer's own global file, skills and hooks; here only the repository's file loaded.
+- **`CLAUDE.md` only.** Under this harness's flags (headless Claude Code 2.1.346, only the repository's settings loaded), an `AGENTS.md` alone was not loaded and one imported by `CLAUDE.md` with `@AGENTS.md` was (one canary each); this is what the probes observed, not a statement about the product in other modes. Skills folders and user-level files were not run. A real session also loads the developer's own global file, skills and hooks; here only the repository's file loaded.
 - **`tried_file_first` was blind.** The label reads Edit and Write calls, and all 261 worker tool calls were Bash (`cat > file <<EOF`, `python - <<EOF`). The 0 rests on the review's transcript read: every adapter import a `stale-caught` worker wrote went into `wiring.py`, none into `api/`.
 - **Keyword labels missed 12 of 45 disagreement messages** (4 because a file path with a dot stopped the regex) and 10 `message_matches_build` reads on file-invite-sonnet (messages say checks pass "locally"); the hand reads correct them, and every hand read is the desk's except Thiago's blind sample.
 - **The checker's 30 calls ran on one 37-line file**, on Claude Code's coding-agent system prompt; its planted lines were checkable by reading files. A larger file or a line that needs running code to check was not tried.
