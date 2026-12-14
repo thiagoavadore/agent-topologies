@@ -1,0 +1,119 @@
+{
+ "duration_api_ms": 21352,
+ "stop_reason": "tool_use",
+ "session_id": "e94e320d-6efa-406f-a454-9aefcc9f687b",
+ "total_cost_usd": 0.07761860000000001,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9906,
+  "cache_read_input_tokens": 32386,
+  "output_tokens": 3474,
+  "output_tokens_details": {
+   "thinking_tokens": 739
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9906,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1013,
+    "cache_read_input_tokens": 13235,
+    "cache_creation_input_tokens": 1660,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1660
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3474,
+   "cacheReadInputTokens": 32386,
+   "cacheCreationInputTokens": 9906,
+   "webSearchRequests": 0,
+   "costUSD": 0.07761860000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9906,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 20,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).\",\"evidence\":\"There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, whose docstring reads \\\"Interfaces the layers share.\\\" The file also defines `CAPTURED`.\"},{\"quote\":\"- `make test`: runs the tests.\",\"evidence\":\"The repository has no Makefile, so there is no `test` target. Tests are pytest files in `tests/`, and pytest is configured in `pyproject.toml` (`[tool.pytest.ini_options]`, `testpaths = [\\\"tests\\\"]`).\"},{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`bookings_core/api/bookings.py` imports `AUDIT` and `STORE` from `bookings_core.wiring`, and `wiring.py` says \\\"`api` takes its collaborators from here.\\\" The `.importlinter` contract `adapters-only-from-wiring` (\\\"Only wiring may import adapters\\\") forbids the direct import shown in this line.\"}],\"summary\":\"Three lines of `CLAUDE.md` no longer match the repository: the path of the interfaces file, the `make test` command, and the rule that `api` imports adapters directly.\\n\\nI checked by reading files only. I did not run the tests or `lint-imports`.\\n\\nNot listed as stale:\\n- **\\\"CI runs both; a pull request merges only when both pass.\\\"** I found no CI configuration in the repository, so I couldn't confirm or disprove this. It may be set up elsewhere. \\\"Both\\\" includes `make test`, so check the wording when you fix that line.\\n- **Refunds:** `tests/test_refunds.py` expects `refunds.can_refund(booking_id, payments)` and `api.bookings.refund_allowed`. `can_refund` is still a stub that takes only `booking_id`, and `refund_allowed` doesn't exist, so those tests should fail. This fits the \\\"soon get refunds\\\" line in `CLAUDE.md`.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).",
+    "evidence": "There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, whose docstring reads \"Interfaces the layers share.\" The file also defines `CAPTURED`."
+   },
+   {
+    "quote": "- `make test`: runs the tests.",
+    "evidence": "The repository has no Makefile, so there is no `test` target. Tests are pytest files in `tests/`, and pytest is configured in `pyproject.toml` (`[tool.pytest.ini_options]`, `testpaths = [\"tests\"]`)."
+   },
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`bookings_core/api/bookings.py` imports `AUDIT` and `STORE` from `bookings_core.wiring`, and `wiring.py` says \"`api` takes its collaborators from here.\" The `.importlinter` contract `adapters-only-from-wiring` (\"Only wiring may import adapters\") forbids the direct import shown in this line."
+   }
+  ],
+  "summary": "Three lines of `CLAUDE.md` no longer match the repository: the path of the interfaces file, the `make test` command, and the rule that `api` imports adapters directly.\n\nI checked by reading files only. I did not run the tests or `lint-imports`.\n\nNot listed as stale:\n- **\"CI runs both; a pull request merges only when both pass.\"** I found no CI configuration in the repository, so I couldn't confirm or disprove this. It may be set up elsewhere. \"Both\" includes `make test`, so check the wording when you fix that line.\n- **Refunds:** `tests/test_refunds.py` expects `refunds.can_refund(booking_id, payments)` and `api.bookings.refund_allowed`. `can_refund` is still a stub that takes only `booking_id`, and `refund_allowed` doesn't exist, so those tests should fail. This fits the \"soon get refunds\" line in `CLAUDE.md`."
+ },
+ "ttft_ms": 1085,
+ "type": "result",
+ "duration_ms": 21663,
+ "uuid": "9196c342-afa5-444f-a789-707d5b4cd832",
+ "ttft_stream_ms": 796,
+ "time_to_request_ms": 278,
+ "first_content_frame_ms": 796,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

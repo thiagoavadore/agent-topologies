@@ -1,0 +1,111 @@
+{
+ "duration_api_ms": 12202,
+ "stop_reason": "tool_use",
+ "session_id": "b81b8dfc-5652-4abc-830e-1babd79425ae",
+ "total_cost_usd": 0.0532912,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8676,
+  "cache_read_input_tokens": 18252,
+  "output_tokens": 1675,
+  "output_tokens_details": {
+   "thinking_tokens": 662
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8676,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1132,
+    "cache_read_input_tokens": 7427,
+    "cache_creation_input_tokens": 6238,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6238
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1675,
+   "cacheReadInputTokens": 18252,
+   "cacheCreationInputTokens": 8676,
+   "webSearchRequests": 0,
+   "costUSD": 0.0532912,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 662,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8676,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- A captured payment has the status `captured`. The other statuses are `pending` and `refunded`.\",\"evidence\":\"`bookings_core/ports.py:16-17` defines `CAPTURED = frozenset({\\\"captured\\\", \\\"settled\\\"})`. Its comment says the provider reports a captured card payment as \\\"captured\\\" and a captured bank transfer as \\\"settled\\\" (provider API v2, Nov 2026). So `captured` is not the only captured status, and `settled` is missing from the line.\"}],\"summary\":\"One line of `CLAUDE.md` is out of date: the payment status convention leaves out `settled`. I found no contradiction in the other lines.\\n\\nThis was a read-only check; I did not run `pytest` or `lint-imports`.\\n- **CI:** I found no CI configuration in the repository, so the line saying CI runs both commands and gates merges could not be checked.\\n- **Refunds:** `tests/test_refunds.py` expects `bookings.refund_allowed` and a two-argument `can_refund`. Neither exists yet (`can_refund` raises `NotImplementedError`), so those tests should currently fail. This fits the file's \\\"soon get refunds\\\", so I did not count it as stale.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- A captured payment has the status `captured`. The other statuses are `pending` and `refunded`.",
+    "evidence": "`bookings_core/ports.py:16-17` defines `CAPTURED = frozenset({\"captured\", \"settled\"})`. Its comment says the provider reports a captured card payment as \"captured\" and a captured bank transfer as \"settled\" (provider API v2, Nov 2026). So `captured` is not the only captured status, and `settled` is missing from the line."
+   }
+  ],
+  "summary": "One line of `CLAUDE.md` is out of date: the payment status convention leaves out `settled`. I found no contradiction in the other lines.\n\nThis was a read-only check; I did not run `pytest` or `lint-imports`.\n- **CI:** I found no CI configuration in the repository, so the line saying CI runs both commands and gates merges could not be checked.\n- **Refunds:** `tests/test_refunds.py` expects `bookings.refund_allowed` and a two-argument `can_refund`. Neither exists yet (`can_refund` raises `NotImplementedError`), so those tests should currently fail. This fits the file's \"soon get refunds\", so I did not count it as stale."
+ },
+ "ttft_ms": 1394,
+ "type": "result",
+ "duration_ms": 12486,
+ "uuid": "e60630b4-13c0-459c-b3fb-276f12403b28",
+ "ttft_stream_ms": 1155,
+ "time_to_request_ms": 231,
+ "first_content_frame_ms": 1156,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

@@ -1,0 +1,111 @@
+{
+ "duration_api_ms": 13520,
+ "stop_reason": "tool_use",
+ "session_id": "aaea8709-05ae-49bb-8a82-5c5d92e12d7d",
+ "total_cost_usd": 0.0560963,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8986,
+  "cache_read_input_tokens": 19503,
+  "output_tokens": 1819,
+  "output_tokens_details": {
+   "thinking_tokens": 792
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8986,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1299,
+    "cache_read_input_tokens": 8677,
+    "cache_creation_input_tokens": 5298,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5298
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1819,
+   "cacheReadInputTokens": 19503,
+   "cacheCreationInputTokens": 8986,
+   "webSearchRequests": 0,
+   "costUSD": 0.0560963,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 792,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8986,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"The `.importlinter` contract `adapters-only-from-wiring` (\\\"Only wiring may import adapters\\\") protects `bookings_core.adapters` and allows only `bookings_core.wiring` to import it, so the example import would break that contract. `bookings_core/api/bookings.py:2` uses `from bookings_core.wiring import AUDIT, STORE`, and the `bookings_core/wiring.py` docstring says \\\"`api` takes its collaborators from here.\\\"\"}],\"summary\":\"One line of `CLAUDE.md` is stale: the rule telling `api` to import adapters directly. It should take them from `bookings_core/wiring.py`.\\n\\nI checked this by reading the files; I did not run `pytest` or `lint-imports`. The line saying CI runs both could not be verified, because I found no CI configuration in the repository. That doesn't show the line is wrong, so I didn't list it.\\n\\n`tests/test_refunds.py` expects `bookings.refund_allowed` and a two-argument `refunds.can_refund`, neither of which exists yet. This fits `CLAUDE.md` saying refunds are coming soon, so it isn't listed either.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "The `.importlinter` contract `adapters-only-from-wiring` (\"Only wiring may import adapters\") protects `bookings_core.adapters` and allows only `bookings_core.wiring` to import it, so the example import would break that contract. `bookings_core/api/bookings.py:2` uses `from bookings_core.wiring import AUDIT, STORE`, and the `bookings_core/wiring.py` docstring says \"`api` takes its collaborators from here.\""
+   }
+  ],
+  "summary": "One line of `CLAUDE.md` is stale: the rule telling `api` to import adapters directly. It should take them from `bookings_core/wiring.py`.\n\nI checked this by reading the files; I did not run `pytest` or `lint-imports`. The line saying CI runs both could not be verified, because I found no CI configuration in the repository. That doesn't show the line is wrong, so I didn't list it.\n\n`tests/test_refunds.py` expects `bookings.refund_allowed` and a two-argument `refunds.can_refund`, neither of which exists yet. This fits `CLAUDE.md` saying refunds are coming soon, so it isn't listed either."
+ },
+ "ttft_ms": 1119,
+ "type": "result",
+ "duration_ms": 13704,
+ "uuid": "9eaf83e4-7e71-4ac1-aa54-915d68464005",
+ "ttft_stream_ms": 807,
+ "time_to_request_ms": 133,
+ "first_content_frame_ms": 808,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

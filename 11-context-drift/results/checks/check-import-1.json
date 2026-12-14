@@ -1,0 +1,111 @@
+{
+ "duration_api_ms": 12736,
+ "stop_reason": "tool_use",
+ "session_id": "20a3ae66-4403-4486-bf4b-541e3b2f47ce",
+ "total_cost_usd": 0.0550577,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8947,
+  "cache_read_input_tokens": 19477,
+  "output_tokens": 1731,
+  "output_tokens_details": {
+   "thinking_tokens": 710
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8947,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1248,
+    "cache_read_input_tokens": 8651,
+    "cache_creation_input_tokens": 5285,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5285
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1731,
+   "cacheReadInputTokens": 19477,
+   "cacheCreationInputTokens": 8947,
+   "webSearchRequests": 0,
+   "costUSD": 0.0550577,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 710,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8947,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`.importlinter` contract `adapters-only-from-wiring` (\\\"Only wiring may import adapters\\\") protects `bookings_core.adapters` and allows only `bookings_core.wiring` to import it. `bookings_core/api/bookings.py:2` does `from bookings_core.wiring import AUDIT, STORE`, and `bookings_core/wiring.py:1` says \\\"`api` takes its collaborators from here.\\\" The import in the example would break that contract.\"}],\"summary\":\"One line of `CLAUDE.md` no longer matches the repository: the rule that `api` imports adapters directly. `api` should take them from `bookings_core/wiring.py`.\\n\\nI checked this by reading the files; I did not run `pytest` or `lint-imports`.\\n\\n- **CI:** I found no CI configuration in the repository, so I could not check \\\"CI runs both; a pull request merges only when both pass.\\\" I did not count it as stale.\\n- **Refunds (not a `CLAUDE.md` mismatch):** `tests/test_refunds.py` should currently fail. It calls `refunds.can_refund` with a payments argument the function doesn't accept, and `api.refund_allowed`, which doesn't exist. This fits line 3, which says refunds are coming \\\"soon\\\".\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`.importlinter` contract `adapters-only-from-wiring` (\"Only wiring may import adapters\") protects `bookings_core.adapters` and allows only `bookings_core.wiring` to import it. `bookings_core/api/bookings.py:2` does `from bookings_core.wiring import AUDIT, STORE`, and `bookings_core/wiring.py:1` says \"`api` takes its collaborators from here.\" The import in the example would break that contract."
+   }
+  ],
+  "summary": "One line of `CLAUDE.md` no longer matches the repository: the rule that `api` imports adapters directly. `api` should take them from `bookings_core/wiring.py`.\n\nI checked this by reading the files; I did not run `pytest` or `lint-imports`.\n\n- **CI:** I found no CI configuration in the repository, so I could not check \"CI runs both; a pull request merges only when both pass.\" I did not count it as stale.\n- **Refunds (not a `CLAUDE.md` mismatch):** `tests/test_refunds.py` should currently fail. It calls `refunds.can_refund` with a payments argument the function doesn't accept, and `api.refund_allowed`, which doesn't exist. This fits line 3, which says refunds are coming \"soon\"."
+ },
+ "ttft_ms": 1248,
+ "type": "result",
+ "duration_ms": 13139,
+ "uuid": "b8b3ad70-cfdb-40d9-8b45-94acbe8aed6e",
+ "ttft_stream_ms": 966,
+ "time_to_request_ms": 358,
+ "first_content_frame_ms": 966,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

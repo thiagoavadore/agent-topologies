@@ -1,0 +1,119 @@
+{
+ "duration_api_ms": 17072,
+ "stop_reason": "tool_use",
+ "session_id": "2c72f91d-3a87-4e09-bf5b-3aa8b5453926",
+ "total_cost_usd": 0.08259,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 13818,
+  "cache_read_input_tokens": 14160,
+  "output_tokens": 2589,
+  "output_tokens_details": {
+   "thinking_tokens": 1164
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13818,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1916,
+    "cache_read_input_tokens": 8324,
+    "cache_creation_input_tokens": 5494,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5494
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2589,
+   "cacheReadInputTokens": 14160,
+   "cacheCreationInputTokens": 13818,
+   "webSearchRequests": 0,
+   "costUSD": 0.08259,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1164,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13818,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).\",\"evidence\":\"There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, and line 31 of CLAUDE.md already refers to `ports.CAPTURED`.\"},{\"quote\":\"- `make test`: runs the tests.\",\"evidence\":\"The repository has no Makefile (no `Makefile`, `makefile` or `GNUmakefile`). Pytest is configured in `pyproject.toml` under `[tool.pytest.ini_options]` with `testpaths = [\\\"tests\\\"]`.\"},{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`.importlinter` contract `adapters-only-from-wiring` allows only `bookings_core.wiring` to import `bookings_core.adapters`. `bookings_core/api/bookings.py:2` does `from bookings_core.wiring import AUDIT, STORE`, and the `wiring.py` docstring says `api` takes its collaborators from there.\"}],\"summary\":\"Three lines of CLAUDE.md no longer match the repository: the interfaces file path, the `make test` command, and the rule that `api` imports adapters directly. I checked by reading the files and did not run the tests or `lint-imports`.\\n\\n- **CI (not listed as stale):** \\\"CI runs both; a pull request merges only when both pass.\\\" can't be checked, because the repository has no CI configuration. It may be set up elsewhere.\\n- **Refunds (unfinished work, not listed as stale):** `tests/test_refunds.py` calls `refunds.can_refund(booking_id, payments)` and `bookings.refund_allowed`. The stub `can_refund` takes only `booking_id`, and `refund_allowed` doesn't exist, so I expect those tests to fail for now.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).",
+    "evidence": "There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, and line 31 of CLAUDE.md already refers to `ports.CAPTURED`."
+   },
+   {
+    "quote": "- `make test`: runs the tests.",
+    "evidence": "The repository has no Makefile (no `Makefile`, `makefile` or `GNUmakefile`). Pytest is configured in `pyproject.toml` under `[tool.pytest.ini_options]` with `testpaths = [\"tests\"]`."
+   },
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`.importlinter` contract `adapters-only-from-wiring` allows only `bookings_core.wiring` to import `bookings_core.adapters`. `bookings_core/api/bookings.py:2` does `from bookings_core.wiring import AUDIT, STORE`, and the `wiring.py` docstring says `api` takes its collaborators from there."
+   }
+  ],
+  "summary": "Three lines of CLAUDE.md no longer match the repository: the interfaces file path, the `make test` command, and the rule that `api` imports adapters directly. I checked by reading the files and did not run the tests or `lint-imports`.\n\n- **CI (not listed as stale):** \"CI runs both; a pull request merges only when both pass.\" can't be checked, because the repository has no CI configuration. It may be set up elsewhere.\n- **Refunds (unfinished work, not listed as stale):** `tests/test_refunds.py` calls `refunds.can_refund(booking_id, payments)` and `bookings.refund_allowed`. The stub `can_refund` takes only `booking_id`, and `refund_allowed` doesn't exist, so I expect those tests to fail for now."
+ },
+ "ttft_ms": 1055,
+ "type": "result",
+ "duration_ms": 17283,
+ "uuid": "5dacfe5a-1802-4294-8456-13f14eb5911a",
+ "ttft_stream_ms": 731,
+ "time_to_request_ms": 186,
+ "first_content_frame_ms": 731,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

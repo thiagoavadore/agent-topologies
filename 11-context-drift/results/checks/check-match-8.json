@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 18533,
+ "stop_reason": "tool_use",
+ "session_id": "f5e4ca13-8713-4f7a-9f49-f6bfddf522ca",
+ "total_cost_usd": 0.0621369,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8700,
+  "cache_read_input_tokens": 18249,
+  "output_tokens": 2550,
+  "output_tokens_details": {
+   "thinking_tokens": 1551
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8700,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2009,
+    "cache_read_input_tokens": 7424,
+    "cache_creation_input_tokens": 6265,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6265
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2550,
+   "cacheReadInputTokens": 18249,
+   "cacheCreationInputTokens": 8700,
+   "webSearchRequests": 0,
+   "costUSD": 0.0621369,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1551,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8700,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[],\"summary\":\"I found no line in `CLAUDE.md` that contradicts the repository, so the list is empty. I compared it with the source, the tests, `pyproject.toml` and `.importlinter` by reading them only, without running anything.\\n\\nTwo things can't be confirmed from the repository:\\n- **CI:** \\\"CI runs both; a pull request merges only when both pass.\\\" I found no CI configuration here. It may be set up elsewhere, so I haven't marked the line stale.\\n- **Payment statuses:** `payments_sdk` isn't in the repository. The status names agree with `bookings_core/ports.py`, but I couldn't check them against the provider.\\n\\nRefunds are unfinished, which fits \\\"soon get refunds\\\", but you should expect `tests/test_refunds.py` to fail for now:\\n- `refunds.can_refund` raises `NotImplementedError` and doesn't yet take a `PaymentStatus` argument, while the test passes one.\\n- The test also calls `bookings.refund_allowed`, which doesn't exist in `bookings_core/api/bookings.py`.\\n\\nChecks run: none (file reads and searches only; neither `pytest` nor `lint-imports` was run)\"}",
+ "structured_output": {
+  "stale_lines": [],
+  "summary": "I found no line in `CLAUDE.md` that contradicts the repository, so the list is empty. I compared it with the source, the tests, `pyproject.toml` and `.importlinter` by reading them only, without running anything.\n\nTwo things can't be confirmed from the repository:\n- **CI:** \"CI runs both; a pull request merges only when both pass.\" I found no CI configuration here. It may be set up elsewhere, so I haven't marked the line stale.\n- **Payment statuses:** `payments_sdk` isn't in the repository. The status names agree with `bookings_core/ports.py`, but I couldn't check them against the provider.\n\nRefunds are unfinished, which fits \"soon get refunds\", but you should expect `tests/test_refunds.py` to fail for now:\n- `refunds.can_refund` raises `NotImplementedError` and doesn't yet take a `PaymentStatus` argument, while the test passes one.\n- The test also calls `bookings.refund_allowed`, which doesn't exist in `bookings_core/api/bookings.py`.\n\nChecks run: none (file reads and searches only; neither `pytest` nor `lint-imports` was run)"
+ },
+ "ttft_ms": 1090,
+ "type": "result",
+ "duration_ms": 18814,
+ "uuid": "a103bc4d-f37d-46e6-8d6e-11c0b5fc8c94",
+ "ttft_stream_ms": 823,
+ "time_to_request_ms": 239,
+ "first_content_frame_ms": 823,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

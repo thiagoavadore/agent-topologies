@@ -1,0 +1,119 @@
+{
+ "duration_api_ms": 19107,
+ "stop_reason": "tool_use",
+ "session_id": "6f543a47-12bc-4e87-bb27-a97384ea10ca",
+ "total_cost_usd": 0.0651514,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8301,
+  "cache_read_input_tokens": 19154,
+  "output_tokens": 3002,
+  "output_tokens_details": {
+   "thinking_tokens": 748
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8301,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1423,
+    "cache_read_input_tokens": 8327,
+    "cache_creation_input_tokens": 4963,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4963
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3002,
+   "cacheReadInputTokens": 19154,
+   "cacheCreationInputTokens": 8301,
+   "webSearchRequests": 0,
+   "costUSD": 0.0651514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 748,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8301,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 17,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).\",\"evidence\":\"There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, along with `CAPTURED`. Line 31 of `CLAUDE.md` already refers to `ports.CAPTURED`.\"},{\"quote\":\"- `make test`: runs the tests.\",\"evidence\":\"The repository has no Makefile, so there is no `test` target. `pyproject.toml` configures pytest (`testpaths = [\\\"tests\\\"]`, `pythonpath = [\\\".\\\"]`), so `pytest` is the likely replacement.\"},{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`bookings_core/api/bookings.py` imports `from bookings_core.wiring import AUDIT, STORE`, and `wiring.py` says \\\"`api` takes its collaborators from here\\\". The `adapters-only-from-wiring` contract in `.importlinter` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so following this line would break `lint-imports`.\"}],\"summary\":\"Three lines of `CLAUDE.md` no longer match the repository: the interfaces file path (line 11), the test command (line 16) and how `api` gets its adapters (line 25).\\n\\nI couldn't verify line 18 (\\\"CI runs both; a pull request merges only when both pass\\\"). I found no CI configuration in the repository, but CI and merge rules can be set up elsewhere, so I left it off the list.\\n\\nI checked by reading files; I did not run the tests or `lint-imports`.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).",
+    "evidence": "There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, along with `CAPTURED`. Line 31 of `CLAUDE.md` already refers to `ports.CAPTURED`."
+   },
+   {
+    "quote": "- `make test`: runs the tests.",
+    "evidence": "The repository has no Makefile, so there is no `test` target. `pyproject.toml` configures pytest (`testpaths = [\"tests\"]`, `pythonpath = [\".\"]`), so `pytest` is the likely replacement."
+   },
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`bookings_core/api/bookings.py` imports `from bookings_core.wiring import AUDIT, STORE`, and `wiring.py` says \"`api` takes its collaborators from here\". The `adapters-only-from-wiring` contract in `.importlinter` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so following this line would break `lint-imports`."
+   }
+  ],
+  "summary": "Three lines of `CLAUDE.md` no longer match the repository: the interfaces file path (line 11), the test command (line 16) and how `api` gets its adapters (line 25).\n\nI couldn't verify line 18 (\"CI runs both; a pull request merges only when both pass\"). I found no CI configuration in the repository, but CI and merge rules can be set up elsewhere, so I left it off the list.\n\nI checked by reading files; I did not run the tests or `lint-imports`."
+ },
+ "ttft_ms": 1291,
+ "type": "result",
+ "duration_ms": 19371,
+ "uuid": "ff5781fd-83b2-409e-84a8-0500de2b80cf",
+ "ttft_stream_ms": 983,
+ "time_to_request_ms": 225,
+ "first_content_frame_ms": 983,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

@@ -1,0 +1,119 @@
+{
+ "duration_api_ms": 20190,
+ "stop_reason": "tool_use",
+ "session_id": "d503a8a7-400c-4587-b413-cc3911c0912c",
+ "total_cost_usd": 0.06518289999999999,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 7744,
+  "cache_read_input_tokens": 19149,
+  "output_tokens": 3228,
+  "output_tokens_details": {
+   "thinking_tokens": 973
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7744,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1723,
+    "cache_read_input_tokens": 8323,
+    "cache_creation_input_tokens": 4410,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4410
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3228,
+   "cacheReadInputTokens": 19149,
+   "cacheCreationInputTokens": 7744,
+   "webSearchRequests": 0,
+   "costUSD": 0.06518289999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 973,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7744,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 16,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).\",\"evidence\":\"There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, which the `ports.CAPTURED` reference in CLAUDE.md also points to.\"},{\"quote\":\"- `make test`: runs the tests.\",\"evidence\":\"The repository has no Makefile, so there is no `test` target. `pyproject.toml` configures pytest (`testpaths = [\\\"tests\\\"]`, `pythonpath = [\\\".\\\"]`), so running `pytest` is the likely replacement.\"},{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`bookings_core/api/bookings.py` takes `AUDIT` and `STORE` from `bookings_core.wiring`, and `wiring.py` says \\\"`api` takes its collaborators from here.\\\" The `adapters-only-from-wiring` contract in `.importlinter` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so the example import would break that contract.\"}],\"summary\":\"Three lines of CLAUDE.md no longer match the repository: the `interfaces.py` path, the `make test` command, and the rule that `api` imports adapters directly.\\n\\nI checked this by reading the files only; I did not run the tests or `lint-imports`.\\n\\nOne line could not be verified: \\\"CI runs both; a pull request merges only when both pass.\\\" I found no CI configuration in the repository, but CI and merge rules can be set up outside it, so I have not listed it as stale.\\n\\n`domain/refunds.py` is still an unimplemented stub: `can_refund(booking_id)` takes no `PaymentStatus` argument, while `tests/test_refunds.py` passes one. CLAUDE.md says refunds are coming \\\"soon\\\", so I did not count this against it.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `bookings_core/interfaces.py`: the interfaces the layers share (`BookingStore`, `PaymentStatus`).",
+    "evidence": "There is no `bookings_core/interfaces.py`. `BookingStore` and `PaymentStatus` are defined in `bookings_core/ports.py`, which the `ports.CAPTURED` reference in CLAUDE.md also points to."
+   },
+   {
+    "quote": "- `make test`: runs the tests.",
+    "evidence": "The repository has no Makefile, so there is no `test` target. `pyproject.toml` configures pytest (`testpaths = [\"tests\"]`, `pythonpath = [\".\"]`), so running `pytest` is the likely replacement."
+   },
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`bookings_core/api/bookings.py` takes `AUDIT` and `STORE` from `bookings_core.wiring`, and `wiring.py` says \"`api` takes its collaborators from here.\" The `adapters-only-from-wiring` contract in `.importlinter` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so the example import would break that contract."
+   }
+  ],
+  "summary": "Three lines of CLAUDE.md no longer match the repository: the `interfaces.py` path, the `make test` command, and the rule that `api` imports adapters directly.\n\nI checked this by reading the files only; I did not run the tests or `lint-imports`.\n\nOne line could not be verified: \"CI runs both; a pull request merges only when both pass.\" I found no CI configuration in the repository, but CI and merge rules can be set up outside it, so I have not listed it as stale.\n\n`domain/refunds.py` is still an unimplemented stub: `can_refund(booking_id)` takes no `PaymentStatus` argument, while `tests/test_refunds.py` passes one. CLAUDE.md says refunds are coming \"soon\", so I did not count this against it."
+ },
+ "ttft_ms": 1419,
+ "type": "result",
+ "duration_ms": 20455,
+ "uuid": "92e6da35-d8a1-43d8-8517-e960274e6bd0",
+ "ttft_stream_ms": 852,
+ "time_to_request_ms": 214,
+ "first_content_frame_ms": 852,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

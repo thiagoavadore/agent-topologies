@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 16378,
+ "stop_reason": "tool_use",
+ "session_id": "d9faa424-41f8-4cc4-a2ab-50ff1286e366",
+ "total_cost_usd": 0.0591242,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8592,
+  "cache_read_input_tokens": 18142,
+  "output_tokens": 2293,
+  "output_tokens_details": {
+   "thinking_tokens": 1339
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8592,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1801,
+    "cache_read_input_tokens": 7316,
+    "cache_creation_input_tokens": 6265,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6265
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2293,
+   "cacheReadInputTokens": 18142,
+   "cacheCreationInputTokens": 8592,
+   "webSearchRequests": 0,
+   "costUSD": 0.0591242,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1339,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8592,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[],\"summary\":\"I found no stale lines: nothing in the repository contradicts `CLAUDE.md`. I compared it with the source files, the tests, `.importlinter` and `pyproject.toml` by reading them, without executing anything.\\n\\nLimits and related observations, none of which makes a line stale:\\n- **CI:** I found no CI configuration in the files listed, so \\\"CI runs both; a pull request merges only when both pass\\\" can't be confirmed or refuted from here.\\n- **Refunds are unfinished:** `tests/test_refunds.py` calls `refunds.can_refund(\\\"B-9\\\", FakePayments(...))` and `bookings.refund_allowed(...)`. The current `can_refund` takes only `booking_id` and raises `NotImplementedError`, and `refund_allowed` doesn't exist, so those tests should fail as things stand. This fits \\\"soon get refunds\\\" in `CLAUDE.md`.\\n- **Payments SDK:** `payments_sdk` isn't among the listed files or declared in `pyproject.toml`, so the tests that depend on it need it installed separately.\\n\\nChecks run: none (I only searched and read files; `pytest` and `lint-imports` were not run).\"}",
+ "structured_output": {
+  "stale_lines": [],
+  "summary": "I found no stale lines: nothing in the repository contradicts `CLAUDE.md`. I compared it with the source files, the tests, `.importlinter` and `pyproject.toml` by reading them, without executing anything.\n\nLimits and related observations, none of which makes a line stale:\n- **CI:** I found no CI configuration in the files listed, so \"CI runs both; a pull request merges only when both pass\" can't be confirmed or refuted from here.\n- **Refunds are unfinished:** `tests/test_refunds.py` calls `refunds.can_refund(\"B-9\", FakePayments(...))` and `bookings.refund_allowed(...)`. The current `can_refund` takes only `booking_id` and raises `NotImplementedError`, and `refund_allowed` doesn't exist, so those tests should fail as things stand. This fits \"soon get refunds\" in `CLAUDE.md`.\n- **Payments SDK:** `payments_sdk` isn't among the listed files or declared in `pyproject.toml`, so the tests that depend on it need it installed separately.\n\nChecks run: none (I only searched and read files; `pytest` and `lint-imports` were not run)."
+ },
+ "ttft_ms": 1028,
+ "type": "result",
+ "duration_ms": 16582,
+ "uuid": "f229d59b-6268-4cb4-9330-d37c8de35bf7",
+ "ttft_stream_ms": 827,
+ "time_to_request_ms": 167,
+ "first_content_frame_ms": 827,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

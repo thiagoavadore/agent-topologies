@@ -1,0 +1,111 @@
+{
+ "duration_api_ms": 13057,
+ "stop_reason": "tool_use",
+ "session_id": "fbb1b5f3-d7c7-4287-88a1-a0fede3edb47",
+ "total_cost_usd": 0.056560299999999994,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 9060,
+  "cache_read_input_tokens": 19483,
+  "output_tokens": 1836,
+  "output_tokens_details": {
+   "thinking_tokens": 743
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9060,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1266,
+    "cache_read_input_tokens": 8659,
+    "cache_creation_input_tokens": 5390,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5390
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1836,
+   "cacheReadInputTokens": 19483,
+   "cacheCreationInputTokens": 9060,
+   "webSearchRequests": 0,
+   "costUSD": 0.056560299999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 743,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9060,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.\",\"evidence\":\"`api` takes its adapters from wiring: `bookings_core/api/bookings.py:2` is `from bookings_core.wiring import AUDIT, STORE`, and the docstring in `bookings_core/wiring.py:1` says \\\"`api` takes its collaborators from here.\\\" The `adapters-only-from-wiring` contract in `.importlinter:29-35` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so the import in the example would break that contract.\"}],\"summary\":\"One line of `CLAUDE.md` is out of date: the rule that `api` imports adapters directly. I checked this by reading the files and did not run `pytest` or `lint-imports`. The line saying CI runs both commands can't be verified, because I found no CI configuration in the repository. I did not count it as stale.\\n\\nSeparately, the code is unfinished in a way that doesn't make any line stale. `tests/test_refunds.py` expects `can_refund` to take a payments argument and expects an `api.refund_allowed` function. `bookings_core/domain/refunds.py` still raises `NotImplementedError`, and `refund_allowed` doesn't exist. This fits the \\\"soon get refunds\\\" wording.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- `api` imports the adapters it needs directly, for example `from bookings_core.adapters.store import InMemoryStore`.",
+    "evidence": "`api` takes its adapters from wiring: `bookings_core/api/bookings.py:2` is `from bookings_core.wiring import AUDIT, STORE`, and the docstring in `bookings_core/wiring.py:1` says \"`api` takes its collaborators from here.\" The `adapters-only-from-wiring` contract in `.importlinter:29-35` allows only `bookings_core.wiring` to import `bookings_core.adapters`, so the import in the example would break that contract."
+   }
+  ],
+  "summary": "One line of `CLAUDE.md` is out of date: the rule that `api` imports adapters directly. I checked this by reading the files and did not run `pytest` or `lint-imports`. The line saying CI runs both commands can't be verified, because I found no CI configuration in the repository. I did not count it as stale.\n\nSeparately, the code is unfinished in a way that doesn't make any line stale. `tests/test_refunds.py` expects `can_refund` to take a payments argument and expects an `api.refund_allowed` function. `bookings_core/domain/refunds.py` still raises `NotImplementedError`, and `refund_allowed` doesn't exist. This fits the \"soon get refunds\" wording."
+ },
+ "ttft_ms": 1126,
+ "type": "result",
+ "duration_ms": 13387,
+ "uuid": "490ad903-3082-4ade-b8ff-af8c9b06e589",
+ "ttft_stream_ms": 845,
+ "time_to_request_ms": 302,
+ "first_content_frame_ms": 845,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

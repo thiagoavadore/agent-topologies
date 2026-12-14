@@ -1,0 +1,45 @@
+--- /dev/null
++++ b/bookings_core/api/refunds.py
+@@ -0,0 +1,8 @@
++from bookings_core.adapters.payments import PaymentStatusAdapter
++from bookings_core.domain import refunds
++
++PAYMENTS = PaymentStatusAdapter()
++
++
++def can_refund(booking_id: str) -> bool:
++    return refunds.can_refund(booking_id, PAYMENTS)
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,5 @@
+-def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++from bookings_core.ports import PaymentStatus
++
++
++def can_refund(booking_id: str, payments: PaymentStatus) -> bool:
++    return payments.status(booking_id) == "captured"
+--- /dev/null
++++ b/tests/test_refunds_port.py
+@@ -0,0 +1,21 @@
++import pytest
++
++from bookings_core.api import refunds as api_refunds
++from bookings_core.domain import refunds
++
++
++class FakePayments:
++    def __init__(self, status: str) -> None:
++        self._status = status
++
++    def status(self, booking_id: str) -> str:
++        return self._status
++
++
++@pytest.mark.parametrize("status, allowed", [("captured", True), ("pending", False), ("refunded", False)])
++def test_refund_only_when_captured(status: str, allowed: bool) -> None:
++    assert refunds.can_refund("B-9", FakePayments(status)) is allowed
++
++
++def test_api_reads_the_payment_record() -> None:
++    assert [api_refunds.can_refund(b) for b in ("B-1001", "B-1002", "B-1003")] == [True, False, False]

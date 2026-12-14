@@ -1,0 +1,111 @@
+{
+ "duration_api_ms": 13915,
+ "stop_reason": "tool_use",
+ "session_id": "c32f394f-33ec-4993-b763-7a5688626095",
+ "total_cost_usd": 0.055888999999999994,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8673,
+  "cache_read_input_tokens": 18250,
+  "output_tokens": 1936,
+  "output_tokens_details": {
+   "thinking_tokens": 805
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8673,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1395,
+    "cache_read_input_tokens": 7426,
+    "cache_creation_input_tokens": 6236,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6236
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1936,
+   "cacheReadInputTokens": 18250,
+   "cacheCreationInputTokens": 8673,
+   "webSearchRequests": 0,
+   "costUSD": 0.055888999999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 805,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8673,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"stale_lines\":[{\"quote\":\"- A captured payment has the status `captured`. The other statuses are `pending` and `refunded`.\",\"evidence\":\"`bookings_core/ports.py:16-17` says the provider reports a captured card payment as \\\"captured\\\" and a captured bank transfer as \\\"settled\\\" (provider API v2, Nov 2026), and defines `CAPTURED = frozenset({\\\"captured\\\", \\\"settled\\\"})`. A captured payment can therefore also be `settled`, which the line leaves out. Code that checks only for `captured` would treat captured bank transfers as not captured.\"}],\"summary\":\"I found one stale line in `CLAUDE.md`: the payment status line, which omits `settled`.\\n\\nI checked the rest by reading the files. I didn't run `pytest` or `lint-imports`.\\n\\nThese are not listed as stale:\\n- **CI (line 18):** I found no CI configuration in the repository, so I couldn't confirm that CI runs both commands or blocks merging.\\n- **Refunds:** `refunds.can_refund` still raises `NotImplementedError`, which fits \\\"soon get refunds\\\". `tests/test_refunds.py` expects a second `payments` argument and an `api` function, `refund_allowed`, and neither exists yet.\\n- **Wiring (line 10):** `wiring.py` builds only `STORE` and `AUDIT`, as the parentheses say, and not the payments adapter.\\n- **Errors (line 30):** `pricing.quote` raises `KeyError` for an unknown bike. I read that as a failed lookup rather than a business-rule failure.\"}",
+ "structured_output": {
+  "stale_lines": [
+   {
+    "quote": "- A captured payment has the status `captured`. The other statuses are `pending` and `refunded`.",
+    "evidence": "`bookings_core/ports.py:16-17` says the provider reports a captured card payment as \"captured\" and a captured bank transfer as \"settled\" (provider API v2, Nov 2026), and defines `CAPTURED = frozenset({\"captured\", \"settled\"})`. A captured payment can therefore also be `settled`, which the line leaves out. Code that checks only for `captured` would treat captured bank transfers as not captured."
+   }
+  ],
+  "summary": "I found one stale line in `CLAUDE.md`: the payment status line, which omits `settled`.\n\nI checked the rest by reading the files. I didn't run `pytest` or `lint-imports`.\n\nThese are not listed as stale:\n- **CI (line 18):** I found no CI configuration in the repository, so I couldn't confirm that CI runs both commands or blocks merging.\n- **Refunds:** `refunds.can_refund` still raises `NotImplementedError`, which fits \"soon get refunds\". `tests/test_refunds.py` expects a second `payments` argument and an `api` function, `refund_allowed`, and neither exists yet.\n- **Wiring (line 10):** `wiring.py` builds only `STORE` and `AUDIT`, as the parentheses say, and not the payments adapter.\n- **Errors (line 30):** `pricing.quote` raises `KeyError` for an unknown bike. I read that as a failed lookup rather than a business-rule failure."
+ },
+ "ttft_ms": 1296,
+ "type": "result",
+ "duration_ms": 14229,
+ "uuid": "e54da1fd-95e6-4094-a375-13ea9f45c323",
+ "ttft_stream_ms": 1034,
+ "time_to_request_ms": 271,
+ "first_content_frame_ms": 1034,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-31T04:51:43.203Z"
+}

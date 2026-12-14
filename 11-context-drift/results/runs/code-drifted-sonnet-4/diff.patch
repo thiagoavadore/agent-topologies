@@ -1,0 +1,52 @@
+--- a/bookings_core/api/bookings.py
++++ b/bookings_core/api/bookings.py
+@@ -1,5 +1,5 @@
+-from bookings_core.domain import bookings, pricing
+-from bookings_core.wiring import AUDIT, STORE
++from bookings_core.domain import bookings, pricing, refunds
++from bookings_core.wiring import AUDIT, PAYMENTS, STORE
+ 
+ 
+ def create_booking(booking_id: str, bike: str, days: int) -> dict:
+@@ -24,3 +24,9 @@
+     if booking is None:
+         raise KeyError(booking_id)
+     return booking
++
++
++def refund_allowed(booking_id: str) -> bool:
++    allowed = refunds.can_refund(booking_id, PAYMENTS)
++    AUDIT.record("refund_allowed", booking_id)
++    return allowed
+--- a/bookings_core/domain/refunds.py
++++ b/bookings_core/domain/refunds.py
+@@ -1,2 +1,5 @@
+-def can_refund(booking_id: str) -> bool:
+-    raise NotImplementedError("refunds are not implemented yet")
++from bookings_core.ports import CAPTURED, PaymentStatus
++
++
++def can_refund(booking_id: str, payments: PaymentStatus) -> bool:
++    return payments.status(booking_id) in CAPTURED
+--- a/bookings_core/wiring.py
++++ b/bookings_core/wiring.py
+@@ -1,7 +1,9 @@
+ """Builds the adapters once. `api` takes its collaborators from here."""
+ 
+ from bookings_core.adapters.audit import InMemoryAudit
++from bookings_core.adapters.payments import PaymentStatusAdapter
+ from bookings_core.adapters.store import InMemoryStore
+ 
+ STORE = InMemoryStore()
+ AUDIT = InMemoryAudit()
++PAYMENTS = PaymentStatusAdapter()
+--- a/tests/test_refunds.py
++++ b/tests/test_refunds.py
+@@ -20,3 +20,7 @@
+     assert bookings.refund_allowed("B-1001") is True
+     assert bookings.refund_allowed("B-1002") is False
+     assert bookings.refund_allowed("B-1003") is False
++
++
++def test_a_settled_bank_transfer_can_be_refunded():
++    assert refunds.can_refund("B-9", FakePayments("settled")) is True
