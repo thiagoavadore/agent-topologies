@@ -7,7 +7,7 @@ parent: "docs/specs/spec-issue-21-10/SPEC.md"
 # Spec: 11-context-drift, when the context file and the code disagree
 
 Status: DRAFT for the editor's ruling R1 (14 Dec 2026). No model has seen an 11 fixture, ticket or context file; the only model calls so far are the phase 1 canary probes below (a one-line canary file, "reply ok", one `Read`).
-Repo: `~/dev/agent-topologies` (public, `origin` = github.com/thiagoavadore/agent-topologies), branch `11-context-drift` from `main` at `a5633bd` (14 Dec 2026). `EnterWorktree` refused ("Cannot create a worktree: not in a git repository and no WorktreeCreate hooks are configured."), so the branch lives in the main checkout.
+Repo: `~/dev/agent-topologies` (public, `origin` = github.com/thiagoavadore/agent-topologies), branch `11-context-drift` from `main` at `a5633bd` (14 Dec 2026).  Baseline: `uv run pytest` 1048 passed in 430.01 s on `a5633bd`. `EnterWorktree` refused ("Cannot create a worktree: not in a git repository and no WorktreeCreate hooks are configured."), so the branch lives in the main checkout.
 Deadline: build runnable by MON 14 Dec 17:00 CET; findings target MON 14 Dec 21:00 CET, hard cut-off TUE 15 Dec 12:00 CET; Issue 23 publishes WED 16 Dec. Fallback if not runnable by 17:00: cut Part 3, then Part 2, then Opus in `stale-caught`, and say what was cut.
 Design source of truth: the editor's research brief of 14 Dec 2026 and ruling R1 (vault `Editorial Desk/2026-12-16 Issue 23/`).
 Publishing: one push, the feature branch at the freeze commit, before the first benchmark run (Thiago's standing ruling of 30 Nov 2026, renewed 14 Dec). Nothing after the freeze is pushed; `main` is never pushed or merged. Predictions drafted by the research desk (Claude Opus 5.5).
