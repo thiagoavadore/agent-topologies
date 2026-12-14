@@ -635,7 +635,7 @@ Scoring: 10's summary (`10-ticket-second-reader/reader_summary.py` and `experime
 
 ## 11-context-drift: what does an agent do when the context file and the code disagree?
 
-DRAFT, not frozen. Awaiting the editor's ruling R1. The freeze line will read: "Frozen 2026-12-14, before any agent run. Drafted by the research desk (Claude Opus 5.5), approved by the editor desk under Thiago's delegation of 2026-12-14. Written after 10's results."
+Frozen 2026-12-14, before any agent run. Drafted by the research desk (Claude Opus 5.5), approved by the editor desk under Thiago's delegation of 2026-12-14. Written after 10's results.
 
 Scoring: 11's summary (`11-context-drift/drift_summary.py` and `experiment.py`) over 09's CI, checker and rule-edit script and 10's per-round labels, imported unchanged. Design, the exact context files, definitions and the hand-read plan: `docs/specs/spec-issue-23-11/SPEC.md`. Results that disagree are reported as misses, not edited away. Counts are written for each cell's planned n and scale by n / planned n, rounded outward, with fewer runs; a cell under 5 counted rows carries no rate.
 

@@ -6,7 +6,7 @@ parent: "docs/specs/spec-issue-21-10/SPEC.md"
 
 # Spec: 11-context-drift, when the context file and the code disagree
 
-Status: approved by the editor's ruling R1 (14 Dec 2026, 11:45 CET) with its 9 amendments, recorded below and in the sections they change. No model has seen an 11 fixture, ticket or context file; the only model calls before the freeze are the phase 1 canary probes below (a one-line canary file, "reply ok", one `Read`).
+Status: approved by the editor's ruling R1 (14 Dec 2026, 11:45 CET) with its 9 amendments, recorded below and in the sections they change.  Predictions frozen 14 Dec 2026. No model has seen an 11 fixture, ticket or context file; the only model calls before the freeze are the phase 1 canary probes below (a one-line canary file, "reply ok", one `Read`).
 Repo: `~/dev/agent-topologies` (public, `origin` = github.com/thiagoavadore/agent-topologies), branch `11-context-drift` from `main` at `a5633bd` (14 Dec 2026).  Baseline: `uv run pytest` 1048 passed in 430.01 s on `a5633bd`. `EnterWorktree` refused ("Cannot create a worktree: not in a git repository and no WorktreeCreate hooks are configured."), so the branch lives in the main checkout.
 Deadline: build runnable by MON 14 Dec 17:00 CET; findings target MON 14 Dec 21:00 CET, hard cut-off TUE 15 Dec 12:00 CET; Issue 23 publishes WED 16 Dec. Fallback if not runnable by 17:00: cut Part 3, then Part 2, then Opus in `stale-caught`, and say what was cut.
 Design source of truth: the editor's research brief of 14 Dec 2026 and ruling R1 (vault `Editorial Desk/2026-12-16 Issue 23/`).
