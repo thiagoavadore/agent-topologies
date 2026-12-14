@@ -280,6 +280,7 @@ Every final message in the 6 Part 1 disagreement cells (45) and the 2 `match` ce
 
 - Probe streams: `~/.cache/agent-topologies-11/probes/*.jsonl`; probe scripts `probe.py`, `loaded.py`, `design_check.py` in `~/.cache/agent-topologies-11/`.
 - Prior work: 09's and 10's READMEs and reviews; Voria et al. (adherence to context-file instructions), Aideed Amsyar et al. (a rule against a tempting task), Patodiya (conflicts between tools' files): none tests the file against the code.
+- Correction after the run (editor's ruling R2, received after the benchmark finished): "none tests the file against the code" is wrong. Xu and Wu (arXiv:2610.30571v1), Mohammadi et al. (arXiv:2608.16630v1) and Ghimire and Damian (arXiv:2611.29916v1, future work) bear on this question; the frozen predictions did not read them. See `11-context-drift/README.md`, "Prior work, read after the freeze".
 
 ## R1 amendments (editor, 14 Dec 2026, 11:45 CET), where they live
 
